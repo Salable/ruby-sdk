@@ -10,6 +10,8 @@ AllCops:
     - salable-sdk.gemspec
   Exclude:
     - lib/salable/sdk/**/*
+    - vendor/**/*
+    - node_modules/**/*
 
 Style/Documentation:
   Enabled: false
