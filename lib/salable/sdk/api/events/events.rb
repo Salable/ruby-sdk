@@ -1,0 +1,1 @@
+require_relative 'get_types_query_parameter_type'

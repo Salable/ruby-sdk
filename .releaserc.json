@@ -9,6 +9,13 @@
       }
     ],
     [
+      "@semantic-release/exec",
+      {
+        "prepareCmd": "ruby scripts/bump-version.rb ${nextRelease.version}",
+        "successCmd": "bash scripts/publish-gem.sh"
+      }
+    ],
+    [
       "@semantic-release/git",
       {
         "assets": ["CHANGELOG.md", "salable-sdk.gemspec"],
@@ -22,11 +29,13 @@
     "main",
     {
       "name": "beta",
-      "prerelease": true
+      "prerelease": "beta",
+      "channel": "beta"
     },
     {
       "name": "alpha",
-      "prerelease": true
+      "prerelease": "alpha",
+      "channel": "alpha"
     }
   ]
 }

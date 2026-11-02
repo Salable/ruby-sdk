@@ -1,0 +1,86 @@
+require 'microsoft_kiota_abstractions'
+require_relative '../../../../models/error_response_body'
+require_relative '../../../api'
+require_relative '../../subscriptions'
+require_relative '../item'
+require_relative './auto_renew'
+
+module Salable
+    module SDK
+        module Api
+            module Subscriptions
+                module Item
+                    module AutoRenew
+                        ## 
+                        # Builds and executes requests for operations under #api#subscriptions#{id}#auto-renew
+                        class AutoRenewRequestBuilder < MicrosoftKiotaAbstractions::BaseRequestBuilder
+                            ## 
+                            ## Instantiates a new AutoRenewRequestBuilder and sets the default values.
+                            ## @param path_parameters Path parameters for the request
+                            ## @param request_adapter The request adapter to use to execute the requests.
+                            ## @return a void
+                            ## 
+                            def initialize(path_parameters, request_adapter)
+                                super(path_parameters, request_adapter, "{+baseurl}/api/subscriptions/{id}/auto-renew?status={status}")
+                            end
+                            ## 
+                            ## Enables or disables auto-renew for a subscription. Disabling auto-renew will cancel the subscription at the end of the current billing period. Does not apply to perpetual subscriptions.
+                            ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
+                            ## @return a Fiber of void
+                            ## 
+                            def put(request_configuration=nil)
+                                request_info = self.to_put_request_information(
+                                    request_configuration
+                                )
+                                error_mapping = Hash.new
+                                error_mapping["400"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                                error_mapping["401"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                                error_mapping["403"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                                error_mapping["404"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                                error_mapping["405"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                                error_mapping["429"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                                error_mapping["500"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                                return @request_adapter.send_no_response_content_async(request_info, error_mapping)
+                            end
+                            ## 
+                            ## Enables or disables auto-renew for a subscription. Disabling auto-renew will cancel the subscription at the end of the current billing period. Does not apply to perpetual subscriptions.
+                            ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
+                            ## @return a request_information
+                            ## 
+                            def to_put_request_information(request_configuration=nil)
+                                request_info = MicrosoftKiotaAbstractions::RequestInformation.new()
+                                unless request_configuration.nil?
+                                    request_info.add_headers_from_raw_object(request_configuration.headers)
+                                    request_info.set_query_string_parameters_from_raw_object(request_configuration.query_parameters)
+                                    request_info.add_request_options(request_configuration.options)
+                                end
+                                request_info.url_template = @url_template
+                                request_info.path_parameters = @path_parameters
+                                request_info.http_method = :PUT
+                                request_info.headers.try_add('Accept', 'application/json')
+                                return request_info
+                            end
+                            ## 
+                            ## Returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
+                            ## @param raw_url The raw URL to use for the request builder.
+                            ## @return a auto_renew_request_builder
+                            ## 
+                            def with_url(raw_url)
+                                raise StandardError, 'raw_url cannot be null' if raw_url.nil?
+                                return AutoRenewRequestBuilder.new(raw_url, @request_adapter)
+                            end
+
+                            ## 
+                            # Enables or disables auto-renew for a subscription. Disabling auto-renew will cancel the subscription at the end of the current billing period. Does not apply to perpetual subscriptions.
+                            class AutoRenewRequestBuilderPutQueryParameters
+                                ## 
+                                # Whether to enable or disable auto-renew. Use `enable` to resume renewal at period end, or `disable` to cancel at period end.
+                                attr_accessor :status
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+end

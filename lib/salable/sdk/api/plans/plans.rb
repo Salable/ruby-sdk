@@ -1,0 +1,4 @@
+require_relative 'get_currency_query_parameter_type'
+require_relative 'get_expand_query_parameter_type'
+require_relative 'get_include_filter_options_query_parameter_type'
+require_relative 'get_interval_query_parameter_type'
