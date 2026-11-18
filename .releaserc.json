@@ -12,7 +12,7 @@
       "@semantic-release/exec",
       {
         "prepareCmd": "ruby scripts/bump-version.rb ${nextRelease.version}",
-        "successCmd": "bash scripts/publish-gem.sh"
+        "successCmd": "bash scripts/build-gem.sh"
       }
     ],
     [

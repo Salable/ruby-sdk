@@ -65,10 +65,14 @@ jobs:
     name: Release
     needs: [test, drift]
     runs-on: ubuntu-latest
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
     permissions:
-      id-token: write
       contents: write
       issues: write
+    outputs:
+      released: ${{ steps.gem.outputs.released }}
     steps:
       - name: Generate token
         id: generate_token
@@ -116,4 +120,49 @@ jobs:
         run: npx semantic-release
         env:
           GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}
-          RUBYGEMS_API_KEY: ${{ secrets.RUBYGEMS_API_KEY }}
+
+      - name: Record built gem
+        id: gem
+        if: hashFiles('*.gem') != ''
+        run: echo "released=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload gem
+        if: steps.gem.outputs.released == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: salable-sdk-gem
+          path: "*.gem"
+          if-no-files-found: error
+          retention-days: 7
+
+  # Trusted publisher on RubyGems must match this filename and environment:
+  # gem salable-sdk, owner Salable, repository ruby-sdk,
+  # workflow release.yml, environment release.
+  # The gem is new, so this is a pending trusted publisher until the first push.
+  rubygems:
+    name: Publish to RubyGems
+    needs: release
+    if: needs.release.outputs.released == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: release
+      url: https://rubygems.org/gems/salable-sdk
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Download gem
+        uses: actions/download-artifact@v8
+        with:
+          name: salable-sdk-gem
+          path: pkg
+
+      - name: Configure RubyGems credentials
+        uses: rubygems/configure-rubygems-credentials@dc5a8d8553e6ee01fc26761a49e99e733d17954a # v2.1.0
+
+      - name: Push gem
+        run: gem push pkg/*.gem

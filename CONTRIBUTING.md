@@ -49,4 +49,6 @@ gem 'salable-sdk', '>= 1.0.0.beta.1', '< 2'
 
 Merge `beta` into `main` only after the OpenAPI names have settled. A push to `main` tags the stable `1.0.0` line, which is the compatibility promise. Until that merge, do not push these commits to `main`.
 
-semantic-release writes the gem version into `salable-sdk.gemspec` and publishes the gem. The RubyGems API key is `RUBYGEMS_API_KEY`.
+semantic-release writes the gem version into `salable-sdk.gemspec`, tags the release, and builds the gem. The `rubygems` job in `.github/workflows/release.yml` pushes that gem with a GitHub Actions OpenID Connect trusted publisher. There is no RubyGems API key.
+
+The publish job uses the `release` GitHub environment. On RubyGems, the trusted publisher has to match that workflow exactly: owner `Salable`, repository `ruby-sdk`, workflow filename `release.yml`, environment name `release`. `salable-sdk` is a new gem, so create a pending trusted publisher with gem name `salable-sdk` and leave the workflow repository fields blank. After the first push, RubyGems turns that pending publisher into the trusted publisher for the gem.
