@@ -1,1 +1,16 @@
+# 1.0.0-beta.1 (2026-11-19)
+
+
+### Bug Fixes
+
+* keep RuboCop off installed gems ([0803310](https://github.com/Salable/ruby-sdk/commit/080331039cd37f0b872c3c911c070ad9fcddb085))
+* read the GitHub App client id for releases ([c553903](https://github.com/Salable/ruby-sdk/commit/c553903f2ac42801cab0107509c1efc548bcac0c))
+* read the GitHub App client id from secrets ([de0f777](https://github.com/Salable/ruby-sdk/commit/de0f7770846f817aa8be258c39273c26cf441505))
+
+
+### Features
+
+* add the Ruby client for the Salable API ([80ff010](https://github.com/Salable/ruby-sdk/commit/80ff010ac81d26e4d425b23100c4e75b1351a3e6))
+* refresh the pinned OpenAPI description ([aba370a](https://github.com/Salable/ruby-sdk/commit/aba370acc6c9325f9a56205212d94122ba273928))
+
 # Changelog
