@@ -17,3 +17,10 @@ updated = text.sub(/spec\.version\s*=\s*'[^']+'/, "spec.version       = '#{versi
 raise "version assignment not found in #{path}" if updated == text
 
 File.write(path, updated)
+
+lock_path = File.expand_path('../Gemfile.lock', __dir__)
+lock = File.read(lock_path)
+lock_updated = lock.gsub(/^( *)salable-sdk \([^)]+\)/, "\\1salable-sdk (#{version})")
+raise "salable-sdk version not found in #{lock_path}" if lock_updated == lock
+
+File.write(lock_path, lock_updated)
