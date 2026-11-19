@@ -95,7 +95,7 @@ module Salable
                         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
                         attr_accessor :limit
                         ## 
-                        # Returns only subscription plans belonging to this owner.
+                        # Returns only subscription plans belonging to this owner ID or value.
                         attr_accessor :owner
                         ## 
                         # Accepts a comma-separated list of plan IDs. Returns subscription plans linked to any of the specified plan IDs.

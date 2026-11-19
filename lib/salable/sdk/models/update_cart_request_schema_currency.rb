@@ -1,148 +1,90 @@
+require 'microsoft_kiota_abstractions'
+require_relative './models'
+
 module Salable
     module SDK
         module Models
             ## 
-            # The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. Omit this property to leave the currency unchanged, or set it to `null` to clear the cart currency.
-            UpdateCartRequestSchemaCurrency = {
-                USD: :USD,
-                AED: :AED,
-                AFN: :AFN,
-                ALL: :ALL,
-                AMD: :AMD,
-                ANG: :ANG,
-                AOA: :AOA,
-                ARS: :ARS,
-                AUD: :AUD,
-                AWG: :AWG,
-                AZN: :AZN,
-                BAM: :BAM,
-                BBD: :BBD,
-                BDT: :BDT,
-                BGN: :BGN,
-                BIF: :BIF,
-                BMD: :BMD,
-                BND: :BND,
-                BOB: :BOB,
-                BRL: :BRL,
-                BSD: :BSD,
-                BWP: :BWP,
-                BYN: :BYN,
-                BZD: :BZD,
-                CAD: :CAD,
-                CDF: :CDF,
-                CHF: :CHF,
-                CLP: :CLP,
-                CNY: :CNY,
-                COP: :COP,
-                CRC: :CRC,
-                CVE: :CVE,
-                CZK: :CZK,
-                DJF: :DJF,
-                DKK: :DKK,
-                DOP: :DOP,
-                DZD: :DZD,
-                EGP: :EGP,
-                ETB: :ETB,
-                EUR: :EUR,
-                FJD: :FJD,
-                FKP: :FKP,
-                GBP: :GBP,
-                GEL: :GEL,
-                GIP: :GIP,
-                GMD: :GMD,
-                GNF: :GNF,
-                GTQ: :GTQ,
-                GYD: :GYD,
-                HKD: :HKD,
-                HNL: :HNL,
-                HTG: :HTG,
-                HUF: :HUF,
-                IDR: :IDR,
-                ILS: :ILS,
-                INR: :INR,
-                ISK: :ISK,
-                JMD: :JMD,
-                JPY: :JPY,
-                KES: :KES,
-                KGS: :KGS,
-                KHR: :KHR,
-                KMF: :KMF,
-                KRW: :KRW,
-                KYD: :KYD,
-                KZT: :KZT,
-                LAK: :LAK,
-                LBP: :LBP,
-                LKR: :LKR,
-                LRD: :LRD,
-                LSL: :LSL,
-                MAD: :MAD,
-                MDL: :MDL,
-                MGA: :MGA,
-                MKD: :MKD,
-                MMK: :MMK,
-                MNT: :MNT,
-                MOP: :MOP,
-                MUR: :MUR,
-                MVR: :MVR,
-                MWK: :MWK,
-                MXN: :MXN,
-                MYR: :MYR,
-                MZN: :MZN,
-                NAD: :NAD,
-                NGN: :NGN,
-                NIO: :NIO,
-                NOK: :NOK,
-                NPR: :NPR,
-                NZD: :NZD,
-                PAB: :PAB,
-                PEN: :PEN,
-                PGK: :PGK,
-                PHP: :PHP,
-                PKR: :PKR,
-                PLN: :PLN,
-                PYG: :PYG,
-                QAR: :QAR,
-                RON: :RON,
-                RSD: :RSD,
-                RUB: :RUB,
-                RWF: :RWF,
-                SAR: :SAR,
-                SBD: :SBD,
-                SCR: :SCR,
-                SEK: :SEK,
-                SGD: :SGD,
-                SHP: :SHP,
-                SLE: :SLE,
-                SOS: :SOS,
-                SRD: :SRD,
-                STD: :STD,
-                SZL: :SZL,
-                THB: :THB,
-                TJS: :TJS,
-                TOP: :TOP,
-                TRY: :TRY,
-                TTD: :TTD,
-                TWD: :TWD,
-                TZS: :TZS,
-                UAH: :UAH,
-                UGX: :UGX,
-                UYU: :UYU,
-                UZS: :UZS,
-                VND: :VND,
-                VUV: :VUV,
-                WST: :WST,
-                XAF: :XAF,
-                XCD: :XCD,
-                XCG: :XCG,
-                XOF: :XOF,
-                XPF: :XPF,
-                YER: :YER,
-                ZAR: :ZAR,
-                ZMW: :ZMW,
-                BHD: :BHD,
-                KWD: :KWD,
-                OMR: :OMR,
-            }
+            # Composed type wrapper for classes string, UpdateCartRequestSchemaCurrencyMember1
+            class UpdateCartRequestSchemaCurrency
+                include MicrosoftKiotaAbstractions::Parsable
+                ## 
+                # Composed type representation for type string
+                @string
+                ## 
+                # Composed type representation for type UpdateCartRequestSchemaCurrencyMember1
+                @update_cart_request_schema_currency_member1
+                ## 
+                ## Creates a new instance of the appropriate class based on discriminator value
+                ## @param parse_node The parse node to use to read the discriminator value and create the object
+                ## @return a update_cart_request_schema_currency
+                ## 
+                def self.create_from_discriminator_value(parse_node)
+                    raise StandardError, 'parse_node cannot be null' if parse_node.nil?
+                    result = UpdateCartRequestSchemaCurrency.new
+                    val_string = parse_node.get_string_value()
+                    if !val_string.nil?
+                        result.string = val_string
+                    else
+                        result.update_cart_request_schema_currency_member1 = UpdateCartRequestSchemaCurrencyMember1.new
+                    end
+                    return result
+                end
+                ## 
+                ## The deserialization information for the current model
+                ## @return a i_dictionary
+                ## 
+                def get_field_deserializers()
+                    if @update_cart_request_schema_currency_member1
+                        return MicrosoftKiotaAbstractions::ParseNodeHelper.merge_deserializers_for_intersection_wrapper(@update_cart_request_schema_currency_member1)
+                    end
+                    return {}
+                end
+                ## 
+                ## Serializes information the current object
+                ## @param writer Serialization writer to use to serialize this model
+                ## @return a void
+                ## 
+                def serialize(writer)
+                    raise StandardError, 'writer cannot be null' if writer.nil?
+                    if !@string.nil?
+                        writer.write_string_value(nil, @string)
+                    else
+                        composed_values = [@update_cart_request_schema_currency_member1].compact
+                        writer.write_object_value(nil, *composed_values) unless composed_values.empty?
+                    end
+                end
+                ## 
+                ## Gets the string property value. Composed type representation for type string
+                ## @return a string
+                ## 
+                def string
+                    return @string
+                end
+                ## 
+                ## Sets the string property value. Composed type representation for type string
+                ## @param value Value to set for the string property.
+                ## @return a void
+                ## 
+                def string=(value)
+                    @string = value
+                end
+                ## 
+                ## Gets the UpdateCartRequestSchema_currencyMember1 property value. Composed type representation for type UpdateCartRequestSchemaCurrencyMember1
+                ## @return a update_cart_request_schema_currency_member1
+                ## 
+                def update_cart_request_schema_currency_member1
+                    return @update_cart_request_schema_currency_member1
+                end
+                ## 
+                ## Sets the UpdateCartRequestSchema_currencyMember1 property value. Composed type representation for type UpdateCartRequestSchemaCurrencyMember1
+                ## @param value Value to set for the UpdateCartRequestSchema_currencyMember1 property.
+                ## @return a void
+                ## 
+                def update_cart_request_schema_currency_member1=(value)
+                    @update_cart_request_schema_currency_member1 = value
+                end
+            end
         end
     end
 end

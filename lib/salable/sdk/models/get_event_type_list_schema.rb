@@ -4,11 +4,8 @@ require_relative './models'
 module Salable
     module SDK
         module Models
-            class GetSubscriptionPlanDetailSchemaDataPlanEntitleme
-                include MicrosoftKiotaAbstractions::AdditionalDataHolder, MicrosoftKiotaAbstractions::Parsable
-                ## 
-                # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-                @additional_data
+            class GetEventTypeListSchema
+                include MicrosoftKiotaAbstractions::Parsable
                 ## 
                 # The data property
                 @data
@@ -16,45 +13,26 @@ module Salable
                 # The hasMore property
                 @has_more
                 ## 
-                # The path property
-                @path
+                # The nextCursor property
+                @next_cursor
+                ## 
+                # The previousCursor property
+                @previous_cursor
                 ## 
                 # The type property
                 @type
                 ## 
-                ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-                ## @return a i_dictionary
-                ## 
-                def additional_data
-                    return @additional_data
-                end
-                ## 
-                ## Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-                ## @param value Value to set for the AdditionalData property.
-                ## @return a void
-                ## 
-                def additional_data=(value)
-                    @additional_data = value
-                end
-                ## 
-                ## Instantiates a new GetSubscriptionPlanDetailSchemaDataPlanEntitleme and sets the default values.
-                ## @return a void
-                ## 
-                def initialize()
-                    @additional_data = Hash.new
-                end
-                ## 
                 ## Creates a new instance of the appropriate class based on discriminator value
                 ## @param parse_node The parse node to use to read the discriminator value and create the object
-                ## @return a get_subscription_plan_detail_schema_data_plan_entitleme
+                ## @return a get_event_type_list_schema
                 ## 
                 def self.create_from_discriminator_value(parse_node)
                     raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                    return GetSubscriptionPlanDetailSchemaDataPlanEntitleme.new
+                    return GetEventTypeListSchema.new
                 end
                 ## 
                 ## Gets the data property value. The data property
-                ## @return a data_plan_entitlements_data
+                ## @return a get_event_type_list_schema_data
                 ## 
                 def data
                     return @data
@@ -73,9 +51,10 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "data" => lambda {|n| @data = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::DataPlanEntitlementsData.create_from_discriminator_value(pn) }) },
+                        "data" => lambda {|n| @data = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::GetEventTypeListSchemaData.create_from_discriminator_value(pn) }) },
                         "hasMore" => lambda {|n| @has_more = n.get_boolean_value() },
-                        "path" => lambda {|n| @path = n.get_string_value() },
+                        "nextCursor" => lambda {|n| @next_cursor = n.get_string_value() },
+                        "previousCursor" => lambda {|n| @previous_cursor = n.get_string_value() },
                         "type" => lambda {|n| @type = n.get_string_value() },
                     }
                 end
@@ -95,19 +74,34 @@ module Salable
                     @has_more = value
                 end
                 ## 
-                ## Gets the path property value. The path property
+                ## Gets the nextCursor property value. The nextCursor property
                 ## @return a string
                 ## 
-                def path
-                    return @path
+                def next_cursor
+                    return @next_cursor
                 end
                 ## 
-                ## Sets the path property value. The path property
-                ## @param value Value to set for the path property.
+                ## Sets the nextCursor property value. The nextCursor property
+                ## @param value Value to set for the nextCursor property.
                 ## @return a void
                 ## 
-                def path=(value)
-                    @path = value
+                def next_cursor=(value)
+                    @next_cursor = value
+                end
+                ## 
+                ## Gets the previousCursor property value. The previousCursor property
+                ## @return a string
+                ## 
+                def previous_cursor
+                    return @previous_cursor
+                end
+                ## 
+                ## Sets the previousCursor property value. The previousCursor property
+                ## @param value Value to set for the previousCursor property.
+                ## @return a void
+                ## 
+                def previous_cursor=(value)
+                    @previous_cursor = value
                 end
                 ## 
                 ## Serializes information the current object
@@ -118,9 +112,9 @@ module Salable
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_collection_of_object_values("data", @data)
                     writer.write_boolean_value("hasMore", @has_more)
-                    writer.write_string_value("path", @path)
+                    writer.write_string_value("nextCursor", @next_cursor)
+                    writer.write_string_value("previousCursor", @previous_cursor)
                     writer.write_string_value("type", @type)
-                    writer.write_additional_data(@additional_data)
                 end
                 ## 
                 ## Gets the type property value. The type property

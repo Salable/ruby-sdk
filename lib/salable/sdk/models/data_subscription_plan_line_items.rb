@@ -29,7 +29,7 @@ module Salable
                 end
                 ## 
                 ## Gets the data property value. The data property
-                ## @return a api_subscription_plans_id_get_data_subscription_plan_lin
+                ## @return a api_subscription_plans_id_get_data_subscriptio2
                 ## 
                 def data
                     return @data
@@ -48,7 +48,7 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "data" => lambda {|n| @data = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::ApiSubscriptionPlansIdGetDataSubscriptionPlanLin.create_from_discriminator_value(pn) }) },
+                        "data" => lambda {|n| @data = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::ApiSubscriptionPlansIdGetDataSubscriptio2.create_from_discriminator_value(pn) }) },
                         "hasMore" => lambda {|n| @has_more = n.get_boolean_value() },
                         "path" => lambda {|n| @path = n.get_string_value() },
                         "type" => lambda {|n| @type = n.get_string_value() },

@@ -10,7 +10,7 @@ module Salable
                 # The grantees property
                 @grantees
                 ## 
-                # The id property
+                # Deprecated: this property is no longer required and will be removed in the next API version.
                 @id
                 ## 
                 # The name property
@@ -51,14 +51,14 @@ module Salable
                     @grantees = value
                 end
                 ## 
-                ## Gets the id property value. The id property
+                ## Gets the id property value. Deprecated: this property is no longer required and will be removed in the next API version.
                 ## @return a string
                 ## 
                 def id
                     return @id
                 end
                 ## 
-                ## Sets the id property value. The id property
+                ## Sets the id property value. Deprecated: this property is no longer required and will be removed in the next API version.
                 ## @param value Value to set for the id property.
                 ## @return a void
                 ## 

@@ -4,14 +4,17 @@ require_relative './models'
 module Salable
     module SDK
         module Models
-            class RecordsData
+            class GetEventTypeListSchemaData
                 include MicrosoftKiotaAbstractions::Parsable
-                ## 
-                # The count property
-                @count
                 ## 
                 # The createdAt property
                 @created_at
+                ## 
+                # The deletedAt property
+                @deleted_at
+                ## 
+                # The event property
+                @event
                 ## 
                 # The id property
                 @id
@@ -19,32 +22,11 @@ module Salable
                 # The organisation property
                 @organisation
                 ## 
-                # The ownerId property
-                @owner_id
-                ## 
-                # The recordedAt property
-                @recorded_at
-                ## 
                 # The updatedAt property
                 @updated_at
                 ## 
-                # The usageId property
-                @usage_id
-                ## 
-                ## Gets the count property value. The count property
-                ## @return a integer
-                ## 
-                def count
-                    return @count
-                end
-                ## 
-                ## Sets the count property value. The count property
-                ## @param value Value to set for the count property.
-                ## @return a void
-                ## 
-                def count=(value)
-                    @count = value
-                end
+                # The webhookId property
+                @webhook_id
                 ## 
                 ## Gets the createdAt property value. The createdAt property
                 ## @return a string
@@ -63,11 +45,41 @@ module Salable
                 ## 
                 ## Creates a new instance of the appropriate class based on discriminator value
                 ## @param parse_node The parse node to use to read the discriminator value and create the object
-                ## @return a records_data
+                ## @return a get_event_type_list_schema_data
                 ## 
                 def self.create_from_discriminator_value(parse_node)
                     raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                    return RecordsData.new
+                    return GetEventTypeListSchemaData.new
+                end
+                ## 
+                ## Gets the deletedAt property value. The deletedAt property
+                ## @return a string
+                ## 
+                def deleted_at
+                    return @deleted_at
+                end
+                ## 
+                ## Sets the deletedAt property value. The deletedAt property
+                ## @param value Value to set for the deletedAt property.
+                ## @return a void
+                ## 
+                def deleted_at=(value)
+                    @deleted_at = value
+                end
+                ## 
+                ## Gets the event property value. The event property
+                ## @return a get_event_type_list_schema_data_event
+                ## 
+                def event
+                    return @event
+                end
+                ## 
+                ## Sets the event property value. The event property
+                ## @param value Value to set for the event property.
+                ## @return a void
+                ## 
+                def event=(value)
+                    @event = value
                 end
                 ## 
                 ## The deserialization information for the current model
@@ -75,14 +87,13 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "count" => lambda {|n| @count = n.get_number_value() },
                         "createdAt" => lambda {|n| @created_at = n.get_string_value() },
+                        "deletedAt" => lambda {|n| @deleted_at = n.get_string_value() },
+                        "event" => lambda {|n| @event = n.get_object_value(lambda {|pn| Salable::SDK::Models::GetEventTypeListSchemaDataEvent.create_from_discriminator_value(pn) }) },
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "organisation" => lambda {|n| @organisation = n.get_string_value() },
-                        "ownerId" => lambda {|n| @owner_id = n.get_string_value() },
-                        "recordedAt" => lambda {|n| @recorded_at = n.get_object_value(lambda {|pn| Salable::SDK::Models::RecordsDataRecordedAt.create_from_discriminator_value(pn) }) },
                         "updatedAt" => lambda {|n| @updated_at = n.get_string_value() },
-                        "usageId" => lambda {|n| @usage_id = n.get_string_value() },
+                        "webhookId" => lambda {|n| @webhook_id = n.get_string_value() },
                     }
                 end
                 ## 
@@ -116,50 +127,19 @@ module Salable
                     @organisation = value
                 end
                 ## 
-                ## Gets the ownerId property value. The ownerId property
-                ## @return a string
-                ## 
-                def owner_id
-                    return @owner_id
-                end
-                ## 
-                ## Sets the ownerId property value. The ownerId property
-                ## @param value Value to set for the ownerId property.
-                ## @return a void
-                ## 
-                def owner_id=(value)
-                    @owner_id = value
-                end
-                ## 
-                ## Gets the recordedAt property value. The recordedAt property
-                ## @return a records_data_recorded_at
-                ## 
-                def recorded_at
-                    return @recorded_at
-                end
-                ## 
-                ## Sets the recordedAt property value. The recordedAt property
-                ## @param value Value to set for the recordedAt property.
-                ## @return a void
-                ## 
-                def recorded_at=(value)
-                    @recorded_at = value
-                end
-                ## 
                 ## Serializes information the current object
                 ## @param writer Serialization writer to use to serialize this model
                 ## @return a void
                 ## 
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
-                    writer.write_number_value("count", @count)
                     writer.write_string_value("createdAt", @created_at)
+                    writer.write_string_value("deletedAt", @deleted_at)
+                    writer.write_object_value("event", @event)
                     writer.write_string_value("id", @id)
                     writer.write_string_value("organisation", @organisation)
-                    writer.write_string_value("ownerId", @owner_id)
-                    writer.write_object_value("recordedAt", @recorded_at)
                     writer.write_string_value("updatedAt", @updated_at)
-                    writer.write_string_value("usageId", @usage_id)
+                    writer.write_string_value("webhookId", @webhook_id)
                 end
                 ## 
                 ## Gets the updatedAt property value. The updatedAt property
@@ -177,19 +157,19 @@ module Salable
                     @updated_at = value
                 end
                 ## 
-                ## Gets the usageId property value. The usageId property
+                ## Gets the webhookId property value. The webhookId property
                 ## @return a string
                 ## 
-                def usage_id
-                    return @usage_id
+                def webhook_id
+                    return @webhook_id
                 end
                 ## 
-                ## Sets the usageId property value. The usageId property
-                ## @param value Value to set for the usageId property.
+                ## Sets the webhookId property value. The webhookId property
+                ## @param value Value to set for the webhookId property.
                 ## @return a void
                 ## 
-                def usage_id=(value)
-                    @usage_id = value
+                def webhook_id=(value)
+                    @webhook_id = value
                 end
             end
         end

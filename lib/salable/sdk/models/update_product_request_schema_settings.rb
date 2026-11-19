@@ -33,6 +33,9 @@ module Salable
                 # URL to redirect customers to after a successful checkout.
                 @success_url
                 ## 
+                # The default for whether a card is required at checkout for plans under this product. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless.
+                @trial_card_behaviour
+                ## 
                 ## Gets the allowPromoCodes property value. Whether to allow customers to enter promotional codes during checkout.
                 ## @return a boolean
                 ## 
@@ -145,6 +148,7 @@ module Salable
                         "collectShippingAddress" => lambda {|n| @collect_shipping_address = n.get_boolean_value() },
                         "pastDueEntitlements" => lambda {|n| @past_due_entitlements = n.get_boolean_value() },
                         "successUrl" => lambda {|n| @success_url = n.get_string_value() },
+                        "trialCardBehaviour" => lambda {|n| @trial_card_behaviour = n.get_enum_value(Salable::SDK::Models::UpdateProductRequestSchemaSettingsTrialCardBehaviour) },
                     }
                 end
                 ## 
@@ -177,6 +181,7 @@ module Salable
                     writer.write_boolean_value("collectShippingAddress", @collect_shipping_address)
                     writer.write_boolean_value("pastDueEntitlements", @past_due_entitlements)
                     writer.write_string_value("successUrl", @success_url)
+                    writer.write_enum_value("trialCardBehaviour", @trial_card_behaviour)
                 end
                 ## 
                 ## Gets the successUrl property value. URL to redirect customers to after a successful checkout.
@@ -192,6 +197,21 @@ module Salable
                 ## 
                 def success_url=(value)
                     @success_url = value
+                end
+                ## 
+                ## Gets the trialCardBehaviour property value. The default for whether a card is required at checkout for plans under this product. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless.
+                ## @return a update_product_request_schema_settings_trial_card_behaviour
+                ## 
+                def trial_card_behaviour
+                    return @trial_card_behaviour
+                end
+                ## 
+                ## Sets the trialCardBehaviour property value. The default for whether a card is required at checkout for plans under this product. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless.
+                ## @param value Value to set for the trialCardBehaviour property.
+                ## @return a void
+                ## 
+                def trial_card_behaviour=(value)
+                    @trial_card_behaviour = value
                 end
             end
         end

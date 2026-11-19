@@ -23,7 +23,7 @@ module Salable
                             super(path_parameters, request_adapter, "{+baseurl}/api/tokens/consume")
                         end
                         ## 
-                        ## Consume a specified amount of tokens for an owner. Supports idempotency keys to prevent duplicate consumption.
+                        ## Consume a specified amount of tokens for an owner with a positive balance. Partial consumption is allowed if the current positive balance cannot cover the specified amount with the difference tracked as an overage. Supports idempotency keys to prevent duplicate consumption.
                         ## @param body The request body
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a Fiber of void
@@ -46,7 +46,7 @@ module Salable
                             return @request_adapter.send_no_response_content_async(request_info, error_mapping)
                         end
                         ## 
-                        ## Consume a specified amount of tokens for an owner. Supports idempotency keys to prevent duplicate consumption.
+                        ## Consume a specified amount of tokens for an owner with a positive balance. Partial consumption is allowed if the current positive balance cannot cover the specified amount with the difference tracked as an overage. Supports idempotency keys to prevent duplicate consumption.
                         ## @param body The request body
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a request_information

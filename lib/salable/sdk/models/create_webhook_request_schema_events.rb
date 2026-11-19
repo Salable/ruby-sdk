@@ -9,6 +9,10 @@ module Salable
                 Usage_recorded: :Usage_recorded,
                 Receipt_created: :Receipt_created,
                 Owner_updated: :Owner_updated,
+                Tokens_accrued: :Tokens_accrued,
+                Tokens_consumed: :Tokens_consumed,
+                Tokens_overage: :Tokens_overage,
+                Tokens_expired: :Tokens_expired,
             }
         end
     end

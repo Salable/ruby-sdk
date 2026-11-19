@@ -36,7 +36,7 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/receipts{?after*,before*,expand,limit*,lineItems,owner,search*,sort*,subscriptionId*}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/receipts{?after*,before*,expand,limit*,lineItems,owner,search*,sort*,subscription*,subscriptionId*}")
                     end
                     ## 
                     ## List Receipts
@@ -94,12 +94,21 @@ module Salable
                         ## 
                         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
                         attr_accessor :limit
+                        ## 
+                        # Filter by line item ID. Accepts a comma-separated list of line item IDs.
                         attr_accessor :line_items
+                        ## 
+                        # Filter by owner ID. Accepts a comma-separated list of owner IDs.
                         attr_accessor :owner
+                        ## 
+                        # Search by receipt ID, owner ID or value, receipt item ID, or line item ID or name.
                         attr_accessor :search
                         attr_accessor :sort
                         ## 
                         # Returns only receipts linked to this subscription ID.
+                        attr_accessor :subscription
+                        ## 
+                        # Deprecated: use `subscription` instead.
                         attr_accessor :subscription_id
 
                         ## 

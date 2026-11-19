@@ -107,7 +107,7 @@ module Salable
                         "nickname" => lambda {|n| @nickname = n.get_string_value() },
                         "priceType" => lambda {|n| @price_type = n.get_string_value() },
                         "slug" => lambda {|n| @slug = n.get_string_value() },
-                        "tiersMode" => lambda {|n| @tiers_mode = n.get_enum_value(Salable::SDK::Models::UpdateLineItemRequestSchemaPerSeatTiersMode) },
+                        "tiersMode" => lambda {|n| @tiers_mode = n.get_object_value(lambda {|pn| Salable::SDK::Models::UpdateLineItemRequestSchemaPerSeatTiersMode.create_from_discriminator_value(pn) }) },
                     }
                 end
                 ## 
@@ -248,7 +248,7 @@ module Salable
                     writer.write_string_value("nickname", @nickname)
                     writer.write_string_value("priceType", @price_type)
                     writer.write_string_value("slug", @slug)
-                    writer.write_enum_value("tiersMode", @tiers_mode)
+                    writer.write_object_value("tiersMode", @tiers_mode)
                 end
                 ## 
                 ## Gets the slug property value. The slug property

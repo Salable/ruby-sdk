@@ -13,7 +13,7 @@ module Salable
                 # The name property
                 @name
                 ## 
-                # The owner property
+                # An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
                 @owner
                 ## 
                 ## Creates a new instance of the appropriate class based on discriminator value
@@ -30,14 +30,14 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "grantees" => lambda {|n| @grantees = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::Grantees.create_from_discriminator_value(pn) }) },
+                        "grantees" => lambda {|n| @grantees = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::CreateGroupRequestSchemaGrantees.create_from_discriminator_value(pn) }) },
                         "name" => lambda {|n| @name = n.get_string_value() },
                         "owner" => lambda {|n| @owner = n.get_string_value() },
                     }
                 end
                 ## 
                 ## Gets the grantees property value. Create new or connect existing grantees to the group. To connect an existing grantee use it's granteeId value.
-                ## @return a grantees
+                ## @return a create_group_request_schema_grantees
                 ## 
                 def grantees
                     return @grantees
@@ -66,14 +66,14 @@ module Salable
                     @name = value
                 end
                 ## 
-                ## Gets the owner property value. The owner property
+                ## Gets the owner property value. An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
                 ## @return a string
                 ## 
                 def owner
                     return @owner
                 end
                 ## 
-                ## Sets the owner property value. The owner property
+                ## Sets the owner property value. An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
                 ## @param value Value to set for the owner property.
                 ## @return a void
                 ## 

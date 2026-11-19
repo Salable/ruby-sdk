@@ -76,6 +76,8 @@ module Salable
                         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
                         attr_accessor :limit
                         attr_accessor :meter_slug
+                        ## 
+                        # Owner ID or value to filter usage records by.
                         attr_accessor :owner
                         attr_accessor :sort
                         attr_accessor :status

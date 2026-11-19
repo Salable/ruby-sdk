@@ -4,7 +4,7 @@ require_relative './models'
 module Salable
     module SDK
         module Models
-            class RecordsList
+            class ApiSubscriptionPlansIdGetDataPlanEntitlementsLis
                 include MicrosoftKiotaAbstractions::AdditionalDataHolder, MicrosoftKiotaAbstractions::Parsable
                 ## 
                 # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -37,7 +37,7 @@ module Salable
                     @additional_data = value
                 end
                 ## 
-                ## Instantiates a new RecordsList and sets the default values.
+                ## Instantiates a new ApiSubscriptionPlansIdGetDataPlanEntitlementsLis and sets the default values.
                 ## @return a void
                 ## 
                 def initialize()
@@ -46,15 +46,15 @@ module Salable
                 ## 
                 ## Creates a new instance of the appropriate class based on discriminator value
                 ## @param parse_node The parse node to use to read the discriminator value and create the object
-                ## @return a records_list
+                ## @return a api_subscription_plans_id_get_data_plan_entitlements_lis
                 ## 
                 def self.create_from_discriminator_value(parse_node)
                     raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                    return RecordsList.new
+                    return ApiSubscriptionPlansIdGetDataPlanEntitlementsLis.new
                 end
                 ## 
                 ## Gets the data property value. The data property
-                ## @return a records_data
+                ## @return a get_data_plan_entitlements_data
                 ## 
                 def data
                     return @data
@@ -73,7 +73,7 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "data" => lambda {|n| @data = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::RecordsData.create_from_discriminator_value(pn) }) },
+                        "data" => lambda {|n| @data = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::GetDataPlanEntitlementsData.create_from_discriminator_value(pn) }) },
                         "hasMore" => lambda {|n| @has_more = n.get_boolean_value() },
                         "path" => lambda {|n| @path = n.get_string_value() },
                         "type" => lambda {|n| @type = n.get_string_value() },

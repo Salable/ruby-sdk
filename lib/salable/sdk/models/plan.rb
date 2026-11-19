@@ -40,6 +40,9 @@ module Salable
                 # The productId property
                 @product_id
                 ## 
+                # The tierTag property
+                @tier_tag
+                ## 
                 # The tierTagId property
                 @tier_tag_id
                 ## 
@@ -125,6 +128,7 @@ module Salable
                         "organisation" => lambda {|n| @organisation = n.get_string_value() },
                         "product" => lambda {|n| @product = n.get_object_value(lambda {|pn| Salable::SDK::Models::ProductObject.create_from_discriminator_value(pn) }) },
                         "productId" => lambda {|n| @product_id = n.get_string_value() },
+                        "tierTag" => lambda {|n| @tier_tag = n.get_object_value(lambda {|pn| Salable::SDK::Models::PlanTierTag.create_from_discriminator_value(pn) }) },
                         "tierTagId" => lambda {|n| @tier_tag_id = n.get_string_value() },
                         "trialPeriodDays" => lambda {|n| @trial_period_days = n.get_number_value() },
                         "updatedAt" => lambda {|n| @updated_at = n.get_string_value() },
@@ -267,10 +271,26 @@ module Salable
                     writer.write_string_value("organisation", @organisation)
                     writer.write_object_value("product", @product)
                     writer.write_string_value("productId", @product_id)
+                    writer.write_object_value("tierTag", @tier_tag)
                     writer.write_string_value("tierTagId", @tier_tag_id)
                     writer.write_number_value("trialPeriodDays", @trial_period_days)
                     writer.write_string_value("updatedAt", @updated_at)
                     writer.write_additional_data(@additional_data)
+                end
+                ## 
+                ## Gets the tierTag property value. The tierTag property
+                ## @return a plan_tier_tag
+                ## 
+                def tier_tag
+                    return @tier_tag
+                end
+                ## 
+                ## Sets the tierTag property value. The tierTag property
+                ## @param value Value to set for the tierTag property.
+                ## @return a void
+                ## 
+                def tier_tag=(value)
+                    @tier_tag = value
                 end
                 ## 
                 ## Gets the tierTagId property value. The tierTagId property

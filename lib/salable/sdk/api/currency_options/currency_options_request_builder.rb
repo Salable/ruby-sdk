@@ -30,7 +30,7 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/currency-options{?after*,before*,expand,limit*,priceId*}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/currency-options{?after*,before*,expand,limit*,price*,priceId*}")
                     end
                     ## 
                     ## List Currency Options
@@ -90,6 +90,9 @@ module Salable
                         attr_accessor :limit
                         ## 
                         # Returns only currency options linked to this price ID.
+                        attr_accessor :price
+                        ## 
+                        # Deprecated: use `price` instead.
                         attr_accessor :price_id
 
                         ## 

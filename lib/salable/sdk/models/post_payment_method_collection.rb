@@ -2,7 +2,7 @@ module Salable
     module SDK
         module Models
             ## 
-            # Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+            # Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
             PostPaymentMethodCollection = {
                 Always: :Always,
                 If_required: :If_required,

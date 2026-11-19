@@ -23,7 +23,7 @@ module Salable
                             super(path_parameters, request_adapter, "{+baseurl}/api/entitlements/check?granteeId={granteeId}{&owner*}")
                         end
                         ## 
-                        ## Unlock features in your product by checking what the grantee has access to.
+                        ## Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a Fiber of check_entitlements_schema
                         ## 
@@ -42,7 +42,7 @@ module Salable
                             return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::CheckEntitlementsSchema.create_from_discriminator_value(pn) }, error_mapping)
                         end
                         ## 
-                        ## Unlock features in your product by checking what the grantee has access to.
+                        ## Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a request_information
                         ## 
@@ -70,9 +70,11 @@ module Salable
                         end
 
                         ## 
-                        # Unlock features in your product by checking what the grantee has access to.
+                        # Unlock features in your product by checking what the grantee has access to. When an owner is provided, relevant meter and token slugs are included as typed entries.
                         class CheckRequestBuilderGetQueryParameters
                             attr_accessor :grantee_id
+                            ## 
+                            # Owner value to scope the entitlement check to.
                             attr_accessor :owner
 
                             ## 

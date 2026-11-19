@@ -7,7 +7,7 @@ module Salable
             class UpdateSubscriptionItemsRequestSchema
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # The list of plan changes to apply to the subscription.
+                # The list of plan changes to apply to the subscription. Maximum of 100 items per request.
                 @items
                 ## 
                 # Controls how Stripe handles proration when items change mid-billing-period. Required for paid subscriptions; not applicable to Salable-only subscriptions. One of `always_invoice`, `create_prorations`, `none`.
@@ -32,14 +32,14 @@ module Salable
                     }
                 end
                 ## 
-                ## Gets the items property value. The list of plan changes to apply to the subscription.
+                ## Gets the items property value. The list of plan changes to apply to the subscription. Maximum of 100 items per request.
                 ## @return a update_subscription_items_request_schema_items
                 ## 
                 def items
                     return @items
                 end
                 ## 
-                ## Sets the items property value. The list of plan changes to apply to the subscription.
+                ## Sets the items property value. The list of plan changes to apply to the subscription. Maximum of 100 items per request.
                 ## @param value Value to set for the items property.
                 ## @return a void
                 ## 

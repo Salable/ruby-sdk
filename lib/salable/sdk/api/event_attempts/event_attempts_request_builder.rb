@@ -18,7 +18,7 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/event-attempts{?after*,before*,destinationId*,limit*}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/event-attempts{?after*,before*,destination*,destinationId*,limit*}")
                     end
                     ## 
                     ## List Event Attempts
@@ -72,6 +72,11 @@ module Salable
                     class EventAttemptsRequestBuilderGetQueryParameters
                         attr_accessor :after
                         attr_accessor :before
+                        ## 
+                        # Filter by destination ID.
+                        attr_accessor :destination
+                        ## 
+                        # Deprecated: use `destination` instead.
                         attr_accessor :destination_id
                         ## 
                         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.

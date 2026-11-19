@@ -7,10 +7,10 @@ module Salable
             class CreateGranteeRequestSchema
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # The granteeId property
+                # The ID of the entity receiving access in your system, like a user ID or workspace ID.
                 @grantee_id
                 ## 
-                # The name property
+                # A readable name to identify the grantee.
                 @name
                 ## 
                 ## Creates a new instance of the appropriate class based on discriminator value
@@ -32,14 +32,14 @@ module Salable
                     }
                 end
                 ## 
-                ## Gets the granteeId property value. The granteeId property
+                ## Gets the granteeId property value. The ID of the entity receiving access in your system, like a user ID or workspace ID.
                 ## @return a string
                 ## 
                 def grantee_id
                     return @grantee_id
                 end
                 ## 
-                ## Sets the granteeId property value. The granteeId property
+                ## Sets the granteeId property value. The ID of the entity receiving access in your system, like a user ID or workspace ID.
                 ## @param value Value to set for the granteeId property.
                 ## @return a void
                 ## 
@@ -47,14 +47,14 @@ module Salable
                     @grantee_id = value
                 end
                 ## 
-                ## Gets the name property value. The name property
+                ## Gets the name property value. A readable name to identify the grantee.
                 ## @return a string
                 ## 
                 def name
                     return @name
                 end
                 ## 
-                ## Sets the name property value. The name property
+                ## Sets the name property value. A readable name to identify the grantee.
                 ## @param value Value to set for the name property.
                 ## @return a void
                 ## 

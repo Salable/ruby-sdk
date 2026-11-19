@@ -56,7 +56,7 @@ module Salable
                     return {
                         "cartId" => lambda {|n| @cart_id = n.get_string_value() },
                         "grantee" => lambda {|n| @grantee = n.get_string_value() },
-                        "interval" => lambda {|n| @interval = n.get_enum_value(Salable::SDK::Models::CreateCartItemRequestSchemaInterval) },
+                        "interval" => lambda {|n| @interval = n.get_object_value(lambda {|pn| Salable::SDK::Models::CreateCartItemRequestSchemaInterval.create_from_discriminator_value(pn) }) },
                         "intervalCount" => lambda {|n| @interval_count = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
                         "metadata" => lambda {|n| @metadata = n.get_object_value(lambda {|pn| Salable::SDK::Models::CreateCartItemRequestSchemaMetadata2.create_from_discriminator_value(pn) }) },
                         "planId" => lambda {|n| @plan_id = n.get_string_value() },
@@ -146,7 +146,7 @@ module Salable
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_string_value("cartId", @cart_id)
                     writer.write_string_value("grantee", @grantee)
-                    writer.write_enum_value("interval", @interval)
+                    writer.write_object_value("interval", @interval)
                     writer.write_object_value("intervalCount", @interval_count)
                     writer.write_object_value("metadata", @metadata)
                     writer.write_string_value("planId", @plan_id)

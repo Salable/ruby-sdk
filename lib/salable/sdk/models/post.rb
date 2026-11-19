@@ -49,7 +49,7 @@ module Salable
                 # The unique identifier for the owner who will purchase the subscription
                 @owner
                 ## 
-                # Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+                # Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
                 @payment_method_collection
                 ## 
                 # The unique identifier of the plan to checkout
@@ -220,7 +220,7 @@ module Salable
                         "discounts" => lambda {|n| @discounts = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::PostDiscounts.create_from_discriminator_value(pn) }) },
                         "email" => lambda {|n| @email = n.get_string_value() },
                         "grantee" => lambda {|n| @grantee = n.get_string_value() },
-                        "interval" => lambda {|n| @interval = n.get_enum_value(Salable::SDK::Models::PostInterval) },
+                        "interval" => lambda {|n| @interval = n.get_object_value(lambda {|pn| Salable::SDK::Models::PostInterval.create_from_discriminator_value(pn) }) },
                         "intervalCount" => lambda {|n| @interval_count = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
                         "metadata" => lambda {|n| @metadata = n.get_object_value(lambda {|pn| Salable::SDK::Models::ApiCheckoutPostMetadata.create_from_discriminator_value(pn) }) },
                         "owner" => lambda {|n| @owner = n.get_string_value() },
@@ -306,14 +306,14 @@ module Salable
                     @owner = value
                 end
                 ## 
-                ## Gets the paymentMethodCollection property value. Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+                ## Gets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
                 ## @return a post_payment_method_collection
                 ## 
                 def payment_method_collection
                     return @payment_method_collection
                 end
                 ## 
-                ## Sets the paymentMethodCollection property value. Controls whether Stripe always collects a payment method for subscription Checkout or only collects one when payment is due. If any plans contain one-off line items, the payment method collection will fallback to `always`. Defaults to `always`.
+                ## Sets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
                 ## @param value Value to set for the paymentMethodCollection property.
                 ## @return a void
                 ## 
@@ -352,7 +352,7 @@ module Salable
                     writer.write_collection_of_object_values("discounts", @discounts)
                     writer.write_string_value("email", @email)
                     writer.write_string_value("grantee", @grantee)
-                    writer.write_enum_value("interval", @interval)
+                    writer.write_object_value("interval", @interval)
                     writer.write_object_value("intervalCount", @interval_count)
                     writer.write_object_value("metadata", @metadata)
                     writer.write_string_value("owner", @owner)

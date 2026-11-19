@@ -20,7 +20,7 @@ module Salable
                         ## @return a void
                         ## 
                         def initialize(path_parameters, request_adapter)
-                            super(path_parameters, request_adapter, "{+baseurl}/api/ai/messages{?after*,before*,conversationId*,limit*}")
+                            super(path_parameters, request_adapter, "{+baseurl}/api/ai/messages{?after*,before*,conversation*,conversationId*,limit*}")
                         end
                         ## 
                         ## List AI Messages
@@ -76,6 +76,9 @@ module Salable
                             attr_accessor :before
                             ## 
                             # Returns only messages belonging to this conversation ID.
+                            attr_accessor :conversation
+                            ## 
+                            # Deprecated: use `conversation` instead.
                             attr_accessor :conversation_id
                             ## 
                             # The number of records returned in a response. Value between 1 and 100. Defaults to 25.

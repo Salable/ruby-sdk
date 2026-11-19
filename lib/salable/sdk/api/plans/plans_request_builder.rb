@@ -38,7 +38,7 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/plans{?after*,before*,currency*,expand,includeArchived*,includeFilterOptions*,interval*,intervalCount*,isActive*,limit*,productId,search*}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/plans{?after*,before*,currency*,expand,includeArchived*,includeFilterOptions*,interval*,intervalCount*,isActive*,limit*,product,productId,search*}")
                     end
                     ## 
                     ## List Plans
@@ -145,6 +145,9 @@ module Salable
                         attr_accessor :limit
                         ## 
                         # Accepts a comma-separated list of product IDs. Returns plans belonging to any of the specified product IDs.
+                        attr_accessor :product
+                        ## 
+                        # Deprecated: use `product` instead.
                         attr_accessor :product_id
                         attr_accessor :search
 

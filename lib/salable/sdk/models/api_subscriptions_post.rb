@@ -8,10 +8,10 @@ module Salable
             class ApiSubscriptionsPost
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing.
+                # When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing. Required and must be `true` when `expiryDate` is provided without an `interval`.
                 @cancel_at_period_end
                 ## 
-                # A fixed date on which the subscription expires. Cannot be used together with `isPerpetual`.
+                # A future ISO 8601 date-time with a timezone offset or `Z`. The value is stored and compared in UTC. When `interval` is omitted, `cancelAtPeriodEnd` must be `true`. Cannot be used together with `isPerpetual`.
                 @expiry_date
                 ## 
                 # When `true`, tier-tag conflicts between requested plans or an owner's active subscriptions are ignored.
@@ -32,14 +32,14 @@ module Salable
                 # The plans to include in this subscription. At least one plan is required.
                 @plans
                 ## 
-                ## Gets the cancelAtPeriodEnd property value. When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing.
+                ## Gets the cancelAtPeriodEnd property value. When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing. Required and must be `true` when `expiryDate` is provided without an `interval`.
                 ## @return a boolean
                 ## 
                 def cancel_at_period_end
                     return @cancel_at_period_end
                 end
                 ## 
-                ## Sets the cancelAtPeriodEnd property value. When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing.
+                ## Sets the cancelAtPeriodEnd property value. When `true`, the subscription will be cancelled at the end of the current billing period rather than renewing. Required and must be `true` when `expiryDate` is provided without an `interval`.
                 ## @param value Value to set for the cancelAtPeriodEnd property.
                 ## @return a void
                 ## 
@@ -56,14 +56,14 @@ module Salable
                     return ApiSubscriptionsPost.new
                 end
                 ## 
-                ## Gets the expiryDate property value. A fixed date on which the subscription expires. Cannot be used together with `isPerpetual`.
+                ## Gets the expiryDate property value. A future ISO 8601 date-time with a timezone offset or `Z`. The value is stored and compared in UTC. When `interval` is omitted, `cancelAtPeriodEnd` must be `true`. Cannot be used together with `isPerpetual`.
                 ## @return a date_time
                 ## 
                 def expiry_date
                     return @expiry_date
                 end
                 ## 
-                ## Sets the expiryDate property value. A fixed date on which the subscription expires. Cannot be used together with `isPerpetual`.
+                ## Sets the expiryDate property value. A future ISO 8601 date-time with a timezone offset or `Z`. The value is stored and compared in UTC. When `interval` is omitted, `cancelAtPeriodEnd` must be `true`. Cannot be used together with `isPerpetual`.
                 ## @param value Value to set for the expiryDate property.
                 ## @return a void
                 ## 

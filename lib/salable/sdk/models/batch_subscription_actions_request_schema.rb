@@ -10,7 +10,7 @@ module Salable
                 # The action to perform on all provided subscriptions. One of `cancel`, `enable-auto-renew`, `disable-auto-renew`, `delete`. The `delete` action is only available in test mode.
                 @action
                 ## 
-                # The IDs of the subscriptions to apply the action to. Maximum of 100 IDs per request.
+                # The IDs of the subscriptions to apply the action to. Maximum of 500 IDs per request.
                 @subscription_ids
                 ## 
                 ## Gets the action property value. The action to perform on all provided subscriptions. One of `cancel`, `enable-auto-renew`, `disable-auto-renew`, `delete`. The `delete` action is only available in test mode.
@@ -57,14 +57,14 @@ module Salable
                     writer.write_collection_of_primitive_values("subscriptionIds", @subscription_ids)
                 end
                 ## 
-                ## Gets the subscriptionIds property value. The IDs of the subscriptions to apply the action to. Maximum of 100 IDs per request.
+                ## Gets the subscriptionIds property value. The IDs of the subscriptions to apply the action to. Maximum of 500 IDs per request.
                 ## @return a string
                 ## 
                 def subscription_ids
                     return @subscription_ids
                 end
                 ## 
-                ## Sets the subscriptionIds property value. The IDs of the subscriptions to apply the action to. Maximum of 100 IDs per request.
+                ## Sets the subscriptionIds property value. The IDs of the subscriptions to apply the action to. Maximum of 500 IDs per request.
                 ## @param value Value to set for the subscriptionIds property.
                 ## @return a void
                 ## 

@@ -108,7 +108,7 @@ module Salable
                 end
                 ## 
                 ## Gets the entitlements property value. The entitlements property
-                ## @return a get_subscription_plan_detail_schema_data_plan_entitleme
+                ## @return a api_subscription_plans_id_get_data_plan_entitlements_lis
                 ## 
                 def entitlements
                     return @entitlements
@@ -129,7 +129,7 @@ module Salable
                     return {
                         "archivedAt" => lambda {|n| @archived_at = n.get_object_value(lambda {|pn| Salable::SDK::Models::ApiSubscriptionPlansIdGetDataPlanArchivedAt.create_from_discriminator_value(pn) }) },
                         "createdAt" => lambda {|n| @created_at = n.get_string_value() },
-                        "entitlements" => lambda {|n| @entitlements = n.get_object_value(lambda {|pn| Salable::SDK::Models::GetSubscriptionPlanDetailSchemaDataPlanEntitleme.create_from_discriminator_value(pn) }) },
+                        "entitlements" => lambda {|n| @entitlements = n.get_object_value(lambda {|pn| Salable::SDK::Models::ApiSubscriptionPlansIdGetDataPlanEntitlementsLis.create_from_discriminator_value(pn) }) },
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "isActive" => lambda {|n| @is_active = n.get_boolean_value() },
                         "isPerpetual" => lambda {|n| @is_perpetual = n.get_boolean_value() },

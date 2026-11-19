@@ -59,6 +59,18 @@ module Salable
                 # The tiersMode property
                 @tiers_mode
                 ## 
+                # The tokenExpiryDays property
+                @token_expiry_days
+                ## 
+                # The tokenQuantity property
+                @token_quantity
+                ## 
+                # The tokenResetBehaviour property
+                @token_reset_behaviour
+                ## 
+                # The tokenSlug property
+                @token_slug
+                ## 
                 # The unitLabel property
                 @unit_label
                 ## 
@@ -162,6 +174,10 @@ module Salable
                         "prices" => lambda {|n| @prices = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::SavePlanRequestSchemaLineItemsPrices.create_from_discriminator_value(pn) }) },
                         "slug" => lambda {|n| @slug = n.get_string_value() },
                         "tiersMode" => lambda {|n| @tiers_mode = n.get_enum_value(Salable::SDK::Models::SavePlanRequestSchemaLineItemsTiersMode) },
+                        "tokenExpiryDays" => lambda {|n| @token_expiry_days = n.get_number_value() },
+                        "tokenQuantity" => lambda {|n| @token_quantity = n.get_number_value() },
+                        "tokenResetBehaviour" => lambda {|n| @token_reset_behaviour = n.get_enum_value(Salable::SDK::Models::SavePlanRequestSchemaLineItemsTokenResetBehaviour) },
+                        "tokenSlug" => lambda {|n| @token_slug = n.get_string_value() },
                         "unitLabel" => lambda {|n| @unit_label = n.get_string_value() },
                     }
                 end
@@ -353,6 +369,10 @@ module Salable
                     writer.write_collection_of_object_values("prices", @prices)
                     writer.write_string_value("slug", @slug)
                     writer.write_enum_value("tiersMode", @tiers_mode)
+                    writer.write_number_value("tokenExpiryDays", @token_expiry_days)
+                    writer.write_number_value("tokenQuantity", @token_quantity)
+                    writer.write_enum_value("tokenResetBehaviour", @token_reset_behaviour)
+                    writer.write_string_value("tokenSlug", @token_slug)
                     writer.write_string_value("unitLabel", @unit_label)
                     writer.write_additional_data(@additional_data)
                 end
@@ -385,6 +405,66 @@ module Salable
                 ## 
                 def tiers_mode=(value)
                     @tiers_mode = value
+                end
+                ## 
+                ## Gets the tokenExpiryDays property value. The tokenExpiryDays property
+                ## @return a integer
+                ## 
+                def token_expiry_days
+                    return @token_expiry_days
+                end
+                ## 
+                ## Sets the tokenExpiryDays property value. The tokenExpiryDays property
+                ## @param value Value to set for the tokenExpiryDays property.
+                ## @return a void
+                ## 
+                def token_expiry_days=(value)
+                    @token_expiry_days = value
+                end
+                ## 
+                ## Gets the tokenQuantity property value. The tokenQuantity property
+                ## @return a integer
+                ## 
+                def token_quantity
+                    return @token_quantity
+                end
+                ## 
+                ## Sets the tokenQuantity property value. The tokenQuantity property
+                ## @param value Value to set for the tokenQuantity property.
+                ## @return a void
+                ## 
+                def token_quantity=(value)
+                    @token_quantity = value
+                end
+                ## 
+                ## Gets the tokenResetBehaviour property value. The tokenResetBehaviour property
+                ## @return a save_plan_request_schema_line_items_token_reset_behaviour
+                ## 
+                def token_reset_behaviour
+                    return @token_reset_behaviour
+                end
+                ## 
+                ## Sets the tokenResetBehaviour property value. The tokenResetBehaviour property
+                ## @param value Value to set for the tokenResetBehaviour property.
+                ## @return a void
+                ## 
+                def token_reset_behaviour=(value)
+                    @token_reset_behaviour = value
+                end
+                ## 
+                ## Gets the tokenSlug property value. The tokenSlug property
+                ## @return a string
+                ## 
+                def token_slug
+                    return @token_slug
+                end
+                ## 
+                ## Sets the tokenSlug property value. The tokenSlug property
+                ## @param value Value to set for the tokenSlug property.
+                ## @return a void
+                ## 
+                def token_slug=(value)
+                    @token_slug = value
                 end
                 ## 
                 ## Gets the unitLabel property value. The unitLabel property

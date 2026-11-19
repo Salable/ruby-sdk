@@ -2,6 +2,7 @@ require 'microsoft_kiota_abstractions'
 require_relative '../../../models/update_line_item_request_schema_flat_rate'
 require_relative '../../../models/update_line_item_request_schema_metered'
 require_relative '../../../models/update_line_item_request_schema_per_seat'
+require_relative '../../../models/update_line_item_request_schema_token'
 require_relative '../../api'
 require_relative '../line_items'
 require_relative './item'
@@ -12,7 +13,7 @@ module Salable
             module LineItems
                 module Item
                     ## 
-                    # Composed type wrapper for classes UpdateLineItemRequestSchemaFlatRate, UpdateLineItemRequestSchemaMetered, UpdateLineItemRequestSchemaPerSeat
+                    # Composed type wrapper for classes UpdateLineItemRequestSchemaFlatRate, UpdateLineItemRequestSchemaMetered, UpdateLineItemRequestSchemaPerSeat, UpdateLineItemRequestSchemaToken
                     class UpdateLineItemRequestSchema
                         include MicrosoftKiotaAbstractions::Parsable
                         ## 
@@ -25,6 +26,9 @@ module Salable
                         # Composed type representation for type UpdateLineItemRequestSchemaPerSeat
                         @update_line_item_request_schema_per_seat
                         ## 
+                        # Composed type representation for type UpdateLineItemRequestSchemaToken
+                        @update_line_item_request_schema_token
+                        ## 
                         ## Creates a new instance of the appropriate class based on discriminator value
                         ## @param parse_node The parse node to use to read the discriminator value and create the object
                         ## @return a update_line_item_request_schema
@@ -35,6 +39,7 @@ module Salable
                             result.update_line_item_request_schema_flat_rate = UpdateLineItemRequestSchemaFlatRate.new
                             result.update_line_item_request_schema_metered = UpdateLineItemRequestSchemaMetered.new
                             result.update_line_item_request_schema_per_seat = UpdateLineItemRequestSchemaPerSeat.new
+                            result.update_line_item_request_schema_token = UpdateLineItemRequestSchemaToken.new
                             return result
                         end
                         ## 
@@ -42,8 +47,8 @@ module Salable
                         ## @return a i_dictionary
                         ## 
                         def get_field_deserializers()
-                            if @update_line_item_request_schema_flat_rate || @update_line_item_request_schema_metered || @update_line_item_request_schema_per_seat
-                                return MicrosoftKiotaAbstractions::ParseNodeHelper.merge_deserializers_for_intersection_wrapper(@update_line_item_request_schema_flat_rate, @update_line_item_request_schema_metered, @update_line_item_request_schema_per_seat)
+                            if @update_line_item_request_schema_flat_rate || @update_line_item_request_schema_metered || @update_line_item_request_schema_per_seat || @update_line_item_request_schema_token
+                                return MicrosoftKiotaAbstractions::ParseNodeHelper.merge_deserializers_for_intersection_wrapper(@update_line_item_request_schema_flat_rate, @update_line_item_request_schema_metered, @update_line_item_request_schema_per_seat, @update_line_item_request_schema_token)
                             end
                             return {}
                         end
@@ -54,7 +59,7 @@ module Salable
                         ## 
                         def serialize(writer)
                             raise StandardError, 'writer cannot be null' if writer.nil?
-                            composed_values = [@update_line_item_request_schema_flat_rate, @update_line_item_request_schema_metered, @update_line_item_request_schema_per_seat].compact
+                            composed_values = [@update_line_item_request_schema_flat_rate, @update_line_item_request_schema_metered, @update_line_item_request_schema_per_seat, @update_line_item_request_schema_token].compact
                             writer.write_object_value(nil, *composed_values) unless composed_values.empty?
                         end
                         ## 
@@ -101,6 +106,21 @@ module Salable
                         ## 
                         def update_line_item_request_schema_per_seat=(value)
                             @update_line_item_request_schema_per_seat = value
+                        end
+                        ## 
+                        ## Gets the UpdateLineItemRequestSchemaToken property value. Composed type representation for type UpdateLineItemRequestSchemaToken
+                        ## @return a update_line_item_request_schema_token
+                        ## 
+                        def update_line_item_request_schema_token
+                            return @update_line_item_request_schema_token
+                        end
+                        ## 
+                        ## Sets the UpdateLineItemRequestSchemaToken property value. Composed type representation for type UpdateLineItemRequestSchemaToken
+                        ## @param value Value to set for the UpdateLineItemRequestSchemaToken property.
+                        ## @return a void
+                        ## 
+                        def update_line_item_request_schema_token=(value)
+                            @update_line_item_request_schema_token = value
                         end
                     end
                 end

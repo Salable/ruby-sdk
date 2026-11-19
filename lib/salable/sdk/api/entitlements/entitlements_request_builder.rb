@@ -38,7 +38,7 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/entitlements{?after*,before*,limit*,planId*,search*}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/entitlements{?after*,before*,limit*,plan*,planId*,search*}")
                     end
                     ## 
                     ## List Entitlements
@@ -138,6 +138,9 @@ module Salable
                         attr_accessor :limit
                         ## 
                         # Returns only entitlements linked to this plan ID.
+                        attr_accessor :plan
+                        ## 
+                        # Deprecated: use `plan` instead.
                         attr_accessor :plan_id
                         attr_accessor :search
 

@@ -10,8 +10,11 @@ module Salable
                 # The email property
                 @email
                 ## 
-                # The owner property
+                # Deprecated: use `value` instead.
                 @owner
+                ## 
+                # The unique value used to identify the owner.
+                @value
                 ## 
                 ## Creates a new instance of the appropriate class based on discriminator value
                 ## @param parse_node The parse node to use to read the discriminator value and create the object
@@ -44,17 +47,18 @@ module Salable
                     return {
                         "email" => lambda {|n| @email = n.get_string_value() },
                         "owner" => lambda {|n| @owner = n.get_string_value() },
+                        "value" => lambda {|n| @value = n.get_string_value() },
                     }
                 end
                 ## 
-                ## Gets the owner property value. The owner property
+                ## Gets the owner property value. Deprecated: use `value` instead.
                 ## @return a string
                 ## 
                 def owner
                     return @owner
                 end
                 ## 
-                ## Sets the owner property value. The owner property
+                ## Sets the owner property value. Deprecated: use `value` instead.
                 ## @param value Value to set for the owner property.
                 ## @return a void
                 ## 
@@ -70,6 +74,22 @@ module Salable
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_string_value("email", @email)
                     writer.write_string_value("owner", @owner)
+                    writer.write_string_value("value", @value)
+                end
+                ## 
+                ## Gets the value property value. The unique value used to identify the owner.
+                ## @return a string
+                ## 
+                def value
+                    return @value
+                end
+                ## 
+                ## Sets the value property value. The unique value used to identify the owner.
+                ## @param value Value to set for the value property.
+                ## @return a void
+                ## 
+                def value=(value)
+                    @value = value
                 end
             end
         end

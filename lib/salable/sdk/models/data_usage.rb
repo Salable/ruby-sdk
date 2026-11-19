@@ -94,7 +94,7 @@ module Salable
                         "meterSlug" => lambda {|n| @meter_slug = n.get_string_value() },
                         "organisation" => lambda {|n| @organisation = n.get_string_value() },
                         "ownerId" => lambda {|n| @owner_id = n.get_string_value() },
-                        "records" => lambda {|n| @records = n.get_object_value(lambda {|pn| Salable::SDK::Models::RecordsList.create_from_discriminator_value(pn) }) },
+                        "records" => lambda {|n| @records = n.get_object_value(lambda {|pn| Salable::SDK::Models::ApiSubscriptionPlansIdGetDataSubscriptionPlanLin.create_from_discriminator_value(pn) }) },
                         "stripeSubscriptionItemId" => lambda {|n| @stripe_subscription_item_id = n.get_object_value(lambda {|pn| Salable::SDK::Models::DataUsageStripeSubscriptionItemId.create_from_discriminator_value(pn) }) },
                         "updatedAt" => lambda {|n| @updated_at = n.get_string_value() },
                     }
@@ -176,7 +176,7 @@ module Salable
                 end
                 ## 
                 ## Gets the records property value. The records property
-                ## @return a records_list
+                ## @return a api_subscription_plans_id_get_data_subscription_plan_lin
                 ## 
                 def records
                     return @records

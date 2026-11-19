@@ -4,6 +4,7 @@ require_relative '../../models/create_grantee_response_schema'
 require_relative '../../models/error_response_body'
 require_relative '../../models/get_grantee_list_schema'
 require_relative '../api'
+require_relative './batch/batch_request_builder'
 require_relative './grantees'
 require_relative './item/grantees_item_request_builder'
 
@@ -14,6 +15,11 @@ module Salable
                 ## 
                 # Builds and executes requests for operations under #api#grantees
                 class GranteesRequestBuilder < MicrosoftKiotaAbstractions::BaseRequestBuilder
+                    ## 
+                    # The batch property
+                    def batch()
+                        return Salable::SDK::Api::Grantees::Batch::BatchRequestBuilder.new(@path_parameters, @request_adapter)
+                    end
                     ## 
                     ## Gets an item from the Salable::SDK.api.grantees.item collection
                     ## @param id Resource ID
@@ -32,7 +38,7 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/grantees{?after*,before*,groupId*,limit*,search*}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/grantees{?after*,before*,entitlement*,group*,groupId*,limit*,owner*,search*}")
                     end
                     ## 
                     ## List Grantees
@@ -128,11 +134,20 @@ module Salable
                         attr_accessor :after
                         attr_accessor :before
                         ## 
+                        # Returns grantees who have access to this entitlement.
+                        attr_accessor :entitlement
+                        ## 
                         # Returns only grantees belonging to this group ID.
+                        attr_accessor :group
+                        ## 
+                        # Deprecated: use `group` instead.
                         attr_accessor :group_id
                         ## 
                         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
                         attr_accessor :limit
+                        ## 
+                        # Returns only grantees with a membership belonging to this owner ID or value.
+                        attr_accessor :owner
                         attr_accessor :search
 
                         ## 

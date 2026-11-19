@@ -30,7 +30,7 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/destinations{?after*,before*,eventId*,limit*}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/destinations{?after*,before*,event*,eventId*,limit*}")
                     end
                     ## 
                     ## A paginated endpoint that returns a list of event destinations.
@@ -86,6 +86,9 @@ module Salable
                         attr_accessor :before
                         ## 
                         # Returns only destinations linked to this event ID.
+                        attr_accessor :event
+                        ## 
+                        # Deprecated: use `event` instead.
                         attr_accessor :event_id
                         ## 
                         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.

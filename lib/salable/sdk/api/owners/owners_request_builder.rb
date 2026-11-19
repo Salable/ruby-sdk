@@ -1,4 +1,6 @@
 require 'microsoft_kiota_abstractions'
+require_relative '../../models/create_owner_request_schema'
+require_relative '../../models/create_owner_response_schema'
 require_relative '../../models/error_response_body'
 require_relative '../../models/get_owner_list_schema'
 require_relative '../api'
@@ -30,7 +32,7 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/owners{?after*,before*,expand,limit*,search*,stripeCustomerId*}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/owners{?after*,before*,expand,limit*,search*,stripeCustomer*,stripeCustomerId*}")
                     end
                     ## 
                     ## List Owners
@@ -52,6 +54,28 @@ module Salable
                         return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::GetOwnerListSchema.create_from_discriminator_value(pn) }, error_mapping)
                     end
                     ## 
+                    ## Create Owner
+                    ## @param body The request body
+                    ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
+                    ## @return a Fiber of create_owner_response_schema
+                    ## 
+                    def post(body, request_configuration=nil)
+                        raise StandardError, 'body cannot be null' if body.nil?
+                        request_info = self.to_post_request_information(
+                            body, request_configuration
+                        )
+                        error_mapping = Hash.new
+                        error_mapping["400"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                        error_mapping["401"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                        error_mapping["403"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                        error_mapping["404"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                        error_mapping["405"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                        error_mapping["409"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                        error_mapping["429"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                        error_mapping["500"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                        return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::CreateOwnerResponseSchema.create_from_discriminator_value(pn) }, error_mapping)
+                    end
+                    ## 
                     ## List Owners
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                     ## @return a request_information
@@ -66,6 +90,26 @@ module Salable
                         request_info.url_template = @url_template
                         request_info.path_parameters = @path_parameters
                         request_info.http_method = :GET
+                        request_info.headers.try_add('Accept', 'application/json')
+                        return request_info
+                    end
+                    ## 
+                    ## Create Owner
+                    ## @param body The request body
+                    ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
+                    ## @return a request_information
+                    ## 
+                    def to_post_request_information(body, request_configuration=nil)
+                        raise StandardError, 'body cannot be null' if body.nil?
+                        request_info = MicrosoftKiotaAbstractions::RequestInformation.new()
+                        unless request_configuration.nil?
+                            request_info.add_headers_from_raw_object(request_configuration.headers)
+                            request_info.add_request_options(request_configuration.options)
+                        end
+                        request_info.set_content_from_parsable(@request_adapter, 'application/json', body)
+                        request_info.url_template = @url_template
+                        request_info.path_parameters = @path_parameters
+                        request_info.http_method = :POST
                         request_info.headers.try_add('Accept', 'application/json')
                         return request_info
                     end
@@ -89,6 +133,11 @@ module Salable
                         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
                         attr_accessor :limit
                         attr_accessor :search
+                        ## 
+                        # Filter by Stripe customer ID.
+                        attr_accessor :stripe_customer
+                        ## 
+                        # Deprecated: use `stripeCustomer` instead.
                         attr_accessor :stripe_customer_id
 
                         ## 
@@ -99,6 +148,8 @@ module Salable
                         def get_query_parameter(original_name)
                             raise StandardError, 'original_name cannot be null' if original_name.nil?
                             case original_name
+                            when "stripe_customer"
+                                return "stripeCustomer"
                             when "stripe_customer_id"
                                 return "stripeCustomerId"
                             else

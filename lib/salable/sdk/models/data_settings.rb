@@ -40,6 +40,9 @@ module Salable
                 # The successUrl property
                 @success_url
                 ## 
+                # The trialCardBehaviour property
+                @trial_card_behaviour
+                ## 
                 # The updatedAt property
                 @updated_at
                 ## 
@@ -156,8 +159,9 @@ module Salable
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "organisation" => lambda {|n| @organisation = n.get_string_value() },
                         "pastDueEntitlements" => lambda {|n| @past_due_entitlements = n.get_boolean_value() },
-                        "productId" => lambda {|n| @product_id = n.get_object_value(lambda {|pn| Salable::SDK::Models::DataSettingsProductId.create_from_discriminator_value(pn) }) },
+                        "productId" => lambda {|n| @product_id = n.get_string_value() },
                         "successUrl" => lambda {|n| @success_url = n.get_object_value(lambda {|pn| Salable::SDK::Models::DataSettingsSuccessUrl.create_from_discriminator_value(pn) }) },
+                        "trialCardBehaviour" => lambda {|n| @trial_card_behaviour = n.get_object_value(lambda {|pn| Salable::SDK::Models::DataSettingsTrialCardBehaviour.create_from_discriminator_value(pn) }) },
                         "updatedAt" => lambda {|n| @updated_at = n.get_string_value() },
                     }
                 end
@@ -208,7 +212,7 @@ module Salable
                 end
                 ## 
                 ## Gets the productId property value. The productId property
-                ## @return a data_settings_product_id
+                ## @return a string
                 ## 
                 def product_id
                     return @product_id
@@ -237,8 +241,9 @@ module Salable
                     writer.write_string_value("id", @id)
                     writer.write_string_value("organisation", @organisation)
                     writer.write_boolean_value("pastDueEntitlements", @past_due_entitlements)
-                    writer.write_object_value("productId", @product_id)
+                    writer.write_string_value("productId", @product_id)
                     writer.write_object_value("successUrl", @success_url)
+                    writer.write_object_value("trialCardBehaviour", @trial_card_behaviour)
                     writer.write_string_value("updatedAt", @updated_at)
                 end
                 ## 
@@ -255,6 +260,21 @@ module Salable
                 ## 
                 def success_url=(value)
                     @success_url = value
+                end
+                ## 
+                ## Gets the trialCardBehaviour property value. The trialCardBehaviour property
+                ## @return a data_settings_trial_card_behaviour
+                ## 
+                def trial_card_behaviour
+                    return @trial_card_behaviour
+                end
+                ## 
+                ## Sets the trialCardBehaviour property value. The trialCardBehaviour property
+                ## @param value Value to set for the trialCardBehaviour property.
+                ## @return a void
+                ## 
+                def trial_card_behaviour=(value)
+                    @trial_card_behaviour = value
                 end
                 ## 
                 ## Gets the updatedAt property value. The updatedAt property

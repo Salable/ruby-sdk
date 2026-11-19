@@ -22,7 +22,7 @@ module Salable
                             super(path_parameters, request_adapter, "{+baseurl}/api/cart-items/{id}")
                         end
                         ## 
-                        ## Delete Cart
+                        ## Delete Cart Item
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a Fiber of void
                         ## 
@@ -41,7 +41,7 @@ module Salable
                             return @request_adapter.send_no_response_content_async(request_info, error_mapping)
                         end
                         ## 
-                        ## Delete Cart
+                        ## Delete Cart Item
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a request_information
                         ## 

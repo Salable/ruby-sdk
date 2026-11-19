@@ -13,7 +13,7 @@ module Salable
                 # The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. Omit this property to leave the currency unchanged, or set it to `null` to clear the cart currency.
                 @currency
                 ## 
-                # The owner property
+                # An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
                 @owner
                 ## 
                 ## Gets the cartItems property value. The cartItems property
@@ -61,19 +61,19 @@ module Salable
                 def get_field_deserializers()
                     return {
                         "cartItems" => lambda {|n| @cart_items = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::CartItems.create_from_discriminator_value(pn) }) },
-                        "currency" => lambda {|n| @currency = n.get_enum_value(Salable::SDK::Models::UpdateCartRequestSchemaCurrency) },
+                        "currency" => lambda {|n| @currency = n.get_object_value(lambda {|pn| Salable::SDK::Models::UpdateCartRequestSchemaCurrency.create_from_discriminator_value(pn) }) },
                         "owner" => lambda {|n| @owner = n.get_string_value() },
                     }
                 end
                 ## 
-                ## Gets the owner property value. The owner property
+                ## Gets the owner property value. An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
                 ## @return a string
                 ## 
                 def owner
                     return @owner
                 end
                 ## 
-                ## Sets the owner property value. The owner property
+                ## Sets the owner property value. An owner is the tenant a subscription, cart, receipt, or usage record belongs to. Usually a team, organization, or workspace ID, or the user ID for single-user products.
                 ## @param value Value to set for the owner property.
                 ## @return a void
                 ## 
@@ -88,7 +88,7 @@ module Salable
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_collection_of_object_values("cartItems", @cart_items)
-                    writer.write_enum_value("currency", @currency)
+                    writer.write_object_value("currency", @currency)
                     writer.write_string_value("owner", @owner)
                 end
             end

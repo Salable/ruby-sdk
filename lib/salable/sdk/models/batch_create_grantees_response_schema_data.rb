@@ -1,0 +1,97 @@
+require 'microsoft_kiota_abstractions'
+require_relative './models'
+
+module Salable
+    module SDK
+        module Models
+            class BatchCreateGranteesResponseSchemaData
+                include MicrosoftKiotaAbstractions::Parsable
+                ## 
+                # The number of duplicate or existing grantees that were not created.
+                @skipped
+                ## 
+                # The number of grantees that were created.
+                @succeeded
+                ## 
+                # The number of grantees submitted in the request.
+                @total
+                ## 
+                ## Creates a new instance of the appropriate class based on discriminator value
+                ## @param parse_node The parse node to use to read the discriminator value and create the object
+                ## @return a batch_create_grantees_response_schema_data
+                ## 
+                def self.create_from_discriminator_value(parse_node)
+                    raise StandardError, 'parse_node cannot be null' if parse_node.nil?
+                    return BatchCreateGranteesResponseSchemaData.new
+                end
+                ## 
+                ## The deserialization information for the current model
+                ## @return a i_dictionary
+                ## 
+                def get_field_deserializers()
+                    return {
+                        "skipped" => lambda {|n| @skipped = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "succeeded" => lambda {|n| @succeeded = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "total" => lambda {|n| @total = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                    }
+                end
+                ## 
+                ## Serializes information the current object
+                ## @param writer Serialization writer to use to serialize this model
+                ## @return a void
+                ## 
+                def serialize(writer)
+                    raise StandardError, 'writer cannot be null' if writer.nil?
+                    writer.write_object_value("skipped", @skipped)
+                    writer.write_object_value("succeeded", @succeeded)
+                    writer.write_object_value("total", @total)
+                end
+                ## 
+                ## Gets the skipped property value. The number of duplicate or existing grantees that were not created.
+                ## @return a double
+                ## 
+                def skipped
+                    return @skipped
+                end
+                ## 
+                ## Sets the skipped property value. The number of duplicate or existing grantees that were not created.
+                ## @param value Value to set for the skipped property.
+                ## @return a void
+                ## 
+                def skipped=(value)
+                    @skipped = value
+                end
+                ## 
+                ## Gets the succeeded property value. The number of grantees that were created.
+                ## @return a double
+                ## 
+                def succeeded
+                    return @succeeded
+                end
+                ## 
+                ## Sets the succeeded property value. The number of grantees that were created.
+                ## @param value Value to set for the succeeded property.
+                ## @return a void
+                ## 
+                def succeeded=(value)
+                    @succeeded = value
+                end
+                ## 
+                ## Gets the total property value. The number of grantees submitted in the request.
+                ## @return a double
+                ## 
+                def total
+                    return @total
+                end
+                ## 
+                ## Sets the total property value. The number of grantees submitted in the request.
+                ## @param value Value to set for the total property.
+                ## @return a void
+                ## 
+                def total=(value)
+                    @total = value
+                end
+            end
+        end
+    end
+end

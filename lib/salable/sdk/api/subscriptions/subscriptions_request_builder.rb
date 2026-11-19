@@ -38,7 +38,7 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/subscriptions{?after*,before*,expand,id*,limit*,owner*,plans,priceId*,products,search*,sort*,status*,stripePriceId*}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/subscriptions{?after*,before*,expand,id*,limit*,owner*,plans,price*,priceId*,products,search*,sort*,status*,stripePrice*,stripePriceId*}")
                     end
                     ## 
                     ## Returns a list of your subscriptions. The subscriptions are returned sorted by creation date, with the most recently created subscriptions appearing first.
@@ -147,13 +147,16 @@ module Salable
                         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
                         attr_accessor :limit
                         ## 
-                        # Returns only subscriptions belonging to this owner.
+                        # Returns only subscriptions belonging to this owner ID or value.
                         attr_accessor :owner
                         ## 
                         # Accepts a comma-separated list of plan IDs. Returns subscriptions that include any of the specified plan IDs.
                         attr_accessor :plans
                         ## 
                         # Returns subscriptions that include a subscription plan line item linked to this price ID.
+                        attr_accessor :price
+                        ## 
+                        # Deprecated: use `price` instead.
                         attr_accessor :price_id
                         ## 
                         # Accepts a comma-separated list of product IDs. Returns subscriptions that include a plan belonging to any of the specified product IDs.
@@ -169,6 +172,9 @@ module Salable
                         attr_accessor :status
                         ## 
                         # Returns subscriptions that include a subscription plan line item with this Stripe price ID.
+                        attr_accessor :stripe_price
+                        ## 
+                        # Deprecated: use `stripePrice` instead.
                         attr_accessor :stripe_price_id
 
                         ## 
@@ -181,6 +187,8 @@ module Salable
                             case original_name
                             when "price_id"
                                 return "priceId"
+                            when "stripe_price"
+                                return "stripePrice"
                             when "stripe_price_id"
                                 return "stripePriceId"
                             else

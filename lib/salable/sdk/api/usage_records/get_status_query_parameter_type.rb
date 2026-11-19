@@ -6,6 +6,7 @@ module Salable
                     Recorded: :Recorded,
                     Current: :Current,
                     Final: :Final,
+                    Overage: :Overage,
                 }
             end
         end

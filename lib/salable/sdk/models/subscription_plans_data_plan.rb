@@ -120,7 +120,7 @@ module Salable
                         "name" => lambda {|n| @name = n.get_string_value() },
                         "organisation" => lambda {|n| @organisation = n.get_string_value() },
                         "productId" => lambda {|n| @product_id = n.get_string_value() },
-                        "tierTag" => lambda {|n| @tier_tag = n.get_object_value(lambda {|pn| Salable::SDK::Models::PlanTierTag.create_from_discriminator_value(pn) }) },
+                        "tierTag" => lambda {|n| @tier_tag = n.get_object_value(lambda {|pn| Salable::SDK::Models::DataPlanTierTag.create_from_discriminator_value(pn) }) },
                         "tierTagId" => lambda {|n| @tier_tag_id = n.get_object_value(lambda {|pn| Salable::SDK::Models::SubscriptionPlansDataPlanTierTagId.create_from_discriminator_value(pn) }) },
                         "trialPeriodDays" => lambda {|n| @trial_period_days = n.get_object_value(lambda {|pn| Salable::SDK::Models::SubscriptionPlansDataPlanTrialPeriodDays.create_from_discriminator_value(pn) }) },
                         "updatedAt" => lambda {|n| @updated_at = n.get_string_value() },
@@ -239,7 +239,7 @@ module Salable
                 end
                 ## 
                 ## Gets the tierTag property value. The tierTag property
-                ## @return a plan_tier_tag
+                ## @return a data_plan_tier_tag
                 ## 
                 def tier_tag
                     return @tier_tag

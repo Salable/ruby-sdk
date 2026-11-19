@@ -5,28 +5,28 @@ module Salable
     module SDK
         module Models
             ## 
-            # Composed type wrapper for classes RecordsDataRecordedAtMember1, string
-            class RecordsDataRecordedAt
+            # Composed type wrapper for classes string, UpdateLineItemRequestSchemaTokenTokenResetBehaviourMember1
+            class UpdateLineItemRequestSchemaTokenTokenResetBehaviour
                 include MicrosoftKiotaAbstractions::Parsable
-                ## 
-                # Composed type representation for type RecordsDataRecordedAtMember1
-                @records_data_recorded_at_member1
                 ## 
                 # Composed type representation for type string
                 @string
                 ## 
+                # Composed type representation for type UpdateLineItemRequestSchemaTokenTokenResetBehaviourMember1
+                @update_line_item_request_schema_token_token_reset_behaviour_member1
+                ## 
                 ## Creates a new instance of the appropriate class based on discriminator value
                 ## @param parse_node The parse node to use to read the discriminator value and create the object
-                ## @return a records_data_recorded_at
+                ## @return a update_line_item_request_schema_token_token_reset_behaviour
                 ## 
                 def self.create_from_discriminator_value(parse_node)
                     raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                    result = RecordsDataRecordedAt.new
+                    result = UpdateLineItemRequestSchemaTokenTokenResetBehaviour.new
                     val_string = parse_node.get_string_value()
                     if !val_string.nil?
                         result.string = val_string
                     else
-                        result.records_data_recorded_at_member1 = RecordsDataRecordedAtMember1.new
+                        result.update_line_item_request_schema_token_token_reset_behaviour_member1 = UpdateLineItemRequestSchemaTokenTokenResetBehaviourMember1.new
                     end
                     return result
                 end
@@ -35,25 +35,10 @@ module Salable
                 ## @return a i_dictionary
                 ## 
                 def get_field_deserializers()
-                    if @records_data_recorded_at_member1
-                        return MicrosoftKiotaAbstractions::ParseNodeHelper.merge_deserializers_for_intersection_wrapper(@records_data_recorded_at_member1)
+                    if @update_line_item_request_schema_token_token_reset_behaviour_member1
+                        return MicrosoftKiotaAbstractions::ParseNodeHelper.merge_deserializers_for_intersection_wrapper(@update_line_item_request_schema_token_token_reset_behaviour_member1)
                     end
                     return {}
-                end
-                ## 
-                ## Gets the RecordsData_recordedAtMember1 property value. Composed type representation for type RecordsDataRecordedAtMember1
-                ## @return a records_data_recorded_at_member1
-                ## 
-                def records_data_recorded_at_member1
-                    return @records_data_recorded_at_member1
-                end
-                ## 
-                ## Sets the RecordsData_recordedAtMember1 property value. Composed type representation for type RecordsDataRecordedAtMember1
-                ## @param value Value to set for the RecordsData_recordedAtMember1 property.
-                ## @return a void
-                ## 
-                def records_data_recorded_at_member1=(value)
-                    @records_data_recorded_at_member1 = value
                 end
                 ## 
                 ## Serializes information the current object
@@ -65,7 +50,7 @@ module Salable
                     if !@string.nil?
                         writer.write_string_value(nil, @string)
                     else
-                        composed_values = [@records_data_recorded_at_member1].compact
+                        composed_values = [@update_line_item_request_schema_token_token_reset_behaviour_member1].compact
                         writer.write_object_value(nil, *composed_values) unless composed_values.empty?
                     end
                 end
@@ -83,6 +68,21 @@ module Salable
                 ## 
                 def string=(value)
                     @string = value
+                end
+                ## 
+                ## Gets the UpdateLineItemRequestSchemaToken_tokenResetBehaviourMember1 property value. Composed type representation for type UpdateLineItemRequestSchemaTokenTokenResetBehaviourMember1
+                ## @return a update_line_item_request_schema_token_token_reset_behaviour_member1
+                ## 
+                def update_line_item_request_schema_token_token_reset_behaviour_member1
+                    return @update_line_item_request_schema_token_token_reset_behaviour_member1
+                end
+                ## 
+                ## Sets the UpdateLineItemRequestSchemaToken_tokenResetBehaviourMember1 property value. Composed type representation for type UpdateLineItemRequestSchemaTokenTokenResetBehaviourMember1
+                ## @param value Value to set for the UpdateLineItemRequestSchemaToken_tokenResetBehaviourMember1 property.
+                ## @return a void
+                ## 
+                def update_line_item_request_schema_token_token_reset_behaviour_member1=(value)
+                    @update_line_item_request_schema_token_token_reset_behaviour_member1 = value
                 end
             end
         end

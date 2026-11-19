@@ -10,6 +10,7 @@ require_relative './destinations/destinations_request_builder'
 require_relative './entitlements/entitlements_request_builder'
 require_relative './event_attempts/event_attempts_request_builder'
 require_relative './events/events_request_builder'
+require_relative './event_types/event_types_request_builder'
 require_relative './grantees/grantees_request_builder'
 require_relative './groups/groups_request_builder'
 require_relative './line_items/line_items_request_builder'
@@ -20,6 +21,7 @@ require_relative './payment_integrations/payment_integrations_request_builder'
 require_relative './plans/plans_request_builder'
 require_relative './prices/prices_request_builder'
 require_relative './products/products_request_builder'
+require_relative './receipt_items/receipt_items_request_builder'
 require_relative './receipts/receipts_request_builder'
 require_relative './signing_keys/signing_keys_request_builder'
 require_relative './stripe/stripe_request_builder'
@@ -90,6 +92,11 @@ module Salable
                     return Salable::SDK::Api::Events::EventsRequestBuilder.new(@path_parameters, @request_adapter)
                 end
                 ## 
+                # The eventTypes property
+                def event_types()
+                    return Salable::SDK::Api::EventTypes::EventTypesRequestBuilder.new(@path_parameters, @request_adapter)
+                end
+                ## 
                 # The grantees property
                 def grantees()
                     return Salable::SDK::Api::Grantees::GranteesRequestBuilder.new(@path_parameters, @request_adapter)
@@ -138,6 +145,11 @@ module Salable
                 # The products property
                 def products()
                     return Salable::SDK::Api::Products::ProductsRequestBuilder.new(@path_parameters, @request_adapter)
+                end
+                ## 
+                # The receiptItems property
+                def receipt_items()
+                    return Salable::SDK::Api::ReceiptItems::ReceiptItemsRequestBuilder.new(@path_parameters, @request_adapter)
                 end
                 ## 
                 # The receipts property

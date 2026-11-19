@@ -13,7 +13,7 @@ module Salable
                 # The meterSlug property
                 @meter_slug
                 ## 
-                # The owner property
+                # Owner value to record usage for.
                 @owner
                 ## 
                 ## Creates a new instance of the appropriate class based on discriminator value
@@ -66,14 +66,14 @@ module Salable
                     @meter_slug = value
                 end
                 ## 
-                ## Gets the owner property value. The owner property
+                ## Gets the owner property value. Owner value to record usage for.
                 ## @return a string
                 ## 
                 def owner
                     return @owner
                 end
                 ## 
-                ## Sets the owner property value. The owner property
+                ## Sets the owner property value. Owner value to record usage for.
                 ## @param value Value to set for the owner property.
                 ## @return a void
                 ## 

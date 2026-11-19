@@ -67,6 +67,18 @@ module Salable
                 # The stripeProductId property
                 @stripe_product_id
                 ## 
+                # The token property
+                @token
+                ## 
+                # The tokenExpiryDays property
+                @token_expiry_days
+                ## 
+                # The tokenId property
+                @token_id
+                ## 
+                # The tokenQuantity property
+                @token_quantity
+                ## 
                 # The unitLabel property
                 @unit_label
                 ## 
@@ -173,6 +185,10 @@ module Salable
                         "prices" => lambda {|n| @prices = n.get_object_value(lambda {|pn| Salable::SDK::Models::PricesList.create_from_discriminator_value(pn) }) },
                         "slug" => lambda {|n| @slug = n.get_string_value() },
                         "stripeProductId" => lambda {|n| @stripe_product_id = n.get_string_value() },
+                        "token" => lambda {|n| @token = n.get_object_value(lambda {|pn| Salable::SDK::Models::Token.create_from_discriminator_value(pn) }) },
+                        "tokenExpiryDays" => lambda {|n| @token_expiry_days = n.get_number_value() },
+                        "tokenId" => lambda {|n| @token_id = n.get_string_value() },
+                        "tokenQuantity" => lambda {|n| @token_quantity = n.get_number_value() },
                         "unitLabel" => lambda {|n| @unit_label = n.get_string_value() },
                         "updatedAt" => lambda {|n| @updated_at = n.get_string_value() },
                     }
@@ -413,6 +429,10 @@ module Salable
                     writer.write_object_value("prices", @prices)
                     writer.write_string_value("slug", @slug)
                     writer.write_string_value("stripeProductId", @stripe_product_id)
+                    writer.write_object_value("token", @token)
+                    writer.write_number_value("tokenExpiryDays", @token_expiry_days)
+                    writer.write_string_value("tokenId", @token_id)
+                    writer.write_number_value("tokenQuantity", @token_quantity)
                     writer.write_string_value("unitLabel", @unit_label)
                     writer.write_string_value("updatedAt", @updated_at)
                     writer.write_additional_data(@additional_data)
@@ -446,6 +466,66 @@ module Salable
                 ## 
                 def stripe_product_id=(value)
                     @stripe_product_id = value
+                end
+                ## 
+                ## Gets the token property value. The token property
+                ## @return a token
+                ## 
+                def token
+                    return @token
+                end
+                ## 
+                ## Sets the token property value. The token property
+                ## @param value Value to set for the token property.
+                ## @return a void
+                ## 
+                def token=(value)
+                    @token = value
+                end
+                ## 
+                ## Gets the tokenExpiryDays property value. The tokenExpiryDays property
+                ## @return a integer
+                ## 
+                def token_expiry_days
+                    return @token_expiry_days
+                end
+                ## 
+                ## Sets the tokenExpiryDays property value. The tokenExpiryDays property
+                ## @param value Value to set for the tokenExpiryDays property.
+                ## @return a void
+                ## 
+                def token_expiry_days=(value)
+                    @token_expiry_days = value
+                end
+                ## 
+                ## Gets the tokenId property value. The tokenId property
+                ## @return a string
+                ## 
+                def token_id
+                    return @token_id
+                end
+                ## 
+                ## Sets the tokenId property value. The tokenId property
+                ## @param value Value to set for the tokenId property.
+                ## @return a void
+                ## 
+                def token_id=(value)
+                    @token_id = value
+                end
+                ## 
+                ## Gets the tokenQuantity property value. The tokenQuantity property
+                ## @return a integer
+                ## 
+                def token_quantity
+                    return @token_quantity
+                end
+                ## 
+                ## Sets the tokenQuantity property value. The tokenQuantity property
+                ## @param value Value to set for the tokenQuantity property.
+                ## @return a void
+                ## 
+                def token_quantity=(value)
+                    @token_quantity = value
                 end
                 ## 
                 ## Gets the unitLabel property value. The unitLabel property

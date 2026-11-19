@@ -4,7 +4,7 @@ require_relative './models'
 module Salable
     module SDK
         module Models
-            class Grantees
+            class CreateGroupRequestSchemaGrantees
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
                 # The granteeId property
@@ -15,11 +15,11 @@ module Salable
                 ## 
                 ## Creates a new instance of the appropriate class based on discriminator value
                 ## @param parse_node The parse node to use to read the discriminator value and create the object
-                ## @return a grantees
+                ## @return a create_group_request_schema_grantees
                 ## 
                 def self.create_from_discriminator_value(parse_node)
                     raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                    return Grantees.new
+                    return CreateGroupRequestSchemaGrantees.new
                 end
                 ## 
                 ## The deserialization information for the current model

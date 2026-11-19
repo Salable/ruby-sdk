@@ -38,7 +38,7 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/carts{?after*,before*,expand,limit*,ownerId,search*,status}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/carts{?after*,before*,expand,limit*,owner,ownerId,search*,status}")
                     end
                     ## 
                     ## Returns a list of active carts in reverse chronological order by creation date.
@@ -145,6 +145,9 @@ module Salable
                         attr_accessor :limit
                         ## 
                         # Filter by owner ID. Accepts a comma-separated list of owner IDs.
+                        attr_accessor :owner
+                        ## 
+                        # Deprecated: use `owner` instead.
                         attr_accessor :owner_id
                         ## 
                         # Search carts by ID.

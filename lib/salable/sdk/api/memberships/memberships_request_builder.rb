@@ -30,7 +30,7 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/memberships{?expand}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/memberships{?after*,before*,expand,grantee*,granteeId*,limit*}")
                     end
                     ## 
                     ## List Memberships
@@ -82,7 +82,33 @@ module Salable
                     ## 
                     # List Memberships
                     class MembershipsRequestBuilderGetQueryParameters
+                        attr_accessor :after
+                        attr_accessor :before
                         attr_accessor :expand
+                        ## 
+                        # Returns only memberships linked to this grantee ID.
+                        attr_accessor :grantee
+                        ## 
+                        # Deprecated: use `grantee` instead.
+                        attr_accessor :grantee_id
+                        ## 
+                        # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
+                        attr_accessor :limit
+
+                        ## 
+                        ## Maps the query parameters names to their encoded names for the URI template parsing.
+                        ## @param original_name The original query parameter name in the class.
+                        ## @return a string
+                        ## 
+                        def get_query_parameter(original_name)
+                            raise StandardError, 'original_name cannot be null' if original_name.nil?
+                            case original_name
+                            when "grantee_id"
+                                return "granteeId"
+                            else
+                                return original_name
+                            end
+                        end
                     end
                 end
             end
