@@ -176,8 +176,48 @@ jobs:
           name: salable-sdk-gem
           path: pkg
 
+      # The credentials action cannot name an owner. A new gem is rejected
+      # unless this exchange asserts the account that registered the pending
+      # publisher. That account's immutable ID is on
+      # https://rubygems.org/profile/oidc/pending_trusted_publishers
       - name: Configure RubyGems credentials
-        uses: rubygems/configure-rubygems-credentials@dc5a8d8553e6ee01fc26761a49e99e733d17954a # v2.1.0
+        env:
+          RUBYGEMS_OWNER: ${{ vars.RUBYGEMS_OWNER }}
+        run: |
+          set -euo pipefail
+          if [ -z "$RUBYGEMS_OWNER" ]; then
+            echo "Set the RUBYGEMS_OWNER repository variable to the account ID shown on the pending trusted publishers page."
+            exit 1
+          fi
+          oidc=$(curl -fsS \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=rubygems.org")
+          JWT=$(printf '%s' "$oidc" | ruby -rjson -e 'print JSON.parse($stdin.read).fetch("value")')
+          export JWT
+          body=$(ruby -rjson -e 'print JSON.generate(jwt: ENV.fetch("JWT"), owner: ENV.fetch("RUBYGEMS_OWNER"))')
+          unset JWT
+          response=$(curl -sS -w $'\n%{http_code}' -X POST \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/json" \
+            -d "$body" \
+            https://rubygems.org/api/v1/oidc/trusted_publisher/exchange_token)
+          status=$(printf '%s' "$response" | tail -n 1)
+          payload=$(printf '%s' "$response" | sed '$d')
+          if [ "$status" != "201" ]; then
+            printf '%s\n' "$payload"
+            echo "RubyGems token exchange failed with HTTP $status"
+            exit 1
+          fi
+          api_key=$(printf '%s' "$payload" | ruby -rjson -e 'print JSON.parse($stdin.read).fetch("rubygems_api_key")')
+          echo "::add-mask::$api_key"
+          {
+            echo "RUBYGEMS_API_KEY=$api_key"
+            echo "BUNDLE_GEM__PUSH_KEY=$api_key"
+            echo "GEM_HOST_API_KEY=$api_key"
+          } >> "$GITHUB_ENV"
+          mkdir -p "$HOME/.gem"
+          umask 077
+          GEM_KEY="$api_key" ruby -ryaml -e 'File.write(File.expand_path("~/.gem/credentials"), {rubygems_api_key: ENV.fetch("GEM_KEY")}.to_yaml)'
 
       - name: Push gem
         run: gem push pkg/*.gem
