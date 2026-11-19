@@ -13,14 +13,16 @@ end
 version = rubygems_version(ARGV.fetch(0))
 path = File.expand_path('../salable-sdk.gemspec', __dir__)
 text = File.read(path)
-updated = text.sub(/spec\.version\s*=\s*'[^']+'/, "spec.version       = '#{version}'")
-raise "version assignment not found in #{path}" if updated == text
+version_pattern = /spec\.version\s*=\s*'[^']+'/
+raise "version assignment not found in #{path}" unless text.match?(version_pattern)
 
-File.write(path, updated)
+updated = text.sub(version_pattern, "spec.version       = '#{version}'")
+File.write(path, updated) if updated != text
 
 lock_path = File.expand_path('../Gemfile.lock', __dir__)
 lock = File.read(lock_path)
-lock_updated = lock.gsub(/^( *)salable-sdk \([^)]+\)/, "\\1salable-sdk (#{version})")
-raise "salable-sdk version not found in #{lock_path}" if lock_updated == lock
+lock_pattern = /^( *)salable-sdk \([^)]+\)/
+raise "salable-sdk version not found in #{lock_path}" unless lock.match?(lock_pattern)
 
-File.write(lock_path, lock_updated)
+lock_updated = lock.gsub(lock_pattern, "\\1salable-sdk (#{version})")
+File.write(lock_path, lock_updated) if lock_updated != lock
