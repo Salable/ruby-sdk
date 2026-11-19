@@ -182,7 +182,7 @@ jobs:
       # https://rubygems.org/profile/oidc/pending_trusted_publishers
       - name: Configure RubyGems credentials
         env:
-          RUBYGEMS_OWNER: ${{ vars.RUBYGEMS_OWNER }}
+          RUBYGEMS_OWNER: ${{ secrets.RUBYGEMS_OWNER }}
         run: |
           set -euo pipefail
           if [ -z "$RUBYGEMS_OWNER" ]; then
