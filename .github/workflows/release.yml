@@ -15,6 +15,11 @@ on:
           - feat
           - fix
           - breaking
+      publish_existing:
+        description: Push the gem for the latest tag when this run does not cut a new version.
+        required: true
+        default: false
+        type: boolean
 
 jobs:
   test:
@@ -121,10 +126,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}
 
+      - name: Build gem for the existing tag
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_existing
+        run: |
+          if ! ls *.gem >/dev/null 2>&1; then
+            git checkout "$(git describe --tags --abbrev=0)"
+            bash scripts/build-gem.sh
+          fi
+
       - name: Record built gem
         id: gem
-        if: hashFiles('*.gem') != ''
-        run: echo "released=true" >> "$GITHUB_OUTPUT"
+        run: |
+          if ls *.gem >/dev/null 2>&1; then
+            echo "released=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Upload gem
         if: steps.gem.outputs.released == 'true'
