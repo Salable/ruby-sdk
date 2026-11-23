@@ -6,9 +6,9 @@ The supported Ruby versions are 3.3, 3.4, and 4.0. Kiota's Ruby libraries requir
 
 Do not edit files under `lib/salable/sdk/`. Kiota overwrites that tree. Changes that should survive regeneration belong in `lib/salable.rb`, `lib/salable/*.rb`, or in `openapi.yaml`.
 
-`openapi.yaml` is the pinned description. Release builds generate from this file and fail if `lib/salable/sdk/` does not match it.
+`openapi.yaml` is the pinned description. The drift check generates from this file and fails if `lib/salable/sdk/` does not match it.
 
-To refresh the description from the published Salable spec:
+A dispatched release downloads the published spec, prepares it, regenerates the client, and commits that result as `fix: openapi spec updated`. To refresh the description locally:
 
 ```bash
 curl -fsSL https://salable.app/openapi.yaml -o openapi.yaml
