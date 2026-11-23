@@ -1,3 +1,10 @@
+# [1.0.0-beta.2](https://github.com/Salable/ruby-sdk/compare/v1.0.0-beta.1...v1.0.0-beta.2) (2026-11-23)
+
+
+### Bug Fixes
+
+* regenerate the client when a release is dispatched ([da784e5](https://github.com/Salable/ruby-sdk/commit/da784e58e3f3d94c7764e8517ec4378c5bab4dc1))
+
 # 1.0.0-beta.1 (2026-11-19)
 
 
