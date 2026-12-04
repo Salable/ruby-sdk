@@ -8,6 +8,9 @@ module Salable
   # Timeout, in seconds, applied when the caller does not pass an HTTP client.
   DEFAULT_TIMEOUT = 30
 
+  # API version sent when the caller does not choose one. Moving this pin is a new release.
+  PINNED_API_VERSION = 'v1'
+
   # Package version when installed from RubyGems, or 0.0.0 for a local checkout.
   def self.version
     spec = Gem.loaded_specs['salable-sdk']

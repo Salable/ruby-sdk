@@ -42,9 +42,89 @@ class ClientTest < Minitest::Test
 
   def test_custom_http_client_replaces_default_stack
     custom = Faraday::Connection.new { |builder| builder.adapter :test }
+    handler = custom.builder.handlers.map(&:klass)
     client = Salable::Client.new('key', http_client: custom)
 
-    assert_same custom, client.http_client
+    assert_equal handler, custom.builder.handlers.map(&:klass)
+    refute_same custom, client.http_client
+    assert_includes middleware_classes(client.http_client).map(&:class), Salable::VersionHandler
+  end
+
+  def test_rejects_empty_api_version
+    error = assert_raises(ArgumentError) { Salable::Client.new('key', version: '  ') }
+    assert_match(/api version is empty/, error.message)
+  end
+
+  def test_default_client_sends_pinned_version
+    seen = {}
+    stubs = Faraday::Adapter::Test::Stubs.new
+    stubs.get('/api/products') do |env|
+      seen[:version] = env[:request_headers]['version']
+      seen[:auth] = env[:request_headers]['Authorization']
+      [200, { 'Content-Type' => 'application/json' }, '{"data":[],"hasMore":false}']
+    end
+    client = Salable::Client.new('secret-key', adapter: :test, adapter_args: [stubs])
+
+    client.api.products.get.resume
+
+    assert_equal Salable::PINNED_API_VERSION, client.api_version
+    assert_equal Salable::PINNED_API_VERSION, seen[:version]
+    assert_equal 'Bearer secret-key', seen[:auth]
+  end
+
+  def test_version_sends_chosen_string
+    seen = {}
+    stubs = Faraday::Adapter::Test::Stubs.new
+    stubs.get('/api/products') do |env|
+      seen[:version] = env[:request_headers]['version']
+      seen[:auth] = env[:request_headers]['Authorization']
+      [200, { 'Content-Type' => 'application/json' }, '{"data":[],"hasMore":false}']
+    end
+    client = Salable::Client.new('secret-key', version: 'v2', adapter: :test, adapter_args: [stubs])
+
+    client.api.products.get.resume
+
+    assert_equal 'v2', client.api_version
+    assert_equal 'v2', seen[:version]
+    assert_equal 'Bearer secret-key', seen[:auth]
+  end
+
+  def test_two_clients_send_their_own_versions
+    seen = []
+    first_stubs = Faraday::Adapter::Test::Stubs.new
+    second_stubs = Faraday::Adapter::Test::Stubs.new
+    [first_stubs, second_stubs].each do |stubs|
+      stubs.get('/api/products') do |env|
+        seen << [env[:request_headers]['version'], env[:request_headers]['Authorization']]
+        [200, { 'Content-Type' => 'application/json' }, '{"data":[],"hasMore":false}']
+      end
+    end
+    first = Salable::Client.new('first-key', adapter: :test, adapter_args: [first_stubs])
+    second = Salable::Client.new('second-key', version: 'v2', adapter: :test, adapter_args: [second_stubs])
+
+    first.api.products.get.resume
+    second.api.products.get.resume
+
+    assert_equal [['v1', 'Bearer first-key'], ['v2', 'Bearer second-key']], seen
+  end
+
+  def test_custom_http_client_sends_version_header
+    seen = {}
+    stubs = Faraday::Adapter::Test::Stubs.new
+    stubs.get('/api/products') do |env|
+      seen[:version] = env[:request_headers]['version']
+      seen[:auth] = env[:request_headers]['Authorization']
+      [200, { 'Content-Type' => 'application/json' }, '{"data":[],"hasMore":false}']
+    end
+    custom = Faraday::Connection.new { |builder| builder.adapter :test, stubs }
+    handlers = custom.builder.handlers.map(&:object_id)
+    client = Salable::Client.new('secret-key', version: 'v2', http_client: custom)
+
+    client.api.products.get.resume
+
+    assert_equal handlers, custom.builder.handlers.map(&:object_id)
+    assert_equal 'v2', seen[:version]
+    assert_equal 'Bearer secret-key', seen[:auth]
   end
 
   def test_version_falls_back_for_local_checkout
