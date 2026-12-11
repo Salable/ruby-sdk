@@ -1,3 +1,10 @@
+# [1.0.0-beta.3](https://github.com/Salable/ruby-sdk/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2026-12-11)
+
+
+### Features
+
+* send the API version on every request ([0324dc4](https://github.com/Salable/ruby-sdk/commit/0324dc4f5a776b6e21c66dcf93046d81f9dd2e22))
+
 # [1.0.0-beta.2](https://github.com/Salable/ruby-sdk/compare/v1.0.0-beta.1...v1.0.0-beta.2) (2026-11-23)
 
 
