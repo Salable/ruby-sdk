@@ -32,7 +32,7 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/groups{?after*,before*,expand,limit*,owner*,search*}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/groups{?after*,before*,expand,limit*,owner*,search*,sort*}")
                     end
                     ## 
                     ## List Groups
@@ -137,6 +137,9 @@ module Salable
                         ## 
                         # Search by group name.
                         attr_accessor :search
+                        ## 
+                        # Sort results by a field and direction. Supported values: id:asc, id:desc, name:asc, name:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+                        attr_accessor :sort
                     end
                 end
             end

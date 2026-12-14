@@ -50,10 +50,10 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/products{?after*,before*,expand,includeArchived*,limit*,search*}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/products{?after*,before*,expand,includeArchived*,limit*,search*,sort*}")
                     end
                     ## 
-                    ## Returns a list of your products. The products are returned sorted by `createdAt`, with the most recently created products appearing first.
+                    ## Returns a list of your products. By default, products are sorted by `createdAt` in descending order.
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                     ## @return a Fiber of get_product_list_schema
                     ## 
@@ -93,7 +93,7 @@ module Salable
                         return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::CreateProductResponseSchema.create_from_discriminator_value(pn) }, error_mapping)
                     end
                     ## 
-                    ## Returns a list of your products. The products are returned sorted by `createdAt`, with the most recently created products appearing first.
+                    ## Returns a list of your products. By default, products are sorted by `createdAt` in descending order.
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                     ## @return a request_information
                     ## 
@@ -141,7 +141,7 @@ module Salable
                     end
 
                     ## 
-                    # Returns a list of your products. The products are returned sorted by `createdAt`, with the most recently created products appearing first.
+                    # Returns a list of your products. By default, products are sorted by `createdAt` in descending order.
                     class ProductsRequestBuilderGetQueryParameters
                         ## 
                         # Return records after this cursor for forward pagination. Use the `nextCursor` from a previous response.
@@ -161,6 +161,9 @@ module Salable
                         ## 
                         # Filter products by name.
                         attr_accessor :search
+                        ## 
+                        # Sort results by a field and direction. Supported values: name:asc, name:desc, id:asc, id:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+                        attr_accessor :sort
 
                         ## 
                         ## Maps the query parameters names to their encoded names for the URI template parsing.

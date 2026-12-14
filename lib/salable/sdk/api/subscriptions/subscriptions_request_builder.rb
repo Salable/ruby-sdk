@@ -41,7 +41,7 @@ module Salable
                         super(path_parameters, request_adapter, "{+baseurl}/api/subscriptions{?after*,before*,expand,id*,limit*,owner*,plans,price*,priceId*,products,search*,sort*,status*,stripePrice*,stripePriceId*}")
                     end
                     ## 
-                    ## Returns a list of your subscriptions. The subscriptions are returned sorted by creation date, with the most recently created subscriptions appearing first.
+                    ## Returns a list of your subscriptions. By default, subscriptions are sorted by creation date in descending order.
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                     ## @return a Fiber of get_subscription_list_schema
                     ## 
@@ -76,12 +76,13 @@ module Salable
                         error_mapping["403"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                         error_mapping["404"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                         error_mapping["405"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
+                        error_mapping["409"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                         error_mapping["429"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                         error_mapping["500"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                         return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::ApiSubscriptionsPostObject.create_from_discriminator_value(pn) }, error_mapping)
                     end
                     ## 
-                    ## Returns a list of your subscriptions. The subscriptions are returned sorted by creation date, with the most recently created subscriptions appearing first.
+                    ## Returns a list of your subscriptions. By default, subscriptions are sorted by creation date in descending order.
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                     ## @return a request_information
                     ## 
@@ -129,7 +130,7 @@ module Salable
                     end
 
                     ## 
-                    # Returns a list of your subscriptions. The subscriptions are returned sorted by creation date, with the most recently created subscriptions appearing first.
+                    # Returns a list of your subscriptions. By default, subscriptions are sorted by creation date in descending order.
                     class SubscriptionsRequestBuilderGetQueryParameters
                         ## 
                         # Return records after this cursor for forward pagination. Use the `nextCursor` from a previous response.
@@ -165,7 +166,7 @@ module Salable
                         # Search across subscription IDs, Stripe subscription IDs, owner values, plan IDs, plan names, product IDs, product names, price IDs, and Stripe price IDs.
                         attr_accessor :search
                         ## 
-                        # Sort results by a field and direction. Format: `field:direction` (eg `createdAt:asc`).
+                        # Sort results by a field and direction. Supported values: id:asc, id:desc, stripeSubscriptionId:asc, stripeSubscriptionId:desc, owner:asc, owner:desc, status:asc, status:desc, cancelAtPeriodEnd:asc, cancelAtPeriodEnd:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
                         attr_accessor :sort
                         ## 
                         # Accepts a comma-separated list of statuses (eg `active,canceled`).

@@ -103,6 +103,8 @@ module Salable
                         ## 
                         # Search by receipt ID, owner ID or value, receipt item ID, or line item ID or name.
                         attr_accessor :search
+                        ## 
+                        # Sort results by a field and direction. Supported values: id:asc, id:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc.
                         attr_accessor :sort
                         ## 
                         # Returns only receipts linked to this subscription ID.

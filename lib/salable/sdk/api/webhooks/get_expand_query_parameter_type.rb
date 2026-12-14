@@ -3,7 +3,7 @@ module Salable
         module Api
             module Webhooks
                 GetExpandQueryParameterType = {
-                    Destinations: :Destinations,
+                    EventTypes: :EventTypes,
                 }
             end
         end

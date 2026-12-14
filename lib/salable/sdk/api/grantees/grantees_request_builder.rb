@@ -38,7 +38,7 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/grantees{?after*,before*,entitlement*,group*,groupId*,limit*,owner*,search*}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/grantees{?after*,before*,entitlement*,group*,groupId*,limit*,owner*,search*,sort*}")
                     end
                     ## 
                     ## List Grantees
@@ -149,6 +149,9 @@ module Salable
                         # Returns only grantees with a membership belonging to this owner ID or value.
                         attr_accessor :owner
                         attr_accessor :search
+                        ## 
+                        # Sort results by a field and direction. Supported values: id:asc, id:desc, granteeId:asc, granteeId:desc, name:asc, name:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+                        attr_accessor :sort
 
                         ## 
                         ## Maps the query parameters names to their encoded names for the URI template parsing.

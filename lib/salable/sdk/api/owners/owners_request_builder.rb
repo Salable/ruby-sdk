@@ -32,7 +32,7 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/owners{?after*,before*,expand,limit*,search*,stripeCustomer*,stripeCustomerId*}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/owners{?after*,before*,expand,limit*,search*,sort*,stripeCustomer*,stripeCustomerId*}")
                     end
                     ## 
                     ## List Owners
@@ -133,6 +133,9 @@ module Salable
                         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
                         attr_accessor :limit
                         attr_accessor :search
+                        ## 
+                        # Sort results by a field and direction. Supported values: id:asc, id:desc, value:asc, value:desc, name:asc, name:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+                        attr_accessor :sort
                         ## 
                         # Filter by Stripe customer ID.
                         attr_accessor :stripe_customer

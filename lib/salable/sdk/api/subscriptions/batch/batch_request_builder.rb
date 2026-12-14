@@ -24,7 +24,7 @@ module Salable
                             super(path_parameters, request_adapter, "{+baseurl}/api/subscriptions/batch")
                         end
                         ## 
-                        ## Perform batch actions on multiple subscriptions. Supports cancel, enable-auto-renew, disable-auto-renew, and delete (test mode only).
+                        ## Perform batch actions on multiple subscriptions. Supports cancel with optional prorated refunds, enable-auto-renew, disable-auto-renew, and delete (test mode only).
                         ## @param body The request body
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a Fiber of batch_subscription_actions_response_schema
@@ -45,7 +45,7 @@ module Salable
                             return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::BatchSubscriptionActionsResponseSchema.create_from_discriminator_value(pn) }, error_mapping)
                         end
                         ## 
-                        ## Perform batch actions on multiple subscriptions. Supports cancel, enable-auto-renew, disable-auto-renew, and delete (test mode only).
+                        ## Perform batch actions on multiple subscriptions. Supports cancel with optional prorated refunds, enable-auto-renew, disable-auto-renew, and delete (test mode only).
                         ## @param body The request body
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                         ## @return a request_information

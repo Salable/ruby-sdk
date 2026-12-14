@@ -38,10 +38,10 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/carts{?after*,before*,expand,limit*,owner,ownerId,search*,status}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/carts{?after*,before*,expand,limit*,owner,ownerId,search*,sort*,status}")
                     end
                     ## 
-                    ## Returns a list of active carts in reverse chronological order by creation date.
+                    ## Returns a list of active carts. By default, carts are sorted by creation date in descending order.
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                     ## @return a Fiber of get_cart_list_schema
                     ## 
@@ -81,7 +81,7 @@ module Salable
                         return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::CreateCartResponseSchema.create_from_discriminator_value(pn) }, error_mapping)
                     end
                     ## 
-                    ## Returns a list of active carts in reverse chronological order by creation date.
+                    ## Returns a list of active carts. By default, carts are sorted by creation date in descending order.
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                     ## @return a request_information
                     ## 
@@ -129,7 +129,7 @@ module Salable
                     end
 
                     ## 
-                    # Returns a list of active carts in reverse chronological order by creation date.
+                    # Returns a list of active carts. By default, carts are sorted by creation date in descending order.
                     class CartsRequestBuilderGetQueryParameters
                         ## 
                         # Return records after this cursor for forward pagination. Use the `nextCursor` from a previous response.
@@ -152,6 +152,9 @@ module Salable
                         ## 
                         # Search carts by ID.
                         attr_accessor :search
+                        ## 
+                        # Sort results by a field and direction. Supported values: id:asc, id:desc, owner:asc, owner:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc, status:asc, status:desc.
+                        attr_accessor :sort
                         ## 
                         # Filter by cart status. Accepts a comma-separated list. One of `active`, `abandoned`, `complete`.
                         attr_accessor :status

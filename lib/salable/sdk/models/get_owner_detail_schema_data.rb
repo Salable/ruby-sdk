@@ -25,6 +25,9 @@ module Salable
                 # The id property
                 @id
                 ## 
+                # The name property
+                @name
+                ## 
                 # The organisation property
                 @organisation
                 ## 
@@ -129,6 +132,7 @@ module Salable
                         "emailAddress" => lambda {|n| @email_address = n.get_string_value() },
                         "groups" => lambda {|n| @groups = n.get_object_value(lambda {|pn| Salable::SDK::Models::GroupsList.create_from_discriminator_value(pn) }) },
                         "id" => lambda {|n| @id = n.get_string_value() },
+                        "name" => lambda {|n| @name = n.get_string_value() },
                         "organisation" => lambda {|n| @organisation = n.get_string_value() },
                         "receipts" => lambda {|n| @receipts = n.get_object_value(lambda {|pn| Salable::SDK::Models::GetOwnerDetailSchemaDataReceiptsList.create_from_discriminator_value(pn) }) },
                         "stripeCustomerId" => lambda {|n| @stripe_customer_id = n.get_string_value() },
@@ -166,6 +170,21 @@ module Salable
                 ## 
                 def id=(value)
                     @id = value
+                end
+                ## 
+                ## Gets the name property value. The name property
+                ## @return a string
+                ## 
+                def name
+                    return @name
+                end
+                ## 
+                ## Sets the name property value. The name property
+                ## @param value Value to set for the name property.
+                ## @return a void
+                ## 
+                def name=(value)
+                    @name = value
                 end
                 ## 
                 ## Gets the organisation property value. The organisation property
@@ -209,6 +228,7 @@ module Salable
                     writer.write_string_value("emailAddress", @email_address)
                     writer.write_object_value("groups", @groups)
                     writer.write_string_value("id", @id)
+                    writer.write_string_value("name", @name)
                     writer.write_string_value("organisation", @organisation)
                     writer.write_object_value("receipts", @receipts)
                     writer.write_string_value("stripeCustomerId", @stripe_customer_id)

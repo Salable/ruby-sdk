@@ -10,6 +10,9 @@ module Salable
                 # The action to perform on all provided subscriptions. One of `cancel`, `enable-auto-renew`, `disable-auto-renew`, `delete`. The `delete` action is only available in test mode.
                 @action
                 ## 
+                # For cancel actions, whether Stripe should create prorated refunds for the subscriptions. Not applicable for Salable Only and Perpetual Subscriptions.
+                @prorate
+                ## 
                 # The IDs of the subscriptions to apply the action to. Maximum of 500 IDs per request.
                 @subscription_ids
                 ## 
@@ -28,6 +31,13 @@ module Salable
                     @action = value
                 end
                 ## 
+                ## Instantiates a new BatchSubscriptionActionsRequestSchema and sets the default values.
+                ## @return a void
+                ## 
+                def initialize()
+                    @prorate = true
+                end
+                ## 
                 ## Creates a new instance of the appropriate class based on discriminator value
                 ## @param parse_node The parse node to use to read the discriminator value and create the object
                 ## @return a batch_subscription_actions_request_schema
@@ -43,8 +53,24 @@ module Salable
                 def get_field_deserializers()
                     return {
                         "action" => lambda {|n| @action = n.get_enum_value(Salable::SDK::Models::BatchSubscriptionActionsRequestSchemaAction) },
+                        "prorate" => lambda {|n| @prorate = n.get_boolean_value() },
                         "subscriptionIds" => lambda {|n| @subscription_ids = n.get_collection_of_primitive_values(String) },
                     }
+                end
+                ## 
+                ## Gets the prorate property value. For cancel actions, whether Stripe should create prorated refunds for the subscriptions. Not applicable for Salable Only and Perpetual Subscriptions.
+                ## @return a boolean
+                ## 
+                def prorate
+                    return @prorate
+                end
+                ## 
+                ## Sets the prorate property value. For cancel actions, whether Stripe should create prorated refunds for the subscriptions. Not applicable for Salable Only and Perpetual Subscriptions.
+                ## @param value Value to set for the prorate property.
+                ## @return a void
+                ## 
+                def prorate=(value)
+                    @prorate = value
                 end
                 ## 
                 ## Serializes information the current object
@@ -54,6 +80,7 @@ module Salable
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_enum_value("action", @action)
+                    writer.write_boolean_value("prorate", @prorate)
                     writer.write_collection_of_primitive_values("subscriptionIds", @subscription_ids)
                 end
                 ## 

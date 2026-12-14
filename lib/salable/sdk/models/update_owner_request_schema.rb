@@ -10,6 +10,9 @@ module Salable
                 # The email property
                 @email
                 ## 
+                # A readable name to identify the owner.
+                @name
+                ## 
                 # Deprecated: use `value` instead.
                 @owner
                 ## 
@@ -46,9 +49,25 @@ module Salable
                 def get_field_deserializers()
                     return {
                         "email" => lambda {|n| @email = n.get_string_value() },
+                        "name" => lambda {|n| @name = n.get_string_value() },
                         "owner" => lambda {|n| @owner = n.get_string_value() },
                         "value" => lambda {|n| @value = n.get_string_value() },
                     }
+                end
+                ## 
+                ## Gets the name property value. A readable name to identify the owner.
+                ## @return a string
+                ## 
+                def name
+                    return @name
+                end
+                ## 
+                ## Sets the name property value. A readable name to identify the owner.
+                ## @param value Value to set for the name property.
+                ## @return a void
+                ## 
+                def name=(value)
+                    @name = value
                 end
                 ## 
                 ## Gets the owner property value. Deprecated: use `value` instead.
@@ -73,6 +92,7 @@ module Salable
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_string_value("email", @email)
+                    writer.write_string_value("name", @name)
                     writer.write_string_value("owner", @owner)
                     writer.write_string_value("value", @value)
                 end

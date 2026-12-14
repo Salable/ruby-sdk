@@ -38,7 +38,7 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/entitlements{?after*,before*,limit*,plan*,planId*,search*}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/entitlements{?after*,before*,limit*,plan*,planId*,search*,sort*}")
                     end
                     ## 
                     ## List Entitlements
@@ -143,6 +143,9 @@ module Salable
                         # Deprecated: use `plan` instead.
                         attr_accessor :plan_id
                         attr_accessor :search
+                        ## 
+                        # Sort results by a field and direction. Supported values: name:asc, name:desc, createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc.
+                        attr_accessor :sort
 
                         ## 
                         ## Maps the query parameters names to their encoded names for the URI template parsing.

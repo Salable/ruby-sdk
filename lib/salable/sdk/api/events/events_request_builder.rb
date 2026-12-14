@@ -30,10 +30,10 @@ module Salable
                     ## @return a void
                     ## 
                     def initialize(path_parameters, request_adapter)
-                        super(path_parameters, request_adapter, "{+baseurl}/api/events{?after*,before*,limit*,types}")
+                        super(path_parameters, request_adapter, "{+baseurl}/api/events{?after*,before*,limit*,sort*,types}")
                     end
                     ## 
-                    ## Response is sorted by createdAt in descending order.
+                    ## By default, the response is sorted by createdAt in descending order.
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                     ## @return a Fiber of get_event_list_schema
                     ## 
@@ -52,7 +52,7 @@ module Salable
                         return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::GetEventListSchema.create_from_discriminator_value(pn) }, error_mapping)
                     end
                     ## 
-                    ## Response is sorted by createdAt in descending order.
+                    ## By default, the response is sorted by createdAt in descending order.
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                     ## @return a request_information
                     ## 
@@ -80,13 +80,16 @@ module Salable
                     end
 
                     ## 
-                    # Response is sorted by createdAt in descending order.
+                    # By default, the response is sorted by createdAt in descending order.
                     class EventsRequestBuilderGetQueryParameters
                         attr_accessor :after
                         attr_accessor :before
                         ## 
                         # The number of records returned in a response. Value between 1 and 100. Defaults to 25.
                         attr_accessor :limit
+                        ## 
+                        # Sort results by a field and direction. Supported values: id:asc, id:desc, type:asc, type:desc, createdAt:asc, createdAt:desc.
+                        attr_accessor :sort
                         attr_accessor :types
                     end
                 end

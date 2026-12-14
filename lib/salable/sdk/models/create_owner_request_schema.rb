@@ -7,7 +7,7 @@ module Salable
             class CreateOwnerRequestSchema
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # The name property
+                # A readable name to identify the owner.
                 @name
                 ## 
                 # The unique value used to identify the owner.
@@ -32,14 +32,14 @@ module Salable
                     }
                 end
                 ## 
-                ## Gets the name property value. The name property
+                ## Gets the name property value. A readable name to identify the owner.
                 ## @return a string
                 ## 
                 def name
                     return @name
                 end
                 ## 
-                ## Sets the name property value. The name property
+                ## Sets the name property value. A readable name to identify the owner.
                 ## @param value Value to set for the name property.
                 ## @return a void
                 ## 
