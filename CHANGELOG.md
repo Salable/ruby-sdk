@@ -1,3 +1,10 @@
+# [1.0.0-beta.4](https://github.com/Salable/ruby-sdk/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2026-12-14)
+
+
+### Bug Fixes
+
+* prepare the OpenAPI spec before generating the Ruby client ([7166bb2](https://github.com/Salable/ruby-sdk/commit/7166bb253cd36798d7c3805ecc0d8f11c8738f50))
+
 # [1.0.0-beta.3](https://github.com/Salable/ruby-sdk/compare/v1.0.0-beta.2...v1.0.0-beta.3) (2026-12-11)
 
 
