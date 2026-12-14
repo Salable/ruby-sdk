@@ -1,3 +1,10 @@
+# [1.0.0-beta.5](https://github.com/Salable/ruby-sdk/compare/v1.0.0-beta.4...v1.0.0-beta.5) (2026-12-14)
+
+
+### Bug Fixes
+
+* parse JSON numbers instead of a missing Double model ([f8b4021](https://github.com/Salable/ruby-sdk/commit/f8b4021298b2b2d91c91090038f8279057ed7724))
+
 # [1.0.0-beta.4](https://github.com/Salable/ruby-sdk/compare/v1.0.0-beta.3...v1.0.0-beta.4) (2026-12-14)
 
 
