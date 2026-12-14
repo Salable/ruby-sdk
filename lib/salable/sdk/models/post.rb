@@ -221,13 +221,13 @@ module Salable
                         "email" => lambda {|n| @email = n.get_string_value() },
                         "grantee" => lambda {|n| @grantee = n.get_string_value() },
                         "interval" => lambda {|n| @interval = n.get_object_value(lambda {|pn| Salable::SDK::Models::PostInterval.create_from_discriminator_value(pn) }) },
-                        "intervalCount" => lambda {|n| @interval_count = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "intervalCount" => lambda {|n| @interval_count = n.get_float_value() },
                         "metadata" => lambda {|n| @metadata = n.get_object_value(lambda {|pn| Salable::SDK::Models::ApiCheckoutPostMetadata.create_from_discriminator_value(pn) }) },
                         "owner" => lambda {|n| @owner = n.get_string_value() },
                         "paymentMethodCollection" => lambda {|n| @payment_method_collection = n.get_enum_value(Salable::SDK::Models::PostPaymentMethodCollection) },
                         "planId" => lambda {|n| @plan_id = n.get_string_value() },
                         "successUrl" => lambda {|n| @success_url = n.get_string_value() },
-                        "trialPeriodDays" => lambda {|n| @trial_period_days = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "trialPeriodDays" => lambda {|n| @trial_period_days = n.get_float_value() },
                     }
                 end
                 ## 
@@ -353,13 +353,13 @@ module Salable
                     writer.write_string_value("email", @email)
                     writer.write_string_value("grantee", @grantee)
                     writer.write_object_value("interval", @interval)
-                    writer.write_object_value("intervalCount", @interval_count)
+                    writer.write_float_value("intervalCount", @interval_count)
                     writer.write_object_value("metadata", @metadata)
                     writer.write_string_value("owner", @owner)
                     writer.write_enum_value("paymentMethodCollection", @payment_method_collection)
                     writer.write_string_value("planId", @plan_id)
                     writer.write_string_value("successUrl", @success_url)
-                    writer.write_object_value("trialPeriodDays", @trial_period_days)
+                    writer.write_float_value("trialPeriodDays", @trial_period_days)
                 end
                 ## 
                 ## Gets the successUrl property value. The URL to redirect the customer to after successful payment. If not provided, falls back to the product default setting, then the Salable-hosted success page.

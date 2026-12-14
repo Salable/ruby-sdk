@@ -184,7 +184,7 @@ module Salable
                         "email" => lambda {|n| @email = n.get_string_value() },
                         "paymentMethodCollection" => lambda {|n| @payment_method_collection = n.get_enum_value(Salable::SDK::Models::GenerateCheckoutLinkRequestSchemaPaymentMethodCollection) },
                         "successUrl" => lambda {|n| @success_url = n.get_string_value() },
-                        "trialPeriodDays" => lambda {|n| @trial_period_days = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "trialPeriodDays" => lambda {|n| @trial_period_days = n.get_float_value() },
                     }
                 end
                 ## 
@@ -219,7 +219,7 @@ module Salable
                     writer.write_string_value("email", @email)
                     writer.write_enum_value("paymentMethodCollection", @payment_method_collection)
                     writer.write_string_value("successUrl", @success_url)
-                    writer.write_object_value("trialPeriodDays", @trial_period_days)
+                    writer.write_float_value("trialPeriodDays", @trial_period_days)
                 end
                 ## 
                 ## Gets the successUrl property value. The successUrl property

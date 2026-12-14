@@ -50,7 +50,7 @@ module Salable
                     return {
                         "currency" => lambda {|n| @currency = n.get_enum_value(Salable::SDK::Models::CreateCartRequestSchemaCurrency) },
                         "interval" => lambda {|n| @interval = n.get_object_value(lambda {|pn| Salable::SDK::Models::CreateCartRequestSchemaInterval.create_from_discriminator_value(pn) }) },
-                        "intervalCount" => lambda {|n| @interval_count = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "intervalCount" => lambda {|n| @interval_count = n.get_float_value() },
                         "owner" => lambda {|n| @owner = n.get_string_value() },
                     }
                 end
@@ -108,7 +108,7 @@ module Salable
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_enum_value("currency", @currency)
                     writer.write_object_value("interval", @interval)
-                    writer.write_object_value("intervalCount", @interval_count)
+                    writer.write_float_value("intervalCount", @interval_count)
                     writer.write_string_value("owner", @owner)
                 end
             end

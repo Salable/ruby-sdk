@@ -48,9 +48,9 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "flatAmount" => lambda {|n| @flat_amount = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "flatAmount" => lambda {|n| @flat_amount = n.get_float_value() },
                         "id" => lambda {|n| @id = n.get_string_value() },
-                        "unitAmount" => lambda {|n| @unit_amount = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "unitAmount" => lambda {|n| @unit_amount = n.get_float_value() },
                         "upTo" => lambda {|n| @up_to = n.get_string_value() },
                     }
                 end
@@ -76,9 +76,9 @@ module Salable
                 ## 
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
-                    writer.write_object_value("flatAmount", @flat_amount)
+                    writer.write_float_value("flatAmount", @flat_amount)
                     writer.write_string_value("id", @id)
-                    writer.write_object_value("unitAmount", @unit_amount)
+                    writer.write_float_value("unitAmount", @unit_amount)
                     writer.write_string_value("upTo", @up_to)
                 end
                 ## 

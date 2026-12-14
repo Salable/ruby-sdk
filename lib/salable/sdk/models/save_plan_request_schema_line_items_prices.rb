@@ -115,7 +115,7 @@ module Salable
                         "defaultCurrency" => lambda {|n| @default_currency = n.get_enum_value(Salable::SDK::Models::SavePlanRequestSchemaLineItemsPricesDefaultCurrency) },
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "interval" => lambda {|n| @interval = n.get_enum_value(Salable::SDK::Models::SavePlanRequestSchemaLineItemsPricesInterval) },
-                        "intervalCount" => lambda {|n| @interval_count = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "intervalCount" => lambda {|n| @interval_count = n.get_float_value() },
                     }
                 end
                 ## 
@@ -175,7 +175,7 @@ module Salable
                     writer.write_enum_value("defaultCurrency", @default_currency)
                     writer.write_string_value("id", @id)
                     writer.write_enum_value("interval", @interval)
-                    writer.write_object_value("intervalCount", @interval_count)
+                    writer.write_float_value("intervalCount", @interval_count)
                     writer.write_additional_data(@additional_data)
                 end
             end

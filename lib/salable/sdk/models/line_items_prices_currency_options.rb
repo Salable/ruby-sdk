@@ -51,7 +51,7 @@ module Salable
                         "currency" => lambda {|n| @currency = n.get_enum_value(Salable::SDK::Models::LineItemsPricesCurrencyOptionsCurrency) },
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "tiers" => lambda {|n| @tiers = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::CurrencyOptionsTiers.create_from_discriminator_value(pn) }) },
-                        "unitAmount" => lambda {|n| @unit_amount = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "unitAmount" => lambda {|n| @unit_amount = n.get_float_value() },
                     }
                 end
                 ## 
@@ -79,7 +79,7 @@ module Salable
                     writer.write_enum_value("currency", @currency)
                     writer.write_string_value("id", @id)
                     writer.write_collection_of_object_values("tiers", @tiers)
-                    writer.write_object_value("unitAmount", @unit_amount)
+                    writer.write_float_value("unitAmount", @unit_amount)
                 end
                 ## 
                 ## Gets the tiers property value. The tiers property

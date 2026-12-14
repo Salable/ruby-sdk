@@ -114,7 +114,7 @@ module Salable
                         "isActive" => lambda {|n| @is_active = n.get_boolean_value() },
                         "isUnlimited" => lambda {|n| @is_unlimited = n.get_boolean_value() },
                         "maxQuantity" => lambda {|n| @max_quantity = n.get_number_value() },
-                        "minQuantity" => lambda {|n| @min_quantity = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "minQuantity" => lambda {|n| @min_quantity = n.get_float_value() },
                         "name" => lambda {|n| @name = n.get_string_value() },
                         "nickname" => lambda {|n| @nickname = n.get_string_value() },
                         "priceType" => lambda {|n| @price_type = n.get_string_value() },
@@ -259,7 +259,7 @@ module Salable
                     writer.write_boolean_value("isActive", @is_active)
                     writer.write_boolean_value("isUnlimited", @is_unlimited)
                     writer.write_number_value("maxQuantity", @max_quantity)
-                    writer.write_object_value("minQuantity", @min_quantity)
+                    writer.write_float_value("minQuantity", @min_quantity)
                     writer.write_string_value("name", @name)
                     writer.write_string_value("nickname", @nickname)
                     writer.write_string_value("priceType", @price_type)

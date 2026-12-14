@@ -92,10 +92,10 @@ module Salable
                     return {
                         "createdAt" => lambda {|n| @created_at = n.get_string_value() },
                         "currencyOptionId" => lambda {|n| @currency_option_id = n.get_string_value() },
-                        "flatAmount" => lambda {|n| @flat_amount = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "flatAmount" => lambda {|n| @flat_amount = n.get_float_value() },
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "organisation" => lambda {|n| @organisation = n.get_string_value() },
-                        "unitAmount" => lambda {|n| @unit_amount = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "unitAmount" => lambda {|n| @unit_amount = n.get_float_value() },
                         "upTo" => lambda {|n| @up_to = n.get_string_value() },
                         "updatedAt" => lambda {|n| @updated_at = n.get_string_value() },
                     }
@@ -139,10 +139,10 @@ module Salable
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_string_value("createdAt", @created_at)
                     writer.write_string_value("currencyOptionId", @currency_option_id)
-                    writer.write_object_value("flatAmount", @flat_amount)
+                    writer.write_float_value("flatAmount", @flat_amount)
                     writer.write_string_value("id", @id)
                     writer.write_string_value("organisation", @organisation)
-                    writer.write_object_value("unitAmount", @unit_amount)
+                    writer.write_float_value("unitAmount", @unit_amount)
                     writer.write_string_value("upTo", @up_to)
                     writer.write_string_value("updatedAt", @updated_at)
                 end

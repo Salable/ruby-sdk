@@ -50,7 +50,7 @@ module Salable
                     return {
                         "expiresAt" => lambda {|n| @expires_at = n.get_string_value() },
                         "recordId" => lambda {|n| @record_id = n.get_string_value() },
-                        "remaining" => lambda {|n| @remaining = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "remaining" => lambda {|n| @remaining = n.get_float_value() },
                         "source" => lambda {|n| @source = n.get_object_value(lambda {|pn| Salable::SDK::Models::RecordsSource.create_from_discriminator_value(pn) }) },
                     }
                 end
@@ -93,7 +93,7 @@ module Salable
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_string_value("expiresAt", @expires_at)
                     writer.write_string_value("recordId", @record_id)
-                    writer.write_object_value("remaining", @remaining)
+                    writer.write_float_value("remaining", @remaining)
                     writer.write_object_value("source", @source)
                 end
                 ## 

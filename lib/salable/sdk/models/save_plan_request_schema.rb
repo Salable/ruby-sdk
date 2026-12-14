@@ -91,7 +91,7 @@ module Salable
                         "name" => lambda {|n| @name = n.get_string_value() },
                         "productId" => lambda {|n| @product_id = n.get_string_value() },
                         "tierTag" => lambda {|n| @tier_tag = n.get_string_value() },
-                        "trialPeriodDays" => lambda {|n| @trial_period_days = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "trialPeriodDays" => lambda {|n| @trial_period_days = n.get_float_value() },
                     }
                 end
                 ## 
@@ -200,7 +200,7 @@ module Salable
                     writer.write_string_value("name", @name)
                     writer.write_string_value("productId", @product_id)
                     writer.write_string_value("tierTag", @tier_tag)
-                    writer.write_object_value("trialPeriodDays", @trial_period_days)
+                    writer.write_float_value("trialPeriodDays", @trial_period_days)
                 end
                 ## 
                 ## Gets the tierTag property value. The tierTag property

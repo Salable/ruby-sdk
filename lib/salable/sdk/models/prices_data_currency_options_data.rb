@@ -81,7 +81,7 @@ module Salable
                         "isDefault" => lambda {|n| @is_default = n.get_boolean_value() },
                         "organisation" => lambda {|n| @organisation = n.get_string_value() },
                         "priceId" => lambda {|n| @price_id = n.get_string_value() },
-                        "unitAmount" => lambda {|n| @unit_amount = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "unitAmount" => lambda {|n| @unit_amount = n.get_float_value() },
                         "updatedAt" => lambda {|n| @updated_at = n.get_string_value() },
                     }
                 end
@@ -158,7 +158,7 @@ module Salable
                     writer.write_boolean_value("isDefault", @is_default)
                     writer.write_string_value("organisation", @organisation)
                     writer.write_string_value("priceId", @price_id)
-                    writer.write_object_value("unitAmount", @unit_amount)
+                    writer.write_float_value("unitAmount", @unit_amount)
                     writer.write_string_value("updatedAt", @updated_at)
                 end
                 ## 

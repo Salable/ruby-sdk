@@ -28,7 +28,7 @@ module Salable
                 def get_field_deserializers()
                     return {
                         "proration" => lambda {|n| @proration = n.get_enum_value(Salable::SDK::Models::UpdateSubscriptionPlanLineItemSchemaProration) },
-                        "quantity" => lambda {|n| @quantity = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "quantity" => lambda {|n| @quantity = n.get_float_value() },
                     }
                 end
                 ## 
@@ -69,7 +69,7 @@ module Salable
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_enum_value("proration", @proration)
-                    writer.write_object_value("quantity", @quantity)
+                    writer.write_float_value("quantity", @quantity)
                 end
             end
         end

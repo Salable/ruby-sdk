@@ -45,7 +45,7 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "balance" => lambda {|n| @balance = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "balance" => lambda {|n| @balance = n.get_float_value() },
                         "records" => lambda {|n| @records = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::Records.create_from_discriminator_value(pn) }) },
                         "token" => lambda {|n| @token = n.get_string_value() },
                     }
@@ -72,7 +72,7 @@ module Salable
                 ## 
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
-                    writer.write_object_value("balance", @balance)
+                    writer.write_float_value("balance", @balance)
                     writer.write_collection_of_object_values("records", @records)
                     writer.write_string_value("token", @token)
                 end

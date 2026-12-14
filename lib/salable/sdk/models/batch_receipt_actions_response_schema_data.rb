@@ -51,11 +51,11 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "failed" => lambda {|n| @failed = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "failed" => lambda {|n| @failed = n.get_float_value() },
                         "results" => lambda {|n| @results = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::DataResults.create_from_discriminator_value(pn) }) },
-                        "skipped" => lambda {|n| @skipped = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
-                        "succeeded" => lambda {|n| @succeeded = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
-                        "total" => lambda {|n| @total = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "skipped" => lambda {|n| @skipped = n.get_float_value() },
+                        "succeeded" => lambda {|n| @succeeded = n.get_float_value() },
+                        "total" => lambda {|n| @total = n.get_float_value() },
                     }
                 end
                 ## 
@@ -80,11 +80,11 @@ module Salable
                 ## 
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
-                    writer.write_object_value("failed", @failed)
+                    writer.write_float_value("failed", @failed)
                     writer.write_collection_of_object_values("results", @results)
-                    writer.write_object_value("skipped", @skipped)
-                    writer.write_object_value("succeeded", @succeeded)
-                    writer.write_object_value("total", @total)
+                    writer.write_float_value("skipped", @skipped)
+                    writer.write_float_value("succeeded", @succeeded)
+                    writer.write_float_value("total", @total)
                 end
                 ## 
                 ## Gets the skipped property value. The skipped property

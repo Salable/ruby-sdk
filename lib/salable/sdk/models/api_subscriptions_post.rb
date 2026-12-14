@@ -80,7 +80,7 @@ module Salable
                         "expiryDate" => lambda {|n| @expiry_date = n.get_date_time_value() },
                         "ignoreTierTagRestrictions" => lambda {|n| @ignore_tier_tag_restrictions = n.get_boolean_value() },
                         "interval" => lambda {|n| @interval = n.get_enum_value(Salable::SDK::Models::ApiSubscriptionsPostInterval) },
-                        "intervalCount" => lambda {|n| @interval_count = n.get_object_value(lambda {|pn| Double.create_from_discriminator_value(pn) }) },
+                        "intervalCount" => lambda {|n| @interval_count = n.get_float_value() },
                         "isPerpetual" => lambda {|n| @is_perpetual = n.get_boolean_value() },
                         "owner" => lambda {|n| @owner = n.get_string_value() },
                         "plans" => lambda {|n| @plans = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::PostPlans.create_from_discriminator_value(pn) }) },
@@ -187,7 +187,7 @@ module Salable
                     writer.write_date_time_value("expiryDate", @expiry_date)
                     writer.write_boolean_value("ignoreTierTagRestrictions", @ignore_tier_tag_restrictions)
                     writer.write_enum_value("interval", @interval)
-                    writer.write_object_value("intervalCount", @interval_count)
+                    writer.write_float_value("intervalCount", @interval_count)
                     writer.write_boolean_value("isPerpetual", @is_perpetual)
                     writer.write_string_value("owner", @owner)
                     writer.write_collection_of_object_values("plans", @plans)
