@@ -22,7 +22,7 @@ module Salable
                             ## @return a void
                             ## 
                             def initialize(path_parameters, request_adapter)
-                                super(path_parameters, request_adapter, "{+baseurl}/api/subscriptions/{id}/invoices?id={id}{&expand}")
+                                super(path_parameters, request_adapter, "{+baseurl}/api/subscriptions/{id}/invoices{?expand}")
                             end
                             ## 
                             ## Returns a list of invoices for the specified subscription, including an upcoming invoice preview if the subscription is active and not set to cancel at period end. Not available for Salable-only or perpetual subscriptions.
@@ -75,7 +75,6 @@ module Salable
                             # Returns a list of invoices for the specified subscription, including an upcoming invoice preview if the subscription is active and not set to cancel at period end. Not available for Salable-only or perpetual subscriptions.
                             class InvoicesRequestBuilderGetQueryParameters
                                 attr_accessor :expand
-                                attr_accessor :id
                             end
                         end
                     end
