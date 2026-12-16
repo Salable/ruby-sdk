@@ -47,7 +47,7 @@ Applications install that prerelease only when they opt in:
 gem 'salable-sdk', '>= 1.0.0.beta.1', '< 2'
 ```
 
-Merge `beta` into `main` only after the OpenAPI names have settled. A push to `main` tags the stable `1.0.0` line, which is the compatibility promise. Until that merge, do not push these commits to `main`.
+`1.0.0` is published from `main`. A push to `main` tags the next stable version. The `beta` branch remains the prerelease line.
 
 semantic-release writes the gem version into `salable-sdk.gemspec`, tags the release, and builds the gem. The `rubygems` job in `.github/workflows/release.yml` pushes that gem with a GitHub Actions OpenID Connect trusted publisher. There is no RubyGems API key. The first push of a new gem also needs the repository variable `RUBYGEMS_OWNER`, set to the account ID shown on the pending trusted publishers page.
 
