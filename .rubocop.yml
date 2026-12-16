@@ -1,0 +1,34 @@
+AllCops:
+  TargetRubyVersion: 3.3
+  NewCops: enable
+  SuggestExtensions: false
+  Include:
+    - lib/salable.rb
+    - lib/salable/**/*.rb
+    - tests/**/*.rb
+    - Rakefile
+    - salable-sdk.gemspec
+  Exclude:
+    - lib/salable/sdk/**/*
+    - vendor/**/*
+    - node_modules/**/*
+
+Style/Documentation:
+  Enabled: false
+
+Metrics/AbcSize:
+  Max: 35
+  Exclude:
+    - tests/**/*.rb
+
+Metrics/ClassLength:
+  Enabled: false
+
+Metrics/MethodLength:
+  Max: 30
+
+Layout/LineLength:
+  Max: 120
+
+Style/HashSyntax:
+  EnforcedShorthandSyntax: never

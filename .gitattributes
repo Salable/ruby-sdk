@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+lib/salable/sdk/** linguist-generated=true
+
+/tests export-ignore
+/scripts export-ignore
+/.github export-ignore
+/openapi.yaml export-ignore
+/.rubocop.yml export-ignore
+/Rakefile export-ignore
+/Gemfile export-ignore
+/Gemfile.lock export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/.releaserc.json export-ignore

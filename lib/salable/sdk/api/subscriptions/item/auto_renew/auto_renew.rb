@@ -1,0 +1,1 @@
+require_relative 'put_status_query_parameter_type'

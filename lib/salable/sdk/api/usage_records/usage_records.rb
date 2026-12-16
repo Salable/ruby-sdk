@@ -1,0 +1,2 @@
+require_relative 'get_sort_query_parameter_type'
+require_relative 'get_status_query_parameter_type'

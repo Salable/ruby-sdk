@@ -9,9 +9,16 @@
       }
     ],
     [
+      "@semantic-release/exec",
+      {
+        "prepareCmd": "ruby scripts/bump-version.rb ${nextRelease.version}",
+        "successCmd": "bash scripts/build-gem.sh"
+      }
+    ],
+    [
       "@semantic-release/git",
       {
-        "assets": ["CHANGELOG.md", "salable-sdk.gemspec"],
+        "assets": ["CHANGELOG.md", "Gemfile.lock", "salable-sdk.gemspec"],
         "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
       }
     ],
@@ -22,11 +29,13 @@
     "main",
     {
       "name": "beta",
-      "prerelease": true
+      "prerelease": "beta",
+      "channel": "beta"
     },
     {
       "name": "alpha",
-      "prerelease": true
+      "prerelease": "alpha",
+      "channel": "alpha"
     }
   ]
 }
