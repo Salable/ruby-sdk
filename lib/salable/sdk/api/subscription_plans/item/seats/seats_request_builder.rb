@@ -1,6 +1,6 @@
 require 'microsoft_kiota_abstractions'
 require_relative '../../../../models/error_response_body'
-require_relative '../../../../models/put'
+require_relative '../../../../models/update_subscription_plan_seats_request_schema'
 require_relative '../../../api'
 require_relative '../../subscription_plans'
 require_relative '../item'

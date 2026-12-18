@@ -1,7 +1,7 @@
 require 'microsoft_kiota_abstractions'
-require_relative '../../models/api_checkout_post_object'
 require_relative '../../models/error_response_body'
-require_relative '../../models/post'
+require_relative '../../models/generate_quick_checkout_link_request_schema'
+require_relative '../../models/generate_quick_checkout_link_response_schema'
 require_relative '../api'
 require_relative './checkout'
 
@@ -25,7 +25,7 @@ module Salable
                     ## Generate Quick Checkout Link
                     ## @param body The request body
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
-                    ## @return a Fiber of api_checkout_post_object
+                    ## @return a Fiber of generate_quick_checkout_link_response_schema
                     ## 
                     def post(body, request_configuration=nil)
                         raise StandardError, 'body cannot be null' if body.nil?
@@ -40,7 +40,7 @@ module Salable
                         error_mapping["405"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                         error_mapping["429"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                         error_mapping["500"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
-                        return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::ApiCheckoutPostObject.create_from_discriminator_value(pn) }, error_mapping)
+                        return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::GenerateQuickCheckoutLinkResponseSchema.create_from_discriminator_value(pn) }, error_mapping)
                     end
                     ## 
                     ## Generate Quick Checkout Link

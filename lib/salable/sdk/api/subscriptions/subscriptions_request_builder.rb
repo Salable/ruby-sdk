@@ -1,6 +1,6 @@
 require 'microsoft_kiota_abstractions'
-require_relative '../../models/api_subscriptions_post'
-require_relative '../../models/api_subscriptions_post_object'
+require_relative '../../models/create_salable_only_subscription_request_schema'
+require_relative '../../models/create_salable_only_subscription_response_schema'
 require_relative '../../models/error_response_body'
 require_relative '../../models/get_subscription_list_schema'
 require_relative '../api'
@@ -63,7 +63,7 @@ module Salable
                     ## Creates a Salable Only Subscription
                     ## @param body The request body
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
-                    ## @return a Fiber of api_subscriptions_post_object
+                    ## @return a Fiber of create_salable_only_subscription_response_schema
                     ## 
                     def post(body, request_configuration=nil)
                         raise StandardError, 'body cannot be null' if body.nil?
@@ -79,7 +79,7 @@ module Salable
                         error_mapping["409"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                         error_mapping["429"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                         error_mapping["500"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
-                        return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::ApiSubscriptionsPostObject.create_from_discriminator_value(pn) }, error_mapping)
+                        return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::CreateSalableOnlySubscriptionResponseSchema.create_from_discriminator_value(pn) }, error_mapping)
                     end
                     ## 
                     ## Returns a list of your subscriptions. By default, subscriptions are sorted by creation date in descending order.

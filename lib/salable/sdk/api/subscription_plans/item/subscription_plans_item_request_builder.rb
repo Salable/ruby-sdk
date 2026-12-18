@@ -1,6 +1,6 @@
 require 'microsoft_kiota_abstractions'
 require_relative '../../../models/error_response_body'
-require_relative '../../../models/get_object'
+require_relative '../../../models/get_subscription_plan_detail_schema'
 require_relative '../../api'
 require_relative '../subscription_plans'
 require_relative './item'
@@ -31,7 +31,7 @@ module Salable
                         ## 
                         ## Retrieves the details of an existing subscription plan.
                         ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
-                        ## @return a Fiber of get_object
+                        ## @return a Fiber of get_subscription_plan_detail_schema
                         ## 
                         def get(request_configuration=nil)
                             request_info = self.to_get_request_information(
@@ -45,7 +45,7 @@ module Salable
                             error_mapping["405"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                             error_mapping["429"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                             error_mapping["500"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
-                            return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::GetObject.create_from_discriminator_value(pn) }, error_mapping)
+                            return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::GetSubscriptionPlanDetailSchema.create_from_discriminator_value(pn) }, error_mapping)
                         end
                         ## 
                         ## Retrieves the details of an existing subscription plan.

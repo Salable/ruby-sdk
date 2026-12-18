@@ -570,7 +570,7 @@ module Salable
                         "issuer" => lambda {|n| @issuer = n.get_object_value(lambda {|pn| Salable::SDK::Models::Issuer.create_from_discriminator_value(pn) }) },
                         "lines" => lambda {|n| @lines = n.get_object_value(lambda {|pn| Salable::SDK::Models::Lines.create_from_discriminator_value(pn) }) },
                         "livemode" => lambda {|n| @livemode = n.get_boolean_value() },
-                        "metadata" => lambda {|n| @metadata = n.get_object_value(lambda {|pn| Salable::SDK::Models::DataMetadata.create_from_discriminator_value(pn) }) },
+                        "metadata" => lambda {|n| @metadata = n.get_object_value(lambda {|pn| Salable::SDK::Models::GetSubscriptionInvoicesSchemaDataMetadata.create_from_discriminator_value(pn) }) },
                         "number" => lambda {|n| @number = n.get_string_value() },
                         "object" => lambda {|n| @object = n.get_string_value() },
                         "paid" => lambda {|n| @paid = n.get_boolean_value() },
@@ -685,7 +685,7 @@ module Salable
                 end
                 ## 
                 ## Gets the metadata property value. The metadata property
-                ## @return a data_metadata
+                ## @return a get_subscription_invoices_schema_data_metadata
                 ## 
                 def metadata
                     return @metadata

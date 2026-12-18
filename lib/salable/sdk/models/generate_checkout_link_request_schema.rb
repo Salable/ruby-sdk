@@ -140,7 +140,7 @@ module Salable
                 end
                 ## 
                 ## Gets the discounts property value. A single Stripe coupon or promotion code to apply to the checkout session.
-                ## @return a discounts
+                ## @return a generate_checkout_link_request_schema_discounts
                 ## 
                 def discounts
                     return @discounts
@@ -180,7 +180,7 @@ module Salable
                         "cardPrefillPreference" => lambda {|n| @card_prefill_preference = n.get_enum_value(Salable::SDK::Models::GenerateCheckoutLinkRequestSchemaCardPrefillPreference) },
                         "collectBillingAddress" => lambda {|n| @collect_billing_address = n.get_boolean_value() },
                         "collectShippingAddress" => lambda {|n| @collect_shipping_address = n.get_boolean_value() },
-                        "discounts" => lambda {|n| @discounts = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::Discounts.create_from_discriminator_value(pn) }) },
+                        "discounts" => lambda {|n| @discounts = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::GenerateCheckoutLinkRequestSchemaDiscounts.create_from_discriminator_value(pn) }) },
                         "email" => lambda {|n| @email = n.get_string_value() },
                         "paymentMethodCollection" => lambda {|n| @payment_method_collection = n.get_enum_value(Salable::SDK::Models::GenerateCheckoutLinkRequestSchemaPaymentMethodCollection) },
                         "successUrl" => lambda {|n| @success_url = n.get_string_value() },

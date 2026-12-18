@@ -1,7 +1,7 @@
 require 'microsoft_kiota_abstractions'
 require_relative '../../models/create_cart_item_request_schema'
+require_relative '../../models/create_cart_item_response_schema'
 require_relative '../../models/error_response_body'
-require_relative '../../models/post_object'
 require_relative '../api'
 require_relative './cart_items'
 require_relative './item/cart_items_item_request_builder'
@@ -37,7 +37,7 @@ module Salable
                     ## Adds a plan to an existing cart. Each cart item represents one plan a customer intends to purchase.
                     ## @param body The request body
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
-                    ## @return a Fiber of post_object
+                    ## @return a Fiber of create_cart_item_response_schema
                     ## 
                     def post(body, request_configuration=nil)
                         raise StandardError, 'body cannot be null' if body.nil?
@@ -52,7 +52,7 @@ module Salable
                         error_mapping["405"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                         error_mapping["429"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                         error_mapping["500"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
-                        return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::PostObject.create_from_discriminator_value(pn) }, error_mapping)
+                        return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::CreateCartItemResponseSchema.create_from_discriminator_value(pn) }, error_mapping)
                     end
                     ## 
                     ## Adds a plan to an existing cart. Each cart item represents one plan a customer intends to purchase.

@@ -1,6 +1,6 @@
 require 'microsoft_kiota_abstractions'
 require_relative '../../models/error_response_body'
-require_relative '../../models/get_list'
+require_relative '../../models/get_subscription_plan_list_schema'
 require_relative '../api'
 require_relative './item/subscription_plans_item_request_builder'
 require_relative './subscription_plans'
@@ -35,7 +35,7 @@ module Salable
                     ## 
                     ## Returns a list of subscription plans. Each subscription plan represents a plan that a subscription is currently enrolled in. Subscription plans are returned sorted by creation date, with the most recently created appearing first.
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
-                    ## @return a Fiber of get_list
+                    ## @return a Fiber of get_subscription_plan_list_schema
                     ## 
                     def get(request_configuration=nil)
                         request_info = self.to_get_request_information(
@@ -49,7 +49,7 @@ module Salable
                         error_mapping["405"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                         error_mapping["429"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                         error_mapping["500"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
-                        return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::GetList.create_from_discriminator_value(pn) }, error_mapping)
+                        return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::GetSubscriptionPlanListSchema.create_from_discriminator_value(pn) }, error_mapping)
                     end
                     ## 
                     ## Returns a list of subscription plans. Each subscription plan represents a plan that a subscription is currently enrolled in. Subscription plans are returned sorted by creation date, with the most recently created appearing first.
