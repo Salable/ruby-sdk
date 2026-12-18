@@ -4,7 +4,7 @@ require_relative './models'
 module Salable
     module SDK
         module Models
-            class PlanRequestSchema
+            class UpdatePlanRequestSchema
                 include MicrosoftKiotaAbstractions::Parsable
                 ## 
                 # The isActive property
@@ -27,11 +27,11 @@ module Salable
                 ## 
                 ## Creates a new instance of the appropriate class based on discriminator value
                 ## @param parse_node The parse node to use to read the discriminator value and create the object
-                ## @return a plan_request_schema
+                ## @return a update_plan_request_schema
                 ## 
                 def self.create_from_discriminator_value(parse_node)
                     raise StandardError, 'parse_node cannot be null' if parse_node.nil?
-                    return PlanRequestSchema.new
+                    return UpdatePlanRequestSchema.new
                 end
                 ## 
                 ## The deserialization information for the current model

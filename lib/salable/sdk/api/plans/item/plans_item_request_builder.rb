@@ -1,7 +1,7 @@
 require 'microsoft_kiota_abstractions'
 require_relative '../../../models/error_response_body'
 require_relative '../../../models/get_plan_detail_schema'
-require_relative '../../../models/plan_request_schema'
+require_relative '../../../models/update_plan_request_schema'
 require_relative '../../../models/update_plan_response_schema'
 require_relative '../../api'
 require_relative '../plans'

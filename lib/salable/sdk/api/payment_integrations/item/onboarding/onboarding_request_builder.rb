@@ -1,4 +1,5 @@
 require 'microsoft_kiota_abstractions'
+require_relative '../../../../models/create_onboarding_link_request_schema'
 require_relative '../../../../models/error_response_body'
 require_relative '../../../../models/generate_onboarding_link_response_schema'
 require_relative '../../../api'
@@ -26,12 +27,14 @@ module Salable
                             end
                             ## 
                             ## Generate a new Stripe onboarding link for an existing payment integration
+                            ## @param body The request body
                             ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                             ## @return a Fiber of generate_onboarding_link_response_schema
                             ## 
-                            def post(request_configuration=nil)
+                            def post(body, request_configuration=nil)
+                                raise StandardError, 'body cannot be null' if body.nil?
                                 request_info = self.to_post_request_information(
-                                    request_configuration
+                                    body, request_configuration
                                 )
                                 error_mapping = Hash.new
                                 error_mapping["400"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
@@ -45,15 +48,18 @@ module Salable
                             end
                             ## 
                             ## Generate a new Stripe onboarding link for an existing payment integration
+                            ## @param body The request body
                             ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
                             ## @return a request_information
                             ## 
-                            def to_post_request_information(request_configuration=nil)
+                            def to_post_request_information(body, request_configuration=nil)
+                                raise StandardError, 'body cannot be null' if body.nil?
                                 request_info = MicrosoftKiotaAbstractions::RequestInformation.new()
                                 unless request_configuration.nil?
                                     request_info.add_headers_from_raw_object(request_configuration.headers)
                                     request_info.add_request_options(request_configuration.options)
                                 end
+                                request_info.set_content_from_parsable(@request_adapter, 'application/json', body)
                                 request_info.url_template = @url_template
                                 request_info.path_parameters = @path_parameters
                                 request_info.http_method = :POST

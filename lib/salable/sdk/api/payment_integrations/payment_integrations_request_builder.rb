@@ -1,5 +1,6 @@
 require 'microsoft_kiota_abstractions'
-require_relative '../../models/api_payment_integrations_post'
+require_relative '../../models/create_payment_integration_request_schema'
+require_relative '../../models/create_payment_integration_response_schema'
 require_relative '../../models/error_response_body'
 require_relative '../../models/get_payment_integration_list_schema'
 require_relative '../api'
@@ -56,7 +57,7 @@ module Salable
                     ## Create a new Stripe standard account for the organisation
                     ## @param body The request body
                     ## @param request_configuration Configuration for the request such as headers, query parameters, and middleware options.
-                    ## @return a Fiber of void
+                    ## @return a Fiber of create_payment_integration_response_schema
                     ## 
                     def post(body, request_configuration=nil)
                         raise StandardError, 'body cannot be null' if body.nil?
@@ -71,7 +72,7 @@ module Salable
                         error_mapping["405"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                         error_mapping["429"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
                         error_mapping["500"] = lambda {|pn| Salable::SDK::Models::ErrorResponseBody.create_from_discriminator_value(pn) }
-                        return @request_adapter.send_no_response_content_async(request_info, error_mapping)
+                        return @request_adapter.send_async(request_info, lambda {|pn| Salable::SDK::Models::CreatePaymentIntegrationResponseSchema.create_from_discriminator_value(pn) }, error_mapping)
                     end
                     ## 
                     ## List Payment Integrations
