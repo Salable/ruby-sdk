@@ -27,13 +27,13 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "proration" => lambda {|n| @proration = n.get_enum_value(Salable::SDK::Models::UpdateSubscriptionPlanLineItemSchemaProration) },
+                        "proration" => lambda {|n| @proration = n.get_enum_value(Salable::SDK::Models::Proration) },
                         "quantity" => lambda {|n| @quantity = n.get_float_value() },
                     }
                 end
                 ## 
                 ## Gets the proration property value. Controls how Stripe handles proration when the quantity changes mid-billing-period. One of `always_invoice`, `create_prorations`, `none`.
-                ## @return a update_subscription_plan_line_item_schema_proration
+                ## @return a proration
                 ## 
                 def proration
                     return @proration

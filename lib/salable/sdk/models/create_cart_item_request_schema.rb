@@ -56,9 +56,9 @@ module Salable
                     return {
                         "cartId" => lambda {|n| @cart_id = n.get_string_value() },
                         "grantee" => lambda {|n| @grantee = n.get_string_value() },
-                        "interval" => lambda {|n| @interval = n.get_object_value(lambda {|pn| Salable::SDK::Models::CreateCartItemRequestSchemaInterval.create_from_discriminator_value(pn) }) },
+                        "interval" => lambda {|n| @interval = n.get_enum_value(Salable::SDK::Models::BillingInterval) },
                         "intervalCount" => lambda {|n| @interval_count = n.get_float_value() },
-                        "metadata" => lambda {|n| @metadata = n.get_object_value(lambda {|pn| Salable::SDK::Models::CreateCartItemRequestSchemaMetadata2.create_from_discriminator_value(pn) }) },
+                        "metadata" => lambda {|n| @metadata = n.get_object_value(lambda {|pn| Salable::SDK::Models::CartItemMetadata.create_from_discriminator_value(pn) }) },
                         "planId" => lambda {|n| @plan_id = n.get_string_value() },
                     }
                 end
@@ -79,7 +79,7 @@ module Salable
                 end
                 ## 
                 ## Gets the interval property value. The billing interval for this cart item. One of `day`, `week`, `month`, `year`. If the cart already has an interval set, this value must match it.
-                ## @return a create_cart_item_request_schema_interval
+                ## @return a billing_interval
                 ## 
                 def interval
                     return @interval
@@ -109,7 +109,7 @@ module Salable
                 end
                 ## 
                 ## Gets the metadata property value. Optional per-line-item configuration, keyed by line item slug. Use this to set the quantity for per-seat line items. Not applicable to metered line items or per-seat line items with a flat-rate billing scheme.
-                ## @return a create_cart_item_request_schema_metadata2
+                ## @return a cart_item_metadata
                 ## 
                 def metadata
                     return @metadata
@@ -146,7 +146,7 @@ module Salable
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_string_value("cartId", @cart_id)
                     writer.write_string_value("grantee", @grantee)
-                    writer.write_object_value("interval", @interval)
+                    writer.write_enum_value("interval", @interval)
                     writer.write_float_value("intervalCount", @interval_count)
                     writer.write_object_value("metadata", @metadata)
                     writer.write_string_value("planId", @plan_id)

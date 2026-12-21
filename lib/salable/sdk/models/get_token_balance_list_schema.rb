@@ -23,7 +23,7 @@ module Salable
                 end
                 ## 
                 ## Gets the data property value. The data property
-                ## @return a get_token_balance_list_schema_data
+                ## @return a token_balance
                 ## 
                 def data
                     return @data
@@ -42,7 +42,7 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "data" => lambda {|n| @data = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::GetTokenBalanceListSchemaData.create_from_discriminator_value(pn) }) },
+                        "data" => lambda {|n| @data = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::TokenBalance.create_from_discriminator_value(pn) }) },
                         "type" => lambda {|n| @type = n.get_string_value() },
                     }
                 end

@@ -23,7 +23,7 @@ module Salable
                 end
                 ## 
                 ## Gets the data property value. The data property
-                ## @return a batch_receipt_actions_response_schema_data
+                ## @return a receipt_batch_action_result
                 ## 
                 def data
                     return @data
@@ -42,7 +42,7 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "data" => lambda {|n| @data = n.get_object_value(lambda {|pn| Salable::SDK::Models::BatchReceiptActionsResponseSchemaData.create_from_discriminator_value(pn) }) },
+                        "data" => lambda {|n| @data = n.get_object_value(lambda {|pn| Salable::SDK::Models::ReceiptBatchActionResult.create_from_discriminator_value(pn) }) },
                         "type" => lambda {|n| @type = n.get_string_value() },
                     }
                 end

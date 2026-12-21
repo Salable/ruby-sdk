@@ -48,7 +48,7 @@ module Salable
                 end
                 ## 
                 ## Gets the data property value. The data property
-                ## @return a create_salable_only_subscription_response_schema_data
+                ## @return a subscription
                 ## 
                 def data
                     return @data
@@ -67,7 +67,7 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "data" => lambda {|n| @data = n.get_object_value(lambda {|pn| Salable::SDK::Models::CreateSalableOnlySubscriptionResponseSchemaData.create_from_discriminator_value(pn) }) },
+                        "data" => lambda {|n| @data = n.get_object_value(lambda {|pn| Salable::SDK::Models::Subscription.create_from_discriminator_value(pn) }) },
                         "type" => lambda {|n| @type = n.get_string_value() },
                     }
                 end

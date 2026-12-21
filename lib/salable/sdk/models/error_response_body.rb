@@ -67,7 +67,7 @@ module Salable
                 end
                 ## 
                 ## Gets the errors property value. The shape will be dependant on the error type
-                ## @return a errors
+                ## @return a error_detail
                 ## 
                 def errors
                     return @errors
@@ -87,7 +87,7 @@ module Salable
                 def get_field_deserializers()
                     return super.merge({
                         "detail" => lambda {|n| @detail = n.get_string_value() },
-                        "errors" => lambda {|n| @errors = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::Errors.create_from_discriminator_value(pn) }) },
+                        "errors" => lambda {|n| @errors = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::ErrorDetail.create_from_discriminator_value(pn) }) },
                         "title" => lambda {|n| @title = n.get_string_value() },
                     })
                 end

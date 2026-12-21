@@ -87,7 +87,7 @@ module Salable
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "isActive" => lambda {|n| @is_active = n.get_boolean_value() },
                         "isPerpetual" => lambda {|n| @is_perpetual = n.get_boolean_value() },
-                        "lineItems" => lambda {|n| @line_items = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::SavePlanRequestSchemaLineItems.create_from_discriminator_value(pn) }) },
+                        "lineItems" => lambda {|n| @line_items = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::SaveLineItemInput.create_from_discriminator_value(pn) }) },
                         "name" => lambda {|n| @name = n.get_string_value() },
                         "productId" => lambda {|n| @product_id = n.get_string_value() },
                         "tierTag" => lambda {|n| @tier_tag = n.get_string_value() },
@@ -141,7 +141,7 @@ module Salable
                 end
                 ## 
                 ## Gets the lineItems property value. The lineItems property
-                ## @return a save_plan_request_schema_line_items
+                ## @return a save_line_item_input
                 ## 
                 def line_items
                     return @line_items

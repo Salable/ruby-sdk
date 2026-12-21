@@ -20,7 +20,7 @@ module Salable
                 end
                 ## 
                 ## Gets the data property value. The data property
-                ## @return a get_subscription_invoices_schema_data
+                ## @return a invoice
                 ## 
                 def data
                     return @data
@@ -39,7 +39,7 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "data" => lambda {|n| @data = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::GetSubscriptionInvoicesSchemaData.create_from_discriminator_value(pn) }) },
+                        "data" => lambda {|n| @data = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::Invoice.create_from_discriminator_value(pn) }) },
                     }
                 end
                 ## 

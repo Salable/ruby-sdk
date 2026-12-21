@@ -1,4 +1,5 @@
 require 'microsoft_kiota_abstractions'
+require_relative '../../models/boolean_string'
 require_relative '../../models/create_product_request_schema'
 require_relative '../../models/create_product_response_schema'
 require_relative '../../models/error_response_body'

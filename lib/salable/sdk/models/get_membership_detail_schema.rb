@@ -23,7 +23,7 @@ module Salable
                 end
                 ## 
                 ## Gets the data property value. The data property
-                ## @return a get_membership_detail_schema_data
+                ## @return a membership_with_group
                 ## 
                 def data
                     return @data
@@ -42,7 +42,7 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "data" => lambda {|n| @data = n.get_object_value(lambda {|pn| Salable::SDK::Models::GetMembershipDetailSchemaData.create_from_discriminator_value(pn) }) },
+                        "data" => lambda {|n| @data = n.get_object_value(lambda {|pn| Salable::SDK::Models::MembershipWithGroup.create_from_discriminator_value(pn) }) },
                         "type" => lambda {|n| @type = n.get_string_value() },
                     }
                 end

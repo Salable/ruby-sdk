@@ -56,7 +56,7 @@ module Salable
                 end
                 ## 
                 ## Gets the emailAddress property value. The emailAddress property
-                ## @return a owner_email_address
+                ## @return a string
                 ## 
                 def email_address
                     return @email_address
@@ -76,11 +76,11 @@ module Salable
                 def get_field_deserializers()
                     return {
                         "createdAt" => lambda {|n| @created_at = n.get_string_value() },
-                        "emailAddress" => lambda {|n| @email_address = n.get_object_value(lambda {|pn| Salable::SDK::Models::OwnerEmailAddress.create_from_discriminator_value(pn) }) },
+                        "emailAddress" => lambda {|n| @email_address = n.get_string_value() },
                         "id" => lambda {|n| @id = n.get_string_value() },
-                        "name" => lambda {|n| @name = n.get_object_value(lambda {|pn| Salable::SDK::Models::OwnerName.create_from_discriminator_value(pn) }) },
+                        "name" => lambda {|n| @name = n.get_string_value() },
                         "organisation" => lambda {|n| @organisation = n.get_string_value() },
-                        "stripeCustomerId" => lambda {|n| @stripe_customer_id = n.get_object_value(lambda {|pn| Salable::SDK::Models::OwnerStripeCustomerId.create_from_discriminator_value(pn) }) },
+                        "stripeCustomerId" => lambda {|n| @stripe_customer_id = n.get_string_value() },
                         "updatedAt" => lambda {|n| @updated_at = n.get_string_value() },
                         "value" => lambda {|n| @value = n.get_string_value() },
                     }
@@ -102,7 +102,7 @@ module Salable
                 end
                 ## 
                 ## Gets the name property value. The name property
-                ## @return a owner_name
+                ## @return a string
                 ## 
                 def name
                     return @name
@@ -138,17 +138,17 @@ module Salable
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_string_value("createdAt", @created_at)
-                    writer.write_object_value("emailAddress", @email_address)
+                    writer.write_string_value("emailAddress", @email_address)
                     writer.write_string_value("id", @id)
-                    writer.write_object_value("name", @name)
+                    writer.write_string_value("name", @name)
                     writer.write_string_value("organisation", @organisation)
-                    writer.write_object_value("stripeCustomerId", @stripe_customer_id)
+                    writer.write_string_value("stripeCustomerId", @stripe_customer_id)
                     writer.write_string_value("updatedAt", @updated_at)
                     writer.write_string_value("value", @value)
                 end
                 ## 
                 ## Gets the stripeCustomerId property value. The stripeCustomerId property
-                ## @return a owner_stripe_customer_id
+                ## @return a string
                 ## 
                 def stripe_customer_id
                     return @stripe_customer_id

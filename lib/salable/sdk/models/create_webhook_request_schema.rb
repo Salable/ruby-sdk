@@ -44,7 +44,7 @@ module Salable
                 end
                 ## 
                 ## Gets the events property value. The events property
-                ## @return a create_webhook_request_schema_events
+                ## @return a webhook_event
                 ## 
                 def events
                     return @events
@@ -64,7 +64,7 @@ module Salable
                 def get_field_deserializers()
                     return {
                         "description" => lambda {|n| @description = n.get_string_value() },
-                        "events" => lambda {|n| @events = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::CreateWebhookRequestSchemaEvents.create_from_discriminator_value(pn) }) },
+                        "events" => lambda {|n| @events = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::WebhookEvent.create_from_discriminator_value(pn) }) },
                         "name" => lambda {|n| @name = n.get_string_value() },
                         "url" => lambda {|n| @url = n.get_string_value() },
                     }

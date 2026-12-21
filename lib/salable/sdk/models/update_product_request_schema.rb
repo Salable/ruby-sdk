@@ -32,7 +32,7 @@ module Salable
                     return {
                         "isActive" => lambda {|n| @is_active = n.get_boolean_value() },
                         "name" => lambda {|n| @name = n.get_string_value() },
-                        "settings" => lambda {|n| @settings = n.get_object_value(lambda {|pn| Salable::SDK::Models::UpdateProductRequestSchemaSettings.create_from_discriminator_value(pn) }) },
+                        "settings" => lambda {|n| @settings = n.get_object_value(lambda {|pn| Salable::SDK::Models::UpdateProductSettings.create_from_discriminator_value(pn) }) },
                     }
                 end
                 ## 
@@ -78,7 +78,7 @@ module Salable
                 end
                 ## 
                 ## Gets the settings property value. Product settings to update.
-                ## @return a update_product_request_schema_settings
+                ## @return a update_product_settings
                 ## 
                 def settings
                     return @settings

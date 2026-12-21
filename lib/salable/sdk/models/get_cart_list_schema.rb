@@ -57,7 +57,7 @@ module Salable
                 end
                 ## 
                 ## Gets the data property value. The data property
-                ## @return a get_cart_list_schema_data
+                ## @return a cart_with_owner
                 ## 
                 def data
                     return @data
@@ -76,7 +76,7 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "data" => lambda {|n| @data = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::GetCartListSchemaData.create_from_discriminator_value(pn) }) },
+                        "data" => lambda {|n| @data = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::CartWithOwner.create_from_discriminator_value(pn) }) },
                         "hasMore" => lambda {|n| @has_more = n.get_boolean_value() },
                         "nextCursor" => lambda {|n| @next_cursor = n.get_string_value() },
                         "previousCursor" => lambda {|n| @previous_cursor = n.get_string_value() },

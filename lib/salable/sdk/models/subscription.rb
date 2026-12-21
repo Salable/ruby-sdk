@@ -5,10 +5,7 @@ module Salable
     module SDK
         module Models
             class Subscription
-                include MicrosoftKiotaAbstractions::AdditionalDataHolder, MicrosoftKiotaAbstractions::Parsable
-                ## 
-                # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-                @additional_data
+                include MicrosoftKiotaAbstractions::Parsable
                 ## 
                 # The cancelAtPeriodEnd property
                 @cancel_at_period_end
@@ -40,9 +37,6 @@ module Salable
                 # The organisation property
                 @organisation
                 ## 
-                # The owner property
-                @owner
-                ## 
                 # The ownerId property
                 @owner_id
                 ## 
@@ -57,21 +51,6 @@ module Salable
                 ## 
                 # The updatedAt property
                 @updated_at
-                ## 
-                ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-                ## @return a i_dictionary
-                ## 
-                def additional_data
-                    return @additional_data
-                end
-                ## 
-                ## Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-                ## @param value Value to set for the AdditionalData property.
-                ## @return a void
-                ## 
-                def additional_data=(value)
-                    @additional_data = value
-                end
                 ## 
                 ## Gets the cancelAtPeriodEnd property value. The cancelAtPeriodEnd property
                 ## @return a boolean
@@ -101,13 +80,6 @@ module Salable
                 ## 
                 def cancelled_at=(value)
                     @cancelled_at = value
-                end
-                ## 
-                ## Instantiates a new Subscription and sets the default values.
-                ## @return a void
-                ## 
-                def initialize()
-                    @additional_data = Hash.new
                 end
                 ## 
                 ## Gets the createdAt property value. The createdAt property
@@ -179,7 +151,6 @@ module Salable
                         "isPerpetual" => lambda {|n| @is_perpetual = n.get_boolean_value() },
                         "isSalableOnly" => lambda {|n| @is_salable_only = n.get_boolean_value() },
                         "organisation" => lambda {|n| @organisation = n.get_string_value() },
-                        "owner" => lambda {|n| @owner = n.get_object_value(lambda {|pn| Salable::SDK::Models::Owner.create_from_discriminator_value(pn) }) },
                         "ownerId" => lambda {|n| @owner_id = n.get_string_value() },
                         "startDate" => lambda {|n| @start_date = n.get_string_value() },
                         "status" => lambda {|n| @status = n.get_string_value() },
@@ -263,21 +234,6 @@ module Salable
                     @organisation = value
                 end
                 ## 
-                ## Gets the owner property value. The owner property
-                ## @return a owner
-                ## 
-                def owner
-                    return @owner
-                end
-                ## 
-                ## Sets the owner property value. The owner property
-                ## @param value Value to set for the owner property.
-                ## @return a void
-                ## 
-                def owner=(value)
-                    @owner = value
-                end
-                ## 
                 ## Gets the ownerId property value. The ownerId property
                 ## @return a string
                 ## 
@@ -309,13 +265,11 @@ module Salable
                     writer.write_boolean_value("isPerpetual", @is_perpetual)
                     writer.write_boolean_value("isSalableOnly", @is_salable_only)
                     writer.write_string_value("organisation", @organisation)
-                    writer.write_object_value("owner", @owner)
                     writer.write_string_value("ownerId", @owner_id)
                     writer.write_string_value("startDate", @start_date)
                     writer.write_string_value("status", @status)
                     writer.write_string_value("stripeSubscriptionId", @stripe_subscription_id)
                     writer.write_string_value("updatedAt", @updated_at)
-                    writer.write_additional_data(@additional_data)
                 end
                 ## 
                 ## Gets the startDate property value. The startDate property

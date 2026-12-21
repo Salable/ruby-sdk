@@ -1,6 +1,8 @@
 require 'microsoft_kiota_abstractions'
+require_relative '../../models/boolean_string'
 require_relative '../../models/create_plan_request_schema'
 require_relative '../../models/create_plan_response_schema'
+require_relative '../../models/currency'
 require_relative '../../models/error_response_body'
 require_relative '../../models/get_plan_list_schema'
 require_relative '../api'

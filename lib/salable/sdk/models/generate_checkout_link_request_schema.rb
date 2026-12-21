@@ -86,7 +86,7 @@ module Salable
                 end
                 ## 
                 ## Gets the cardPrefillPreference property value. The cardPrefillPreference property
-                ## @return a generate_checkout_link_request_schema_card_prefill_preference
+                ## @return a card_prefill_preference
                 ## 
                 def card_prefill_preference
                     return @card_prefill_preference
@@ -140,7 +140,7 @@ module Salable
                 end
                 ## 
                 ## Gets the discounts property value. A single Stripe coupon or promotion code to apply to the checkout session.
-                ## @return a generate_checkout_link_request_schema_discounts
+                ## @return a checkout_discount
                 ## 
                 def discounts
                     return @discounts
@@ -177,19 +177,19 @@ module Salable
                         "allowPromoCodes" => lambda {|n| @allow_promo_codes = n.get_boolean_value() },
                         "automaticTax" => lambda {|n| @automatic_tax = n.get_boolean_value() },
                         "cancelUrl" => lambda {|n| @cancel_url = n.get_string_value() },
-                        "cardPrefillPreference" => lambda {|n| @card_prefill_preference = n.get_enum_value(Salable::SDK::Models::GenerateCheckoutLinkRequestSchemaCardPrefillPreference) },
+                        "cardPrefillPreference" => lambda {|n| @card_prefill_preference = n.get_enum_value(Salable::SDK::Models::CardPrefillPreference) },
                         "collectBillingAddress" => lambda {|n| @collect_billing_address = n.get_boolean_value() },
                         "collectShippingAddress" => lambda {|n| @collect_shipping_address = n.get_boolean_value() },
-                        "discounts" => lambda {|n| @discounts = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::GenerateCheckoutLinkRequestSchemaDiscounts.create_from_discriminator_value(pn) }) },
+                        "discounts" => lambda {|n| @discounts = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::CheckoutDiscount.create_from_discriminator_value(pn) }) },
                         "email" => lambda {|n| @email = n.get_string_value() },
-                        "paymentMethodCollection" => lambda {|n| @payment_method_collection = n.get_enum_value(Salable::SDK::Models::GenerateCheckoutLinkRequestSchemaPaymentMethodCollection) },
+                        "paymentMethodCollection" => lambda {|n| @payment_method_collection = n.get_enum_value(Salable::SDK::Models::PaymentMethodCollection) },
                         "successUrl" => lambda {|n| @success_url = n.get_string_value() },
                         "trialPeriodDays" => lambda {|n| @trial_period_days = n.get_float_value() },
                     }
                 end
                 ## 
                 ## Gets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on a plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on any of the plans. This is only required when the plans' parent product settings have differing trial card behaviour.
-                ## @return a generate_checkout_link_request_schema_payment_method_collection
+                ## @return a payment_method_collection
                 ## 
                 def payment_method_collection
                     return @payment_method_collection

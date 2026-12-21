@@ -5,10 +5,7 @@ module Salable
     module SDK
         module Models
             class Plan
-                include MicrosoftKiotaAbstractions::AdditionalDataHolder, MicrosoftKiotaAbstractions::Parsable
-                ## 
-                # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-                @additional_data
+                include MicrosoftKiotaAbstractions::Parsable
                 ## 
                 # The archivedAt property
                 @archived_at
@@ -25,23 +22,14 @@ module Salable
                 # The isPerpetual property
                 @is_perpetual
                 ## 
-                # The lineItems property
-                @line_items
-                ## 
                 # The name property
                 @name
                 ## 
                 # The organisation property
                 @organisation
                 ## 
-                # The product property
-                @product
-                ## 
                 # The productId property
                 @product_id
-                ## 
-                # The tierTag property
-                @tier_tag
                 ## 
                 # The tierTagId property
                 @tier_tag_id
@@ -51,21 +39,6 @@ module Salable
                 ## 
                 # The updatedAt property
                 @updated_at
-                ## 
-                ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-                ## @return a i_dictionary
-                ## 
-                def additional_data
-                    return @additional_data
-                end
-                ## 
-                ## Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-                ## @param value Value to set for the AdditionalData property.
-                ## @return a void
-                ## 
-                def additional_data=(value)
-                    @additional_data = value
-                end
                 ## 
                 ## Gets the archivedAt property value. The archivedAt property
                 ## @return a string
@@ -80,13 +53,6 @@ module Salable
                 ## 
                 def archived_at=(value)
                     @archived_at = value
-                end
-                ## 
-                ## Instantiates a new Plan and sets the default values.
-                ## @return a void
-                ## 
-                def initialize()
-                    @additional_data = Hash.new
                 end
                 ## 
                 ## Gets the createdAt property value. The createdAt property
@@ -123,12 +89,9 @@ module Salable
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "isActive" => lambda {|n| @is_active = n.get_boolean_value() },
                         "isPerpetual" => lambda {|n| @is_perpetual = n.get_boolean_value() },
-                        "lineItems" => lambda {|n| @line_items = n.get_object_value(lambda {|pn| Salable::SDK::Models::PlanLineItems.create_from_discriminator_value(pn) }) },
                         "name" => lambda {|n| @name = n.get_string_value() },
                         "organisation" => lambda {|n| @organisation = n.get_string_value() },
-                        "product" => lambda {|n| @product = n.get_object_value(lambda {|pn| Salable::SDK::Models::ProductObject.create_from_discriminator_value(pn) }) },
                         "productId" => lambda {|n| @product_id = n.get_string_value() },
-                        "tierTag" => lambda {|n| @tier_tag = n.get_object_value(lambda {|pn| Salable::SDK::Models::PlanTierTag.create_from_discriminator_value(pn) }) },
                         "tierTagId" => lambda {|n| @tier_tag_id = n.get_string_value() },
                         "trialPeriodDays" => lambda {|n| @trial_period_days = n.get_number_value() },
                         "updatedAt" => lambda {|n| @updated_at = n.get_string_value() },
@@ -180,21 +143,6 @@ module Salable
                     @is_perpetual = value
                 end
                 ## 
-                ## Gets the lineItems property value. The lineItems property
-                ## @return a plan_line_items
-                ## 
-                def line_items
-                    return @line_items
-                end
-                ## 
-                ## Sets the lineItems property value. The lineItems property
-                ## @param value Value to set for the lineItems property.
-                ## @return a void
-                ## 
-                def line_items=(value)
-                    @line_items = value
-                end
-                ## 
                 ## Gets the name property value. The name property
                 ## @return a string
                 ## 
@@ -225,21 +173,6 @@ module Salable
                     @organisation = value
                 end
                 ## 
-                ## Gets the product property value. The product property
-                ## @return a product_object
-                ## 
-                def product
-                    return @product
-                end
-                ## 
-                ## Sets the product property value. The product property
-                ## @param value Value to set for the product property.
-                ## @return a void
-                ## 
-                def product=(value)
-                    @product = value
-                end
-                ## 
                 ## Gets the productId property value. The productId property
                 ## @return a string
                 ## 
@@ -266,31 +199,12 @@ module Salable
                     writer.write_string_value("id", @id)
                     writer.write_boolean_value("isActive", @is_active)
                     writer.write_boolean_value("isPerpetual", @is_perpetual)
-                    writer.write_object_value("lineItems", @line_items)
                     writer.write_string_value("name", @name)
                     writer.write_string_value("organisation", @organisation)
-                    writer.write_object_value("product", @product)
                     writer.write_string_value("productId", @product_id)
-                    writer.write_object_value("tierTag", @tier_tag)
                     writer.write_string_value("tierTagId", @tier_tag_id)
                     writer.write_number_value("trialPeriodDays", @trial_period_days)
                     writer.write_string_value("updatedAt", @updated_at)
-                    writer.write_additional_data(@additional_data)
-                end
-                ## 
-                ## Gets the tierTag property value. The tierTag property
-                ## @return a plan_tier_tag
-                ## 
-                def tier_tag
-                    return @tier_tag
-                end
-                ## 
-                ## Sets the tierTag property value. The tierTag property
-                ## @param value Value to set for the tierTag property.
-                ## @return a void
-                ## 
-                def tier_tag=(value)
-                    @tier_tag = value
                 end
                 ## 
                 ## Gets the tierTagId property value. The tierTagId property

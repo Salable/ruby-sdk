@@ -23,7 +23,7 @@ module Salable
                 end
                 ## 
                 ## Gets the features property value. The portal features to enable for this session.
-                ## @return a create_owner_portal_request_schema_features
+                ## @return a owner_portal_features
                 ## 
                 def features
                     return @features
@@ -42,7 +42,7 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "features" => lambda {|n| @features = n.get_object_value(lambda {|pn| Salable::SDK::Models::CreateOwnerPortalRequestSchemaFeatures.create_from_discriminator_value(pn) }) },
+                        "features" => lambda {|n| @features = n.get_object_value(lambda {|pn| Salable::SDK::Models::OwnerPortalFeatures.create_from_discriminator_value(pn) }) },
                         "returnUrl" => lambda {|n| @return_url = n.get_string_value() },
                     }
                 end

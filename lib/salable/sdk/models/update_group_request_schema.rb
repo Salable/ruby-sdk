@@ -30,14 +30,14 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "grantees" => lambda {|n| @grantees = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::UpdateGroupRequestSchemaGrantees.create_from_discriminator_value(pn) }) },
+                        "grantees" => lambda {|n| @grantees = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::UpdateGroupGrantee.create_from_discriminator_value(pn) }) },
                         "id" => lambda {|n| @id = n.get_string_value() },
                         "name" => lambda {|n| @name = n.get_string_value() },
                     }
                 end
                 ## 
                 ## Gets the grantees property value. The grantees property
-                ## @return a update_group_request_schema_grantees
+                ## @return a update_group_grantee
                 ## 
                 def grantees
                     return @grantees

@@ -107,7 +107,7 @@ module Salable
                 end
                 ## 
                 ## Gets the cardPrefillPreference property value. Controls how saved payment methods are handled. Options: "always" (always save), "choice" (customer chooses), "none" (never save). Defaults to product setting if not specified.
-                ## @return a generate_quick_checkout_link_request_schema_card_prefill_preference
+                ## @return a card_prefill_preference
                 ## 
                 def card_prefill_preference
                     return @card_prefill_preference
@@ -161,7 +161,7 @@ module Salable
                 end
                 ## 
                 ## Gets the currency property value. The case-insensitive three-letter ISO 4217 currency code (e.g., USD, GBP, EUR). Input is normalized to canonical uppercase. If not provided the checkout will use geolocation. For geolocation to work all line item prices on the plan must have the same default currency.
-                ## @return a generate_quick_checkout_link_request_schema_currency
+                ## @return a currency
                 ## 
                 def currency
                     return @currency
@@ -176,7 +176,7 @@ module Salable
                 end
                 ## 
                 ## Gets the discounts property value. A single Stripe coupon or promotion code to apply to the checkout session.
-                ## @return a discounts
+                ## @return a quick_checkout_discount
                 ## 
                 def discounts
                     return @discounts
@@ -213,18 +213,18 @@ module Salable
                         "allowPromoCodes" => lambda {|n| @allow_promo_codes = n.get_boolean_value() },
                         "automaticTax" => lambda {|n| @automatic_tax = n.get_boolean_value() },
                         "cancelUrl" => lambda {|n| @cancel_url = n.get_string_value() },
-                        "cardPrefillPreference" => lambda {|n| @card_prefill_preference = n.get_enum_value(Salable::SDK::Models::GenerateQuickCheckoutLinkRequestSchemaCardPrefillPreference) },
+                        "cardPrefillPreference" => lambda {|n| @card_prefill_preference = n.get_enum_value(Salable::SDK::Models::CardPrefillPreference) },
                         "collectBillingAddress" => lambda {|n| @collect_billing_address = n.get_boolean_value() },
                         "collectShippingAddress" => lambda {|n| @collect_shipping_address = n.get_boolean_value() },
-                        "currency" => lambda {|n| @currency = n.get_enum_value(Salable::SDK::Models::GenerateQuickCheckoutLinkRequestSchemaCurrency) },
-                        "discounts" => lambda {|n| @discounts = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::Discounts.create_from_discriminator_value(pn) }) },
+                        "currency" => lambda {|n| @currency = n.get_enum_value(Salable::SDK::Models::Currency) },
+                        "discounts" => lambda {|n| @discounts = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::QuickCheckoutDiscount.create_from_discriminator_value(pn) }) },
                         "email" => lambda {|n| @email = n.get_string_value() },
                         "grantee" => lambda {|n| @grantee = n.get_string_value() },
-                        "interval" => lambda {|n| @interval = n.get_object_value(lambda {|pn| Salable::SDK::Models::GenerateQuickCheckoutLinkRequestSchemaInterval.create_from_discriminator_value(pn) }) },
+                        "interval" => lambda {|n| @interval = n.get_enum_value(Salable::SDK::Models::BillingInterval) },
                         "intervalCount" => lambda {|n| @interval_count = n.get_float_value() },
-                        "metadata" => lambda {|n| @metadata = n.get_object_value(lambda {|pn| Salable::SDK::Models::GenerateQuickCheckoutLinkRequestSchemaMe2.create_from_discriminator_value(pn) }) },
+                        "metadata" => lambda {|n| @metadata = n.get_object_value(lambda {|pn| Salable::SDK::Models::QuickCheckoutMetadata.create_from_discriminator_value(pn) }) },
                         "owner" => lambda {|n| @owner = n.get_string_value() },
-                        "paymentMethodCollection" => lambda {|n| @payment_method_collection = n.get_enum_value(Salable::SDK::Models::GenerateQuickCheckoutLinkRequestSchemaPaymentMethodCollection) },
+                        "paymentMethodCollection" => lambda {|n| @payment_method_collection = n.get_enum_value(Salable::SDK::Models::PaymentMethodCollection) },
                         "planId" => lambda {|n| @plan_id = n.get_string_value() },
                         "successUrl" => lambda {|n| @success_url = n.get_string_value() },
                         "trialPeriodDays" => lambda {|n| @trial_period_days = n.get_float_value() },
@@ -247,7 +247,7 @@ module Salable
                 end
                 ## 
                 ## Gets the interval property value. The billing interval for recurring charges (e.g., month, year). Required for subscription mode. Set to null for one-time payments.
-                ## @return a generate_quick_checkout_link_request_schema_interval
+                ## @return a billing_interval
                 ## 
                 def interval
                     return @interval
@@ -277,7 +277,7 @@ module Salable
                 end
                 ## 
                 ## Gets the metadata property value. Optionally set config for each line item by using the line item slug as the key in the object.
-                ## @return a generate_quick_checkout_link_request_schema_me2
+                ## @return a quick_checkout_metadata
                 ## 
                 def metadata
                     return @metadata
@@ -307,7 +307,7 @@ module Salable
                 end
                 ## 
                 ## Gets the paymentMethodCollection property value. Whether a card is required at checkout. Applies only when trial days are set on the plan or in the checkout. `always` sets the card to be required, `if_required` sets the checkout to be cardless but cannot be used if any one-off line items are included on the plan. Defaults to the plan's product settings trial card behaviour.
-                ## @return a generate_quick_checkout_link_request_schema_payment_method_collection
+                ## @return a payment_method_collection
                 ## 
                 def payment_method_collection
                     return @payment_method_collection
@@ -352,7 +352,7 @@ module Salable
                     writer.write_collection_of_object_values("discounts", @discounts)
                     writer.write_string_value("email", @email)
                     writer.write_string_value("grantee", @grantee)
-                    writer.write_object_value("interval", @interval)
+                    writer.write_enum_value("interval", @interval)
                     writer.write_float_value("intervalCount", @interval_count)
                     writer.write_object_value("metadata", @metadata)
                     writer.write_string_value("owner", @owner)

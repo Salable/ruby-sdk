@@ -30,14 +30,14 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "grantees" => lambda {|n| @grantees = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::CreateGroupRequestSchemaGrantees.create_from_discriminator_value(pn) }) },
+                        "grantees" => lambda {|n| @grantees = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::CreateGroupGrantee.create_from_discriminator_value(pn) }) },
                         "name" => lambda {|n| @name = n.get_string_value() },
                         "owner" => lambda {|n| @owner = n.get_string_value() },
                     }
                 end
                 ## 
                 ## Gets the grantees property value. Create new or connect existing grantees to the group. To connect an existing grantee use it's granteeId value.
-                ## @return a create_group_request_schema_grantees
+                ## @return a create_group_grantee
                 ## 
                 def grantees
                     return @grantees

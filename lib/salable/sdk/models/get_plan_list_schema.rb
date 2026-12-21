@@ -35,7 +35,7 @@ module Salable
                 end
                 ## 
                 ## Gets the data property value. The data property
-                ## @return a get_plan_list_schema_data
+                ## @return a plan_list_item
                 ## 
                 def data
                     return @data
@@ -50,7 +50,7 @@ module Salable
                 end
                 ## 
                 ## Gets the filterOptions property value. The filterOptions property
-                ## @return a filter_options
+                ## @return a plan_filter_options
                 ## 
                 def filter_options
                     return @filter_options
@@ -69,8 +69,8 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "data" => lambda {|n| @data = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::GetPlanListSchemaData.create_from_discriminator_value(pn) }) },
-                        "filterOptions" => lambda {|n| @filter_options = n.get_object_value(lambda {|pn| Salable::SDK::Models::FilterOptions.create_from_discriminator_value(pn) }) },
+                        "data" => lambda {|n| @data = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::PlanListItem.create_from_discriminator_value(pn) }) },
+                        "filterOptions" => lambda {|n| @filter_options = n.get_object_value(lambda {|pn| Salable::SDK::Models::PlanFilterOptions.create_from_discriminator_value(pn) }) },
                         "hasMore" => lambda {|n| @has_more = n.get_boolean_value() },
                         "nextCursor" => lambda {|n| @next_cursor = n.get_string_value() },
                         "previousCursor" => lambda {|n| @previous_cursor = n.get_string_value() },

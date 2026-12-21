@@ -1,6 +1,6 @@
 require 'microsoft_kiota_abstractions'
-require_relative '../../../models/batch_create_grantees_request_schema2'
 require_relative '../../../models/batch_create_grantees_response_schema'
+require_relative '../../../models/batch_grantee_input'
 require_relative '../../../models/error_response_body'
 require_relative '../../api'
 require_relative '../grantees'

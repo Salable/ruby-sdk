@@ -29,7 +29,7 @@ module Salable
                 end
                 ## 
                 ## Gets the currency property value. The case-insensitive three-letter ISO 4217 currency code for the cart. Input is normalized to canonical uppercase. If currency is not provided and all line items have the same default currency, the cart will use Geolocation.
-                ## @return a create_cart_request_schema_currency
+                ## @return a currency
                 ## 
                 def currency
                     return @currency
@@ -48,15 +48,15 @@ module Salable
                 ## 
                 def get_field_deserializers()
                     return {
-                        "currency" => lambda {|n| @currency = n.get_enum_value(Salable::SDK::Models::CreateCartRequestSchemaCurrency) },
-                        "interval" => lambda {|n| @interval = n.get_object_value(lambda {|pn| Salable::SDK::Models::CreateCartRequestSchemaInterval.create_from_discriminator_value(pn) }) },
+                        "currency" => lambda {|n| @currency = n.get_enum_value(Salable::SDK::Models::Currency) },
+                        "interval" => lambda {|n| @interval = n.get_enum_value(Salable::SDK::Models::BillingInterval) },
                         "intervalCount" => lambda {|n| @interval_count = n.get_float_value() },
                         "owner" => lambda {|n| @owner = n.get_string_value() },
                     }
                 end
                 ## 
                 ## Gets the interval property value. The billing interval for the cart. If set to one of `day`, `week`, `month`, `year`. Must be set alongside `intervalCount`. If set to `null` the cart will be treated as a one off purchase.
-                ## @return a create_cart_request_schema_interval
+                ## @return a billing_interval
                 ## 
                 def interval
                     return @interval
@@ -107,7 +107,7 @@ module Salable
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
                     writer.write_enum_value("currency", @currency)
-                    writer.write_object_value("interval", @interval)
+                    writer.write_enum_value("interval", @interval)
                     writer.write_float_value("intervalCount", @interval_count)
                     writer.write_string_value("owner", @owner)
                 end

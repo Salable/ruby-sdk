@@ -1,7 +1,7 @@
 require 'microsoft_kiota_abstractions'
-require_relative '../../../../models/manage_grantees_request_schema_add'
-require_relative '../../../../models/manage_grantees_request_schema_remove'
-require_relative '../../../../models/manage_grantees_request_schema_replace'
+require_relative '../../../../models/grantee_add'
+require_relative '../../../../models/grantee_remove'
+require_relative '../../../../models/grantee_replace'
 require_relative '../../../api'
 require_relative '../../groups'
 require_relative '../item'
@@ -14,18 +14,18 @@ module Salable
                 module Item
                     module Grantees
                         ## 
-                        # Composed type wrapper for classes ManageGranteesRequestSchemaAdd, ManageGranteesRequestSchemaRemove, ManageGranteesRequestSchemaReplace
+                        # Composed type wrapper for classes GranteeAdd, GranteeRemove, GranteeReplace
                         class ManageGranteesRequestSchema
                             include MicrosoftKiotaAbstractions::Parsable
                             ## 
-                            # Composed type representation for type ManageGranteesRequestSchemaAdd
-                            @manage_grantees_request_schema_add
+                            # Composed type representation for type GranteeAdd
+                            @grantee_add
                             ## 
-                            # Composed type representation for type ManageGranteesRequestSchemaRemove
-                            @manage_grantees_request_schema_remove
+                            # Composed type representation for type GranteeRemove
+                            @grantee_remove
                             ## 
-                            # Composed type representation for type ManageGranteesRequestSchemaReplace
-                            @manage_grantees_request_schema_replace
+                            # Composed type representation for type GranteeReplace
+                            @grantee_replace
                             ## 
                             ## Creates a new instance of the appropriate class based on discriminator value
                             ## @param parse_node The parse node to use to read the discriminator value and create the object
@@ -34,9 +34,9 @@ module Salable
                             def self.create_from_discriminator_value(parse_node)
                                 raise StandardError, 'parse_node cannot be null' if parse_node.nil?
                                 result = ManageGranteesRequestSchema.new
-                                result.manage_grantees_request_schema_add = ManageGranteesRequestSchemaAdd.new
-                                result.manage_grantees_request_schema_remove = ManageGranteesRequestSchemaRemove.new
-                                result.manage_grantees_request_schema_replace = ManageGranteesRequestSchemaReplace.new
+                                result.grantee_add = GranteeAdd.new
+                                result.grantee_remove = GranteeRemove.new
+                                result.grantee_replace = GranteeReplace.new
                                 return result
                             end
                             ## 
@@ -44,55 +44,55 @@ module Salable
                             ## @return a i_dictionary
                             ## 
                             def get_field_deserializers()
-                                if @manage_grantees_request_schema_add || @manage_grantees_request_schema_remove || @manage_grantees_request_schema_replace
-                                    return MicrosoftKiotaAbstractions::ParseNodeHelper.merge_deserializers_for_intersection_wrapper(@manage_grantees_request_schema_add, @manage_grantees_request_schema_remove, @manage_grantees_request_schema_replace)
+                                if @grantee_add || @grantee_remove || @grantee_replace
+                                    return MicrosoftKiotaAbstractions::ParseNodeHelper.merge_deserializers_for_intersection_wrapper(@grantee_add, @grantee_remove, @grantee_replace)
                                 end
                                 return {}
                             end
                             ## 
-                            ## Gets the ManageGranteesRequestSchemaAdd property value. Composed type representation for type ManageGranteesRequestSchemaAdd
-                            ## @return a manage_grantees_request_schema_add
+                            ## Gets the GranteeAdd property value. Composed type representation for type GranteeAdd
+                            ## @return a grantee_add
                             ## 
-                            def manage_grantees_request_schema_add
-                                return @manage_grantees_request_schema_add
+                            def grantee_add
+                                return @grantee_add
                             end
                             ## 
-                            ## Sets the ManageGranteesRequestSchemaAdd property value. Composed type representation for type ManageGranteesRequestSchemaAdd
-                            ## @param value Value to set for the ManageGranteesRequestSchemaAdd property.
+                            ## Sets the GranteeAdd property value. Composed type representation for type GranteeAdd
+                            ## @param value Value to set for the GranteeAdd property.
                             ## @return a void
                             ## 
-                            def manage_grantees_request_schema_add=(value)
-                                @manage_grantees_request_schema_add = value
+                            def grantee_add=(value)
+                                @grantee_add = value
                             end
                             ## 
-                            ## Gets the ManageGranteesRequestSchemaRemove property value. Composed type representation for type ManageGranteesRequestSchemaRemove
-                            ## @return a manage_grantees_request_schema_remove
+                            ## Gets the GranteeRemove property value. Composed type representation for type GranteeRemove
+                            ## @return a grantee_remove
                             ## 
-                            def manage_grantees_request_schema_remove
-                                return @manage_grantees_request_schema_remove
+                            def grantee_remove
+                                return @grantee_remove
                             end
                             ## 
-                            ## Sets the ManageGranteesRequestSchemaRemove property value. Composed type representation for type ManageGranteesRequestSchemaRemove
-                            ## @param value Value to set for the ManageGranteesRequestSchemaRemove property.
+                            ## Sets the GranteeRemove property value. Composed type representation for type GranteeRemove
+                            ## @param value Value to set for the GranteeRemove property.
                             ## @return a void
                             ## 
-                            def manage_grantees_request_schema_remove=(value)
-                                @manage_grantees_request_schema_remove = value
+                            def grantee_remove=(value)
+                                @grantee_remove = value
                             end
                             ## 
-                            ## Gets the ManageGranteesRequestSchemaReplace property value. Composed type representation for type ManageGranteesRequestSchemaReplace
-                            ## @return a manage_grantees_request_schema_replace
+                            ## Gets the GranteeReplace property value. Composed type representation for type GranteeReplace
+                            ## @return a grantee_replace
                             ## 
-                            def manage_grantees_request_schema_replace
-                                return @manage_grantees_request_schema_replace
+                            def grantee_replace
+                                return @grantee_replace
                             end
                             ## 
-                            ## Sets the ManageGranteesRequestSchemaReplace property value. Composed type representation for type ManageGranteesRequestSchemaReplace
-                            ## @param value Value to set for the ManageGranteesRequestSchemaReplace property.
+                            ## Sets the GranteeReplace property value. Composed type representation for type GranteeReplace
+                            ## @param value Value to set for the GranteeReplace property.
                             ## @return a void
                             ## 
-                            def manage_grantees_request_schema_replace=(value)
-                                @manage_grantees_request_schema_replace = value
+                            def grantee_replace=(value)
+                                @grantee_replace = value
                             end
                             ## 
                             ## Serializes information the current object
@@ -101,7 +101,7 @@ module Salable
                             ## 
                             def serialize(writer)
                                 raise StandardError, 'writer cannot be null' if writer.nil?
-                                composed_values = [@manage_grantees_request_schema_add, @manage_grantees_request_schema_remove, @manage_grantees_request_schema_replace].compact
+                                composed_values = [@grantee_add, @grantee_remove, @grantee_replace].compact
                                 writer.write_object_value(nil, *composed_values) unless composed_values.empty?
                             end
                         end

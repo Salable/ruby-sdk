@@ -5,10 +5,7 @@ module Salable
     module SDK
         module Models
             class LineItem
-                include MicrosoftKiotaAbstractions::AdditionalDataHolder, MicrosoftKiotaAbstractions::Parsable
-                ## 
-                # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-                @additional_data
+                include MicrosoftKiotaAbstractions::Parsable
                 ## 
                 # The allowChangingQuantity property
                 @allow_changing_quantity
@@ -58,9 +55,6 @@ module Salable
                 # The stripeProductId property
                 @stripe_product_id
                 ## 
-                # The token property
-                @token
-                ## 
                 # The tokenExpiryDays property
                 @token_expiry_days
                 ## 
@@ -75,21 +69,6 @@ module Salable
                 ## 
                 # The updatedAt property
                 @updated_at
-                ## 
-                ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-                ## @return a i_dictionary
-                ## 
-                def additional_data
-                    return @additional_data
-                end
-                ## 
-                ## Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-                ## @param value Value to set for the AdditionalData property.
-                ## @return a void
-                ## 
-                def additional_data=(value)
-                    @additional_data = value
-                end
                 ## 
                 ## Gets the allowChangingQuantity property value. The allowChangingQuantity property
                 ## @return a boolean
@@ -119,13 +98,6 @@ module Salable
                 ## 
                 def archived_at=(value)
                     @archived_at = value
-                end
-                ## 
-                ## Instantiates a new LineItem and sets the default values.
-                ## @return a void
-                ## 
-                def initialize()
-                    @additional_data = Hash.new
                 end
                 ## 
                 ## Gets the createdAt property value. The createdAt property
@@ -173,7 +145,6 @@ module Salable
                         "priceType" => lambda {|n| @price_type = n.get_object_value(lambda {|pn| Salable::SDK::Models::LineItemPriceType.create_from_discriminator_value(pn) }) },
                         "slug" => lambda {|n| @slug = n.get_string_value() },
                         "stripeProductId" => lambda {|n| @stripe_product_id = n.get_string_value() },
-                        "token" => lambda {|n| @token = n.get_object_value(lambda {|pn| Salable::SDK::Models::LineItemToken.create_from_discriminator_value(pn) }) },
                         "tokenExpiryDays" => lambda {|n| @token_expiry_days = n.get_number_value() },
                         "tokenId" => lambda {|n| @token_id = n.get_string_value() },
                         "tokenQuantity" => lambda {|n| @token_quantity = n.get_number_value() },
@@ -369,13 +340,11 @@ module Salable
                     writer.write_object_value("priceType", @price_type)
                     writer.write_string_value("slug", @slug)
                     writer.write_string_value("stripeProductId", @stripe_product_id)
-                    writer.write_object_value("token", @token)
                     writer.write_number_value("tokenExpiryDays", @token_expiry_days)
                     writer.write_string_value("tokenId", @token_id)
                     writer.write_number_value("tokenQuantity", @token_quantity)
                     writer.write_string_value("unitLabel", @unit_label)
                     writer.write_string_value("updatedAt", @updated_at)
-                    writer.write_additional_data(@additional_data)
                 end
                 ## 
                 ## Gets the slug property value. The slug property
@@ -406,21 +375,6 @@ module Salable
                 ## 
                 def stripe_product_id=(value)
                     @stripe_product_id = value
-                end
-                ## 
-                ## Gets the token property value. The token property
-                ## @return a line_item_token
-                ## 
-                def token
-                    return @token
-                end
-                ## 
-                ## Sets the token property value. The token property
-                ## @param value Value to set for the token property.
-                ## @return a void
-                ## 
-                def token=(value)
-                    @token = value
                 end
                 ## 
                 ## Gets the tokenExpiryDays property value. The tokenExpiryDays property

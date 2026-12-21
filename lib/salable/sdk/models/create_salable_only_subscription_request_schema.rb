@@ -79,11 +79,11 @@ module Salable
                         "cancelAtPeriodEnd" => lambda {|n| @cancel_at_period_end = n.get_boolean_value() },
                         "expiryDate" => lambda {|n| @expiry_date = n.get_date_time_value() },
                         "ignoreTierTagRestrictions" => lambda {|n| @ignore_tier_tag_restrictions = n.get_boolean_value() },
-                        "interval" => lambda {|n| @interval = n.get_enum_value(Salable::SDK::Models::CreateSalableOnlySubscriptionRequestSchemaInterval) },
+                        "interval" => lambda {|n| @interval = n.get_enum_value(Salable::SDK::Models::BillingInterval) },
                         "intervalCount" => lambda {|n| @interval_count = n.get_float_value() },
                         "isPerpetual" => lambda {|n| @is_perpetual = n.get_boolean_value() },
                         "owner" => lambda {|n| @owner = n.get_string_value() },
-                        "plans" => lambda {|n| @plans = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::Plans.create_from_discriminator_value(pn) }) },
+                        "plans" => lambda {|n| @plans = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::SalableSubscriptionPlanInput.create_from_discriminator_value(pn) }) },
                     }
                 end
                 ## 
@@ -103,7 +103,7 @@ module Salable
                 end
                 ## 
                 ## Gets the interval property value. The billing interval for the subscription. One of `day`, `week`, `month`, `year`.
-                ## @return a create_salable_only_subscription_request_schema_interval
+                ## @return a billing_interval
                 ## 
                 def interval
                     return @interval
@@ -163,7 +163,7 @@ module Salable
                 end
                 ## 
                 ## Gets the plans property value. The plans to include in this subscription. At least one plan is required.
-                ## @return a plans
+                ## @return a salable_subscription_plan_input
                 ## 
                 def plans
                     return @plans

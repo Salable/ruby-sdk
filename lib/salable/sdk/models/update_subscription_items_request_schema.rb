@@ -28,7 +28,7 @@ module Salable
                 def get_field_deserializers()
                     return {
                         "items" => lambda {|n| @items = n.get_collection_of_object_values(lambda {|pn| Salable::SDK::Models::UpdateSubscriptionItemsRequestSchemaItems.create_from_discriminator_value(pn) }) },
-                        "proration" => lambda {|n| @proration = n.get_enum_value(Salable::SDK::Models::UpdateSubscriptionItemsRequestSchemaProration) },
+                        "proration" => lambda {|n| @proration = n.get_enum_value(Salable::SDK::Models::Proration) },
                     }
                 end
                 ## 
@@ -48,7 +48,7 @@ module Salable
                 end
                 ## 
                 ## Gets the proration property value. Controls how Stripe handles proration when items change mid-billing-period. Required for paid subscriptions; not applicable to Salable-only subscriptions. One of `always_invoice`, `create_prorations`, `none`.
-                ## @return a update_subscription_items_request_schema_proration
+                ## @return a proration
                 ## 
                 def proration
                     return @proration

@@ -5,121 +5,60 @@ module Salable
     module SDK
         module Models
             class Price
-                include MicrosoftKiotaAbstractions::AdditionalDataHolder, MicrosoftKiotaAbstractions::Parsable
+                include MicrosoftKiotaAbstractions::Parsable
                 ## 
-                # The active property
-                @active
+                # The archivedAt property
+                @archived_at
                 ## 
-                # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-                @additional_data
-                ## 
-                # The billing_scheme property
-                @billing_scheme
-                ## 
-                # The created property
-                @created
-                ## 
-                # The currency property
-                @currency
+                # The createdAt property
+                @created_at
                 ## 
                 # The id property
                 @id
                 ## 
-                # The livemode property
-                @livemode
+                # The intervalCount property
+                @interval_count
                 ## 
-                # The metadata property
-                @metadata
+                # The lineItemId property
+                @line_item_id
                 ## 
-                # The nickname property
-                @nickname
+                # The organisation property
+                @organisation
                 ## 
-                # The object property
-                @object
+                # The stripePriceId property
+                @stripe_price_id
                 ## 
-                # The product property
-                @product
+                # The updatedAt property
+                @updated_at
                 ## 
-                # The recurring property
-                @recurring
-                ## 
-                # The tax_behavior property
-                @tax_behavior
-                ## 
-                # The type property
-                @type
-                ## 
-                # The unit_amount property
-                @unit_amount
-                ## 
-                # The unit_amount_decimal property
-                @unit_amount_decimal
-                ## 
-                ## Gets the active property value. The active property
-                ## @return a boolean
-                ## 
-                def active
-                    return @active
-                end
-                ## 
-                ## Sets the active property value. The active property
-                ## @param value Value to set for the active property.
-                ## @return a void
-                ## 
-                def active=(value)
-                    @active = value
-                end
-                ## 
-                ## Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-                ## @return a i_dictionary
-                ## 
-                def additional_data
-                    return @additional_data
-                end
-                ## 
-                ## Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
-                ## @param value Value to set for the AdditionalData property.
-                ## @return a void
-                ## 
-                def additional_data=(value)
-                    @additional_data = value
-                end
-                ## 
-                ## Gets the billing_scheme property value. The billing_scheme property
+                ## Gets the archivedAt property value. The archivedAt property
                 ## @return a string
                 ## 
-                def billing_scheme
-                    return @billing_scheme
+                def archived_at
+                    return @archived_at
                 end
                 ## 
-                ## Sets the billing_scheme property value. The billing_scheme property
-                ## @param value Value to set for the billing_scheme property.
+                ## Sets the archivedAt property value. The archivedAt property
+                ## @param value Value to set for the archivedAt property.
                 ## @return a void
                 ## 
-                def billing_scheme=(value)
-                    @billing_scheme = value
+                def archived_at=(value)
+                    @archived_at = value
                 end
                 ## 
-                ## Instantiates a new Price and sets the default values.
+                ## Gets the createdAt property value. The createdAt property
+                ## @return a string
+                ## 
+                def created_at
+                    return @created_at
+                end
+                ## 
+                ## Sets the createdAt property value. The createdAt property
+                ## @param value Value to set for the createdAt property.
                 ## @return a void
                 ## 
-                def initialize()
-                    @additional_data = Hash.new
-                end
-                ## 
-                ## Gets the created property value. The created property
-                ## @return a integer
-                ## 
-                def created
-                    return @created
-                end
-                ## 
-                ## Sets the created property value. The created property
-                ## @param value Value to set for the created property.
-                ## @return a void
-                ## 
-                def created=(value)
-                    @created = value
+                def created_at=(value)
+                    @created_at = value
                 end
                 ## 
                 ## Creates a new instance of the appropriate class based on discriminator value
@@ -131,41 +70,19 @@ module Salable
                     return Price.new
                 end
                 ## 
-                ## Gets the currency property value. The currency property
-                ## @return a string
-                ## 
-                def currency
-                    return @currency
-                end
-                ## 
-                ## Sets the currency property value. The currency property
-                ## @param value Value to set for the currency property.
-                ## @return a void
-                ## 
-                def currency=(value)
-                    @currency = value
-                end
-                ## 
                 ## The deserialization information for the current model
                 ## @return a i_dictionary
                 ## 
                 def get_field_deserializers()
                     return {
-                        "active" => lambda {|n| @active = n.get_boolean_value() },
-                        "billing_scheme" => lambda {|n| @billing_scheme = n.get_string_value() },
-                        "created" => lambda {|n| @created = n.get_number_value() },
-                        "currency" => lambda {|n| @currency = n.get_string_value() },
+                        "archivedAt" => lambda {|n| @archived_at = n.get_string_value() },
+                        "createdAt" => lambda {|n| @created_at = n.get_string_value() },
                         "id" => lambda {|n| @id = n.get_string_value() },
-                        "livemode" => lambda {|n| @livemode = n.get_boolean_value() },
-                        "metadata" => lambda {|n| @metadata = n.get_object_value(lambda {|pn| Salable::SDK::Models::PriceMetadata.create_from_discriminator_value(pn) }) },
-                        "nickname" => lambda {|n| @nickname = n.get_string_value() },
-                        "object" => lambda {|n| @object = n.get_string_value() },
-                        "product" => lambda {|n| @product = n.get_string_value() },
-                        "recurring" => lambda {|n| @recurring = n.get_object_value(lambda {|pn| Salable::SDK::Models::Recurring.create_from_discriminator_value(pn) }) },
-                        "tax_behavior" => lambda {|n| @tax_behavior = n.get_string_value() },
-                        "type" => lambda {|n| @type = n.get_string_value() },
-                        "unit_amount" => lambda {|n| @unit_amount = n.get_number_value() },
-                        "unit_amount_decimal" => lambda {|n| @unit_amount_decimal = n.get_string_value() },
+                        "intervalCount" => lambda {|n| @interval_count = n.get_number_value() },
+                        "lineItemId" => lambda {|n| @line_item_id = n.get_string_value() },
+                        "organisation" => lambda {|n| @organisation = n.get_string_value() },
+                        "stripePriceId" => lambda {|n| @stripe_price_id = n.get_string_value() },
+                        "updatedAt" => lambda {|n| @updated_at = n.get_string_value() },
                     }
                 end
                 ## 
@@ -184,94 +101,49 @@ module Salable
                     @id = value
                 end
                 ## 
-                ## Gets the livemode property value. The livemode property
-                ## @return a boolean
+                ## Gets the intervalCount property value. The intervalCount property
+                ## @return a integer
                 ## 
-                def livemode
-                    return @livemode
+                def interval_count
+                    return @interval_count
                 end
                 ## 
-                ## Sets the livemode property value. The livemode property
-                ## @param value Value to set for the livemode property.
+                ## Sets the intervalCount property value. The intervalCount property
+                ## @param value Value to set for the intervalCount property.
                 ## @return a void
                 ## 
-                def livemode=(value)
-                    @livemode = value
+                def interval_count=(value)
+                    @interval_count = value
                 end
                 ## 
-                ## Gets the metadata property value. The metadata property
-                ## @return a price_metadata
-                ## 
-                def metadata
-                    return @metadata
-                end
-                ## 
-                ## Sets the metadata property value. The metadata property
-                ## @param value Value to set for the metadata property.
-                ## @return a void
-                ## 
-                def metadata=(value)
-                    @metadata = value
-                end
-                ## 
-                ## Gets the nickname property value. The nickname property
+                ## Gets the lineItemId property value. The lineItemId property
                 ## @return a string
                 ## 
-                def nickname
-                    return @nickname
+                def line_item_id
+                    return @line_item_id
                 end
                 ## 
-                ## Sets the nickname property value. The nickname property
-                ## @param value Value to set for the nickname property.
+                ## Sets the lineItemId property value. The lineItemId property
+                ## @param value Value to set for the lineItemId property.
                 ## @return a void
                 ## 
-                def nickname=(value)
-                    @nickname = value
+                def line_item_id=(value)
+                    @line_item_id = value
                 end
                 ## 
-                ## Gets the object property value. The object property
+                ## Gets the organisation property value. The organisation property
                 ## @return a string
                 ## 
-                def object
-                    return @object
+                def organisation
+                    return @organisation
                 end
                 ## 
-                ## Sets the object property value. The object property
-                ## @param value Value to set for the object property.
+                ## Sets the organisation property value. The organisation property
+                ## @param value Value to set for the organisation property.
                 ## @return a void
                 ## 
-                def object=(value)
-                    @object = value
-                end
-                ## 
-                ## Gets the product property value. The product property
-                ## @return a string
-                ## 
-                def product
-                    return @product
-                end
-                ## 
-                ## Sets the product property value. The product property
-                ## @param value Value to set for the product property.
-                ## @return a void
-                ## 
-                def product=(value)
-                    @product = value
-                end
-                ## 
-                ## Gets the recurring property value. The recurring property
-                ## @return a recurring
-                ## 
-                def recurring
-                    return @recurring
-                end
-                ## 
-                ## Sets the recurring property value. The recurring property
-                ## @param value Value to set for the recurring property.
-                ## @return a void
-                ## 
-                def recurring=(value)
-                    @recurring = value
+                def organisation=(value)
+                    @organisation = value
                 end
                 ## 
                 ## Serializes information the current object
@@ -280,82 +152,44 @@ module Salable
                 ## 
                 def serialize(writer)
                     raise StandardError, 'writer cannot be null' if writer.nil?
-                    writer.write_boolean_value("active", @active)
-                    writer.write_string_value("billing_scheme", @billing_scheme)
-                    writer.write_number_value("created", @created)
-                    writer.write_string_value("currency", @currency)
+                    writer.write_string_value("archivedAt", @archived_at)
+                    writer.write_string_value("createdAt", @created_at)
                     writer.write_string_value("id", @id)
-                    writer.write_boolean_value("livemode", @livemode)
-                    writer.write_object_value("metadata", @metadata)
-                    writer.write_string_value("nickname", @nickname)
-                    writer.write_string_value("object", @object)
-                    writer.write_string_value("product", @product)
-                    writer.write_object_value("recurring", @recurring)
-                    writer.write_string_value("tax_behavior", @tax_behavior)
-                    writer.write_string_value("type", @type)
-                    writer.write_number_value("unit_amount", @unit_amount)
-                    writer.write_string_value("unit_amount_decimal", @unit_amount_decimal)
-                    writer.write_additional_data(@additional_data)
+                    writer.write_number_value("intervalCount", @interval_count)
+                    writer.write_string_value("lineItemId", @line_item_id)
+                    writer.write_string_value("organisation", @organisation)
+                    writer.write_string_value("stripePriceId", @stripe_price_id)
+                    writer.write_string_value("updatedAt", @updated_at)
                 end
                 ## 
-                ## Gets the tax_behavior property value. The tax_behavior property
+                ## Gets the stripePriceId property value. The stripePriceId property
                 ## @return a string
                 ## 
-                def tax_behavior
-                    return @tax_behavior
+                def stripe_price_id
+                    return @stripe_price_id
                 end
                 ## 
-                ## Sets the tax_behavior property value. The tax_behavior property
-                ## @param value Value to set for the tax_behavior property.
+                ## Sets the stripePriceId property value. The stripePriceId property
+                ## @param value Value to set for the stripePriceId property.
                 ## @return a void
                 ## 
-                def tax_behavior=(value)
-                    @tax_behavior = value
+                def stripe_price_id=(value)
+                    @stripe_price_id = value
                 end
                 ## 
-                ## Gets the type property value. The type property
+                ## Gets the updatedAt property value. The updatedAt property
                 ## @return a string
                 ## 
-                def type
-                    return @type
+                def updated_at
+                    return @updated_at
                 end
                 ## 
-                ## Sets the type property value. The type property
-                ## @param value Value to set for the type property.
+                ## Sets the updatedAt property value. The updatedAt property
+                ## @param value Value to set for the updatedAt property.
                 ## @return a void
                 ## 
-                def type=(value)
-                    @type = value
-                end
-                ## 
-                ## Gets the unit_amount property value. The unit_amount property
-                ## @return a integer
-                ## 
-                def unit_amount
-                    return @unit_amount
-                end
-                ## 
-                ## Sets the unit_amount property value. The unit_amount property
-                ## @param value Value to set for the unit_amount property.
-                ## @return a void
-                ## 
-                def unit_amount=(value)
-                    @unit_amount = value
-                end
-                ## 
-                ## Gets the unit_amount_decimal property value. The unit_amount_decimal property
-                ## @return a string
-                ## 
-                def unit_amount_decimal
-                    return @unit_amount_decimal
-                end
-                ## 
-                ## Sets the unit_amount_decimal property value. The unit_amount_decimal property
-                ## @param value Value to set for the unit_amount_decimal property.
-                ## @return a void
-                ## 
-                def unit_amount_decimal=(value)
-                    @unit_amount_decimal = value
+                def updated_at=(value)
+                    @updated_at = value
                 end
             end
         end
