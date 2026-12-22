@@ -1,3 +1,10 @@
+## [1.0.5](https://github.com/Salable/ruby-sdk/compare/v1.0.4...v1.0.5) (2026-12-22)
+
+
+### Bug Fixes
+
+* openapi spec updated ([e0932e7](https://github.com/Salable/ruby-sdk/commit/e0932e7c534e4520829aafbc201466b9c1d42f25))
+
 ## [1.0.4](https://github.com/Salable/ruby-sdk/compare/v1.0.3...v1.0.4) (2026-12-22)
 
 
