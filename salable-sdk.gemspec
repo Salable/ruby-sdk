@@ -23,10 +23,10 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
 
   spec.add_dependency 'faraday', '~> 2.7', '>= 2.7.2'
-  spec.add_dependency 'microsoft_kiota_abstractions', '~> 0.25.1'
-  spec.add_dependency 'microsoft_kiota_faraday', '~> 0.25.1'
-  spec.add_dependency 'microsoft_kiota_serialization_form', '~> 0.25.1'
-  spec.add_dependency 'microsoft_kiota_serialization_json', '~> 0.25.1'
-  spec.add_dependency 'microsoft_kiota_serialization_multipart', '~> 0.25.1'
-  spec.add_dependency 'microsoft_kiota_serialization_text', '~> 0.25.1'
+  spec.add_dependency 'microsoft_kiota_abstractions', '~> 0.27.0'
+  spec.add_dependency 'microsoft_kiota_faraday', '~> 0.27.0'
+  spec.add_dependency 'microsoft_kiota_serialization_form', '~> 0.27.0'
+  spec.add_dependency 'microsoft_kiota_serialization_json', '~> 0.27.0'
+  spec.add_dependency 'microsoft_kiota_serialization_multipart', '~> 0.27.0'
+  spec.add_dependency 'microsoft_kiota_serialization_text', '~> 0.27.0'
 end

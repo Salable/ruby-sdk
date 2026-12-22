@@ -1,1 +1,0 @@
-require_relative 'get_expand_query_parameter_type'

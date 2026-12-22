@@ -3,12 +3,12 @@ PATH
   specs:
     salable-sdk (1.0.3)
       faraday (~> 2.7, >= 2.7.2)
-      microsoft_kiota_abstractions (~> 0.25.1)
-      microsoft_kiota_faraday (~> 0.25.1)
-      microsoft_kiota_serialization_form (~> 0.25.1)
-      microsoft_kiota_serialization_json (~> 0.25.1)
-      microsoft_kiota_serialization_multipart (~> 0.25.1)
-      microsoft_kiota_serialization_text (~> 0.25.1)
+      microsoft_kiota_abstractions (~> 0.27.0)
+      microsoft_kiota_faraday (~> 0.27.0)
+      microsoft_kiota_serialization_form (~> 0.27.0)
+      microsoft_kiota_serialization_json (~> 0.27.0)
+      microsoft_kiota_serialization_multipart (~> 0.27.0)
+      microsoft_kiota_serialization_text (~> 0.27.0)
 
 GEM
   remote: https://rubygems.org/
@@ -25,23 +25,23 @@ GEM
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
     logger (1.7.0)
-    microsoft_kiota_abstractions (0.25.1)
+    microsoft_kiota_abstractions (0.27.0)
       iso8601 (~> 0.13.0)
-      stduritemplate (>= 0.0.39, < 2.1.0)
-    microsoft_kiota_faraday (0.25.1)
+      stduritemplate (>= 2.0.13, < 2.1.0)
+    microsoft_kiota_faraday (0.27.0)
       faraday (~> 2.7, >= 2.7.2)
-      microsoft_kiota_abstractions (= 0.25.1)
-    microsoft_kiota_serialization_form (0.25.1)
-      microsoft_kiota_abstractions (= 0.25.1)
+      microsoft_kiota_abstractions (= 0.27.0)
+    microsoft_kiota_serialization_form (0.27.0)
+      microsoft_kiota_abstractions (= 0.27.0)
       uuidtools (>= 2.2, < 3.1)
-    microsoft_kiota_serialization_json (0.25.1)
+    microsoft_kiota_serialization_json (0.27.0)
       json (>= 2.6.3, < 3.2.0)
-      microsoft_kiota_abstractions (= 0.25.1)
+      microsoft_kiota_abstractions (= 0.27.0)
       uuidtools (>= 2.2, < 3.1)
-    microsoft_kiota_serialization_multipart (0.25.1)
-      microsoft_kiota_abstractions (= 0.25.1)
-    microsoft_kiota_serialization_text (0.25.1)
-      microsoft_kiota_abstractions (= 0.25.1)
+    microsoft_kiota_serialization_multipart (0.27.0)
+      microsoft_kiota_abstractions (= 0.27.0)
+    microsoft_kiota_serialization_text (0.27.0)
+      microsoft_kiota_abstractions (= 0.27.0)
       uuidtools (>= 2.2, < 3.1)
     minitest (5.27.0)
     net-http (0.10.0)
@@ -100,12 +100,12 @@ CHECKSUMS
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
-  microsoft_kiota_abstractions (0.25.1) sha256=0cd3db1583dcb7fb76d0472e2901fd2bcd7ee0b6edbcb20d93f3f3a11e200a39
-  microsoft_kiota_faraday (0.25.1) sha256=44d4c723e56aac2eb437ef6bc924808de88078ef7664cd769a46044666584978
-  microsoft_kiota_serialization_form (0.25.1) sha256=d7a414716ef252e28f88be65cbc65f403a7145e585f72371eecb59f3be4025ff
-  microsoft_kiota_serialization_json (0.25.1) sha256=c6cf4eb97fac3fc3158c30ab21405ea5cd4e5eabaf72d6a5c0c2dfc8db3579fa
-  microsoft_kiota_serialization_multipart (0.25.1) sha256=b6ed4e52c6ca413fd35a678e8b00caa2bbfcccab8d8f99f4eb9a0cfd9bbaf6ad
-  microsoft_kiota_serialization_text (0.25.1) sha256=a4b4e1933e2ce12d9eaff974e9096d6d25d1bdb5ea4a60e8c11e731c7453bf0e
+  microsoft_kiota_abstractions (0.27.0) sha256=d781fbe8f31df536cefb82c6f5489c9ca7a9d4ce0befbca47dae7bb7aee1812d
+  microsoft_kiota_faraday (0.27.0) sha256=42fc88f721f213b0e9033e6a4ef279e6296179cb7d1f835704a33e71ce5ca6f4
+  microsoft_kiota_serialization_form (0.27.0) sha256=7c632157c2b492f19ed63bb3f1e9c0ec4035e88458614aa3e2f0a2a414630dc4
+  microsoft_kiota_serialization_json (0.27.0) sha256=28f339e238f0b6288cdc233dc70afbce79b4b7f470ef6ab590462d286e90c7a6
+  microsoft_kiota_serialization_multipart (0.27.0) sha256=8ed2acb0f39f74c3f297390a68674e6e96503d4bf47fc3a1b603e484055e7623
+  microsoft_kiota_serialization_text (0.27.0) sha256=22d869d0f592d6b0b2618f209da6d3e5984e2740fc43631c8699c12eba0e98f7
   minitest (5.27.0) sha256=2d3b17f8a36fe7801c1adcffdbc38233b938eb0b4966e97a6739055a45fa77d5
   net-http (0.10.0) sha256=1a2ff6e37a05724973c43f2bf7bf105f59c36a4cd0a7e9b1c021a0a566987c27
   net-protocol (0.4.0) sha256=f9f90c8c6f64794a45160bf422177a336db12809de3beeeaa26b88fcd2e8c853

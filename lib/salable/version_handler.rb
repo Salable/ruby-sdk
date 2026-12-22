@@ -7,7 +7,7 @@ module Salable
   #
   # Registered closest to the adapter so a retry sends the same header again.
   class VersionHandler < Faraday::Middleware
-    def initialize(app = nil, version = PINNED_API_VERSION)
+    def initialize(app, version)
       super(app)
       @version = version
     end

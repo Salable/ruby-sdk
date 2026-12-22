@@ -1,1 +1,0 @@
-require_relative 'manage_grantees_request_schema'
