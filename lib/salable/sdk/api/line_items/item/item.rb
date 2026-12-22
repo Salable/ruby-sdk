@@ -1,2 +1,0 @@
-require_relative 'get_expand_query_parameter_type'
-require_relative 'update_line_item_request_schema'

@@ -1,156 +1,61 @@
 name: Release SDK
 
+# The same shape in every Salable SDK: generate from the published specs, test, then
+# let semantic-release cut the version. Only the toolchain and the registry differ.
 on:
   push:
     branches: [main, beta]
   workflow_dispatch:
-    inputs:
-      publish_existing:
-        description: Push the gem for the latest tag when this run does not cut a new version.
-        required: true
-        default: false
-        type: boolean
 
-# Least privilege by default. Jobs that publish raise only what they need.
 permissions:
   contents: read
 
-# The follow-up run from the generated-client commit waits until this run
-# finishes, then checks the prepared spec.
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  sync:
-    name: Prepare spec and commit generated client
+  # One download per run. The test matrix and the release job both generate from
+  # these files, so the client that is published is the client that was tested.
+  specs:
+    name: Fetch specs
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    outputs:
-      pushed: ${{ steps.commit.outputs.pushed }}
     steps:
-      - name: Generate token
-        id: generate_token
-        uses: actions/create-github-app-token@v3
-        with:
-          client-id: ${{ secrets.CLIENT_ID || vars.CLIENT_ID }}
-          private-key: ${{ secrets.PRIVATE_KEY }}
-
       - uses: actions/checkout@v6
+
+      - name: Fetch the published specs
+        run: ./scripts/fetch-specs.sh pinned-specs
+
+      - uses: actions/upload-artifact@v7
         with:
-          token: ${{ steps.generate_token.outputs.token }}
+          name: specs
+          path: pinned-specs/
+          if-no-files-found: error
 
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.3"
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - uses: microsoft/setup-kiota@v0.6.1
-        with:
-          version: 'v1.35.0'
-
-      - name: Fetch the published OpenAPI document
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          curl -fsSL --fail \
-            https://salable.app/openapi.yaml \
-            -o openapi.yaml
-
-      - name: Prepare the spec and regenerate the client
-        run: |
-          ruby scripts/prepare-openapi.rb
-          ./scripts/generate.sh
-
-      - name: Commit prepared spec and generated client
-        id: commit
-        run: |
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "pushed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add openapi.yaml lib/salable/sdk
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            git commit -m "fix: openapi spec updated"
-          else
-            git commit -m "chore: regenerate the Ruby client from the prepared OpenAPI description"
-          fi
-          git push
-          echo "pushed=true" >> "$GITHUB_OUTPUT"
-
+  # Every supported language version, exactly as on a pull request. Most releases are
+  # triggered by the API pipeline and never pass through a pull request.
   test:
-    name: Test Ruby ${{ matrix.ruby-version }}
-    needs: sync
-    if: needs.sync.outputs.pushed != 'true'
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        ruby-version: ["3.3", "3.4", "4.0"]
-    steps:
-      - uses: actions/checkout@v6
+    name: Test
+    needs: specs
+    uses: ./.github/workflows/pr.yml
+    with:
+      specs-artifact: specs
 
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: ${{ matrix.ruby-version }}
-          bundler-cache: true
-
-      - name: Lint
-        run: bundle exec rubocop
-
-      - name: Test
-        run: bundle exec rake test
-
-  drift:
-    name: Generated client matches pinned spec
-    needs: sync
-    if: needs.sync.outputs.pushed != 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.3"
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - uses: microsoft/setup-kiota@v0.6.1
-        with:
-          version: 'v1.35.0'
-
-      - name: Prepare, regenerate, and fail on drift
-        run: |
-          ruby scripts/prepare-openapi.rb
-          ./scripts/generate.sh
-          if [ -n "$(git status --porcelain)" ]; then
-            git status --porcelain
-            git diff
-            exit 1
-          fi
-
+  # Trusted publisher on RubyGems must match this filename and environment:
+  # gem salable-sdk, owner Salable, repository ruby-sdk,
+  # workflow release.yml, environment release.
   release:
     name: Release
-    needs: [sync, test, drift]
-    if: |
-      always() &&
-      needs.sync.outputs.pushed != 'true' &&
-      needs.test.result == 'success' &&
-      needs.drift.result == 'success'
+    needs: [specs, test]
     runs-on: ubuntu-latest
+    environment:
+      name: release
+      url: https://rubygems.org/gems/salable-sdk
     permissions:
       contents: write
+      id-token: write
       issues: write
       pull-requests: write
-    outputs:
-      released: ${{ steps.gem.outputs.released }}
     steps:
       - name: Generate token
         id: generate_token
@@ -164,78 +69,66 @@ jobs:
           fetch-depth: 0
           token: ${{ steps.generate_token.outputs.token }}
 
-      - uses: ruby/setup-ruby@v1
+      - uses: microsoft/setup-kiota@v0.6.1
         with:
-          ruby-version: "3.3"
+          version: "v1.40.0"
 
       - uses: actions/setup-node@v6
         with:
           node-version: "24"
           cache: npm
 
-      - name: Install semantic-release
-        run: npm ci
-
-      - name: Release
-        run: npx semantic-release
-        env:
-          GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}
-
-      - name: Build gem for the existing tag
-        if: github.event_name == 'workflow_dispatch' && inputs.publish_existing
-        run: |
-          if ! ls *.gem >/dev/null 2>&1; then
-            git checkout "$(git describe --tags --abbrev=0)"
-            bash scripts/build-gem.sh
-          fi
-
-      - name: Record built gem
-        id: gem
-        run: |
-          if ls *.gem >/dev/null 2>&1; then
-            echo "released=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Upload gem
-        if: steps.gem.outputs.released == 'true'
-        uses: actions/upload-artifact@v7
-        with:
-          name: salable-sdk-gem
-          path: "*.gem"
-          if-no-files-found: error
-          retention-days: 7
-
-  # Trusted publisher on RubyGems must match this filename and environment:
-  # gem salable-sdk, owner Salable, repository ruby-sdk,
-  # workflow release.yml, environment release.
-  # The gem is new, so this is a pending trusted publisher until the first push.
-  rubygems:
-    name: Publish to RubyGems
-    needs: release
-    if: needs.release.outputs.released == 'true'
-    runs-on: ubuntu-latest
-    environment:
-      name: release
-      url: https://rubygems.org/gems/salable-sdk
-    permissions:
-      id-token: write
-      contents: read
-    steps:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
+          bundler-cache: true
 
-      - name: Download gem
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download the specs fetched for this release
         uses: actions/download-artifact@v8
         with:
-          name: salable-sdk-gem
-          path: pkg
+          name: specs
+          path: pinned-specs
+
+      - name: Pin the specs
+        run: |
+          for spec in pinned-specs/*.yaml; do
+            version="$(basename "$spec" .yaml)"
+            echo "SALABLE_SPEC_V${version#v}=$PWD/$spec" >> "$GITHUB_ENV"
+            echo "$version: $(shasum -a 256 "$spec" | cut -d' ' -f1)"
+          done
+
+      - name: Generate SDK with Kiota
+        run: ./scripts/generate.sh
+
+      - name: Lint
+        run: bundle exec rubocop
+
+      - name: Test
+        run: bundle exec rake test
+
+      - name: Commit for semantic release
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "fix: openapi spec updated"
+
+      # scripts/build-gem.sh leaves the gem in the workspace when a version is cut.
+      - name: Release
+        id: release
+        run: npx semantic-release
+        env:
+          GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}
 
       # The credentials action cannot name an owner. A new gem is rejected
       # unless this exchange asserts the account that registered the pending
       # publisher. That account's immutable ID is on
       # https://rubygems.org/profile/oidc/pending_trusted_publishers
       - name: Configure RubyGems credentials
+        if: hashFiles('*.gem') != ''
         env:
           RUBYGEMS_OWNER: ${{ secrets.RUBYGEMS_OWNER }}
         run: |
@@ -274,5 +167,6 @@ jobs:
           umask 077
           GEM_KEY="$api_key" ruby -ryaml -e 'File.write(File.expand_path("~/.gem/credentials"), {rubygems_api_key: ENV.fetch("GEM_KEY")}.to_yaml)'
 
-      - name: Push gem
-        run: gem push pkg/*.gem
+      - name: Push to RubyGems
+        if: hashFiles('*.gem') != ''
+        run: gem push ./*.gem

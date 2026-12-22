@@ -1,2 +1,0 @@
-require_relative 'get_expand_query_parameter_type'
-require_relative 'get_status_query_parameter_type'

@@ -1,3 +1,8 @@
+# Generated on every build from the published OpenAPI documents in versions.json
+openapi.yaml
+specs/
+lib/salable/sdk/
+
 # Kiota local logs and the CLI used to regenerate the client
 .kiota.log
 **/.kiota.log
@@ -20,3 +25,4 @@ node_modules/
 .idea/
 .vscode/
 .DS_Store
+pinned-specs/

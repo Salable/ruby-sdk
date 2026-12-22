@@ -8,9 +8,6 @@ module Salable
   # Timeout, in seconds, applied when the caller does not pass an HTTP client.
   DEFAULT_TIMEOUT = 30
 
-  # API version sent when the caller does not choose one. Moving this pin is a new release.
-  PINNED_API_VERSION = 'v1'
-
   # Package version when installed from RubyGems, or 0.0.0 for a local checkout.
   def self.version
     spec = Gem.loaded_specs['salable-sdk']
@@ -31,4 +28,13 @@ module Salable
   private_class_method :local_checkout?
 end
 
-require_relative 'salable/client'
+require_relative 'salable/base_client'
+
+# One client per API version in versions.json. scripts/generate.sh writes this file.
+begin
+  require_relative 'salable/sdk/versions'
+rescue LoadError => e
+  raise unless e.path.to_s.end_with?('salable/sdk/versions')
+
+  raise LoadError, 'salable: the generated client is missing. Run ./scripts/generate.sh.'
+end
