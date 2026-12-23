@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name          = 'salable-sdk'
-  spec.version       = '1.0.5'
+  spec.version       = '1.0.6'
   spec.authors       = ['Salable']
   spec.summary       = 'Official Ruby SDK for the Salable API'
   spec.description   = 'Official Ruby SDK for the Salable API.'
